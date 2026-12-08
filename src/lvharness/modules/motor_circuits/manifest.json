@@ -1,0 +1,14 @@
+{
+  "id": "motor-circuits",
+  "version": "1.0.0",
+  "title": "Motor circuits (BT-MC-10)",
+  "question": "Does every motor start within the voltage-drop limit and which protection settings does it need?",
+  "entry_point": "lvharness.modules.motor_circuits.module:MotorCircuitsModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["02_Conductores", "BT-MC-10_Circuitos_de_Motores"],
+    "en": ["02_Conductors", "LV-MC-10_Motor_Circuits"]
+  },
+  "requires": ["supply.system", "loads.circuits", "feeders.sections"],
+  "publishes": ["motors.circuits"]
+}

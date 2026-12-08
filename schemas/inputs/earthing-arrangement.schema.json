@@ -1,0 +1,17 @@
+{
+ "title": "Inputs of earthing-arrangement",
+ "type": "object",
+ "properties": {
+  "earth_resistance_ohm": {
+   "type": "number"
+  },
+  "neutral_distributed": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "earth_resistance_ohm",
+  "neutral_distributed"
+ ],
+ "additionalProperties": false
+}

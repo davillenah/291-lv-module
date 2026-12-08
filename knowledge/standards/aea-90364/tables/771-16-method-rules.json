@@ -1,0 +1,312 @@
+{
+ "id": "771-16-method-rules",
+ "title": "Installation method rules for ampacity and grouping",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [],
+  "clause": "771.16"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "installation method",
+  "ampacity",
+  "grouping"
+ ],
+ "grids": [
+  {
+   "name": "class_5_factor",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "factor",
+     0.95
+    ]
+   ]
+  },
+  {
+   "name": "conductor_temperature_c",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "pvc",
+     70
+    ],
+    [
+     "xlpe",
+     90
+    ]
+   ]
+  },
+  {
+   "name": "harmonic_factors",
+   "columns": [
+    "max_third_harmonic_thd_pct",
+    "factor",
+    "applied_to"
+   ],
+   "rows": [
+    [
+     15.0,
+     1.0,
+     "line"
+    ],
+    [
+     33.0,
+     0.86,
+     "line"
+    ],
+    [
+     45.0,
+     0.86,
+     "neutral"
+    ],
+    [
+     null,
+     1.0,
+     "neutral"
+    ]
+   ]
+  },
+  {
+   "name": "table_by_method",
+   "columns": [
+    "method",
+    "table",
+    "group",
+    "column",
+    "column_for_two_loaded",
+    "only_insulation"
+   ],
+   "rows": [
+    [
+     "B1",
+     "771.16.I",
+     null,
+     "{n}x",
+     null,
+     "pvc"
+    ],
+    [
+     "B2",
+     "771.16.III",
+     "B2CE",
+     "B2_{n}x",
+     null,
+     null
+    ],
+    [
+     "C",
+     "771.16.III",
+     "B2CE",
+     "C_{n}x",
+     null,
+     null
+    ],
+    [
+     "E",
+     "771.16.III",
+     "B2CE",
+     "E_{n}x",
+     null,
+     null
+    ],
+    [
+     "F",
+     "771.16.III",
+     "FG",
+     "F_3x1x_trebol",
+     "F_2x1x",
+     null
+    ],
+    [
+     "G",
+     "771.16.III",
+     "FG",
+     "G_3x1x_horizontal",
+     null,
+     null
+    ],
+    [
+     "D1",
+     "771.16.V",
+     null,
+     "{n}x",
+     null,
+     null
+    ],
+    [
+     "default",
+     "771.16.VI",
+     null,
+     "c4_3x",
+     "c2_2x",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "grouping_by_method",
+   "columns": [
+    "method",
+    "conduit_up_to_circuits",
+    "air_item",
+    "buried_table",
+    "spacing_index"
+   ],
+   "rows": [
+    [
+     "B1",
+     3,
+     "1",
+     null,
+     null
+    ],
+    [
+     "B2",
+     3,
+     "1",
+     null,
+     null
+    ],
+    [
+     "C",
+     null,
+     "2",
+     null,
+     null
+    ],
+    [
+     "E",
+     null,
+     "4",
+     null,
+     null
+    ],
+    [
+     "F",
+     null,
+     "4",
+     null,
+     null
+    ],
+    [
+     "D2",
+     null,
+     null,
+     "c",
+     0
+    ],
+    [
+     "default",
+     null,
+     null,
+     "d1",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "route_segment_methods",
+   "columns": [
+    "segment_type",
+    "multicore_method",
+    "single_core_method"
+   ],
+   "rows": [
+    [
+     "tray_perforated",
+     "E",
+     "F"
+    ],
+    [
+     "tray_solid",
+     "C",
+     "C"
+    ],
+    [
+     "conduit_air",
+     "B2",
+     "B1"
+    ],
+    [
+     "chamber",
+     "E",
+     "F"
+    ],
+    [
+     "buried_direct",
+     "D2",
+     "D2"
+    ],
+    [
+     "buried_duct",
+     "D1",
+     "D1"
+    ],
+    [
+     "road_crossing",
+     "D1",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "name": "parallel_cables",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "one_cable",
+     1.0
+    ],
+    [
+     "others",
+     0.8
+    ],
+    [
+     "solar_radiation",
+     0.85
+    ],
+    [
+     "single_core_without_reduction_per_phase",
+     [
+      2,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "conductor_resistance",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "alpha_copper",
+     0.00393
+    ],
+    [
+     "alpha_aluminium",
+     0.00403
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Table by method: the placeholder {n} in a column name is replaced by the number of loaded conductors. Methods not listed use the row named default.",
+  "Aluminium resistance table source: IEC 60228.",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

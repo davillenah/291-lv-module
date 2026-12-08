@@ -1,0 +1,14 @@
+{
+  "id": "special-locations",
+  "version": "1.0.0",
+  "title": "Special locations (BT-MC-16)",
+  "question": "Do the bathroom and electric-vehicle charging installations meet the numerical criteria of their special rules?",
+  "entry_point": "lvharness.modules.special_locations.module:SpecialLocationsModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["03_Protecciones", "BT-MC-16_Locales_Especiales"],
+    "en": ["03_Protection", "LV-MC-16_Special_Locations"]
+  },
+  "requires": ["supply.system"],
+  "publishes": ["special.locations"]
+}

@@ -1,0 +1,12 @@
+{
+ "motors": [
+  {
+   "circuit": "TG-4",
+   "topology": "star_delta"
+  },
+  {
+   "circuit": "TG-3",
+   "topology": "softstarter"
+  }
+ ]
+}

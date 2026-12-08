@@ -1,0 +1,13 @@
+{
+ "title": "Inputs of equipment-list",
+ "type": "object",
+ "properties": {
+  "spare_devices_pct": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "spare_devices_pct"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "earthing-arrangement",
+  "version": "1.0.0",
+  "title": "Earthing arrangement (BT-MC-07)",
+  "question": "Does the protection disconnect every circuit in time for the earthing scheme of the installation?",
+  "entry_point": "lvharness.modules.earthing_arrangement.module:EarthingArrangementModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["03_Cortocircuito_y_Protecciones", "BT-MC-07_Puesta_a_Tierra_del_Esquema"],
+    "en": ["03_Short_Circuit_and_Protection", "LV-MC-07_Earthing_Arrangement"]
+  },
+  "requires": ["supply.system", "short_circuit.origin", "feeders.sections", "protection.devices"],
+  "publishes": ["earthing.checks", "earthing.main_bonding_mm2"]
+}

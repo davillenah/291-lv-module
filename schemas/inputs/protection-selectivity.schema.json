@@ -1,0 +1,57 @@
+{
+ "title": "Inputs of protection-selectivity",
+ "type": "object",
+ "properties": {
+  "devices": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "circuit": {
+      "type": "string"
+     },
+     "curve": {
+      "type": "string"
+     },
+     "icu_ka": {
+      "type": "number"
+     },
+     "id": {
+      "type": "string"
+     },
+     "in_a": {
+      "type": "number"
+     },
+     "let_through_i2t_a2s": {
+      "type": "number"
+     },
+     "rcd_ma": {
+      "type": "number"
+     },
+     "type": {
+      "type": "string"
+     },
+     "upstream": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "circuit",
+     "curve",
+     "icu_ka",
+     "id",
+     "in_a",
+     "let_through_i2t_a2s",
+     "rcd_ma",
+     "type",
+     "upstream"
+    ]
+   }
+  }
+ },
+ "required": [
+  "devices"
+ ],
+ "additionalProperties": false
+}

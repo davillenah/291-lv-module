@@ -1,0 +1,3 @@
+{"circuit": "Circuito", "starter": "Arrancador", "section": "Sección [mm²]", "drop": "Caída en el arranque", "relay": "Relé térmico [A]", "magnetic": "Magnético mín. [A]",
+ "verdict": "Verificación", "complies": "cumple", "fails": "no cumple", "not_calculated": "no calculada (sección sobre el máximo tabulado)",
+ "starters": {"dol": "directo", "dol_ol": "directo con relé", "dol_rcd": "directo con diferencial", "star_delta": "estrella-triángulo", "softstarter": "arrancador suave", "vfd": "variador"}}

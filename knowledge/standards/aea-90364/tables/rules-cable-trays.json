@@ -1,0 +1,140 @@
+{
+ "id": "rules-cable-trays",
+ "title": "Engineering rules, cable trays",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   67,
+   69
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "cable trays",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "cable-trays.spare-20pct",
+     "mandatory",
+     "spare 20pct",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "spare_min_pct": 20
+     },
+     "771.12.3.9.2",
+     "AEA 90364-7-771 (2006)",
+     67
+    ],
+    [
+     "cable-trays.one-layer",
+     "mandatory",
+     "one layer",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "layers_max": 1
+     },
+     "771.12.3.9.2",
+     "AEA 90364-7-771 (2006)",
+     67
+    ],
+    [
+     "cable-trays.only-control-40pct",
+     "mandatory",
+     "only control 40pct",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "occupancy_max_pct": 40,
+      "height_lateral_max_mm": 100
+     },
+     "771.12.3.9.2",
+     "AEA 90364-7-771 (2006)",
+     67
+    ],
+    [
+     "cable-trays.spacing-between-trays",
+     "mandatory",
+     "spacing between trays",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "spacing_min_m": 0.3,
+      "spacing_min_with_factors_m": 0.2
+     },
+     "771.12.3.9.2",
+     "AEA 90364-7-771 (2006)",
+     67
+    ],
+    [
+     "cable-trays.height-mounting",
+     "mandatory",
+     "height mounting",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "interior_min_m": 2.2,
+      "exterior_min_m": 3.5,
+      "with_vehicles_min_m": 4
+     },
+     "771.12.3.9.3",
+     "AEA 90364-7-771 (2006)",
+     69
+    ],
+    [
+     "cable-trays.covers-up-to-2-2m",
+     "mandatory",
+     "covers up-to 2 2m",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_cover_m": 2.2
+     },
+     "771.12.3.9.3",
+     "AEA 90364-7-771 (2006)",
+     69
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

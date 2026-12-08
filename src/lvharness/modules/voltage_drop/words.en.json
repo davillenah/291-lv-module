@@ -1,0 +1,2 @@
+{"none": "none", "circuit": "Circuit", "ib": "Ib [A]", "length": "Length [m]", "section": "Section [mm²]", "drop": "Drop", "limit": "Limit",
+ "verdict": "Check", "complies": "complies", "fails": "does not comply", "needs": "needs"}

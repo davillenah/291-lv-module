@@ -1,0 +1,14 @@
+{
+  "id": "raceway-fill",
+  "version": "1.0.0",
+  "title": "Raceway fill (BT-MC-08)",
+  "question": "Does every conduit, trunking or tray stay within the occupancy limit with the cables it carries?",
+  "entry_point": "lvharness.modules.raceway_fill.module:RacewayFillModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["02_Conductores", "BT-MC-08_Ocupacion_de_Canalizaciones"],
+    "en": ["02_Conductors", "LV-MC-08_Raceway_Fill"]
+  },
+  "requires": ["design.criteria", "feeders.sections"],
+  "publishes": ["raceways.fill"]
+}

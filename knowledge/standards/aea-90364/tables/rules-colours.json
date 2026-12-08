@@ -1,0 +1,109 @@
+{
+ "id": "rules-colours",
+ "title": "Engineering rules, colours",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   "51-19"
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "colours",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "colours.neutral-pe",
+     "mandatory",
+     "neutral pe",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "neutral": "light blue",
+      "pe": "green-yellow"
+     },
+     "514.3.1",
+     "AEA 90364-5-51 (2006)",
+     "51-19"
+    ],
+    [
+     "colours.lines",
+     "mandatory",
+     "lines",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "l1": "brown",
+      "l2": "black",
+      "l3": "red"
+     },
+     "514.3.3",
+     "AEA 90364-5-51 (2006)",
+     "51-19"
+    ],
+    [
+     "colours.pen-marking",
+     "mandatory",
+     "pen marking",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "colour": "green-yellow",
+      "marks_ends": "light blue"
+     },
+     "514.3.2",
+     "AEA 90364-5-51 (2006)",
+     "51-19"
+    ],
+    [
+     "colours.cover-green-yellow-no-live",
+     "prohibited",
+     "cover green yellow no live",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "514.3.3",
+     "AEA 90364-5-51 (2006)",
+     "51-19"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

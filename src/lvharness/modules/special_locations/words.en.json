@@ -1,0 +1,3 @@
+{"none": "None declared.", "bathroom": "Bathroom", "limit": "Limit", "zone2": "Zone 2 radius", "verdict": "Check", "complies": "complies", "fails": "does not comply",
+ "point": "Charging point", "sockets": "Sockets", "sockets_ok": "Number of sockets", "half_ok": "Circuit ≥ half of the outlets", "minimum_ok": "Minimum current",
+ "residual_ok": "Residual-current device", "dc_ok": "D.c. detection"}

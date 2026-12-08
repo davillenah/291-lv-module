@@ -1,0 +1,13 @@
+{
+ "title": "Inputs of transformer-sizing",
+ "type": "object",
+ "properties": {
+  "growth_pct": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "growth_pct"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,100 @@
+{
+ "id": "771-13-minimum-sections",
+ "title": "Minimum conductor sections",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [],
+  "clause": "771.13, Table 771.13.I"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "minimum section",
+  "conductor"
+ ],
+ "grids": [
+  {
+   "name": "minimum_section_mm2",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "main_line",
+     4.0
+    ],
+    [
+     "sectional",
+     2.5
+    ],
+    [
+     "final_lighting",
+     1.5
+    ],
+    [
+     "socket_outlets",
+     2.5
+    ],
+    [
+     "lighting_with_sockets",
+     2.5
+    ],
+    [
+     "special_use",
+     2.5
+    ],
+    [
+     "specific_use",
+     2.5
+    ],
+    [
+     "specific_use_elv",
+     1.5
+    ],
+    [
+     "return_effect",
+     1.5
+    ],
+    [
+     "pe",
+     2.5
+    ]
+   ]
+  },
+  {
+   "name": "pen_minimum_mm2",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "cu",
+     10.0
+    ],
+    [
+     "al",
+     16.0
+    ]
+   ]
+  },
+  {
+   "name": "aluminium_minimum_mm2",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "aluminium",
+     16.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

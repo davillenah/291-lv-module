@@ -1,0 +1,14 @@
+{
+  "id": "load-schedule",
+  "version": "1.0.0",
+  "title": "Load schedule (BT-MC-01)",
+  "question": "Which current, demand and phase balance does every circuit and board draw?",
+  "entry_point": "lvharness.modules.load_schedule.module:LoadScheduleModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["01_Cargas_y_Suministro", "BT-MC-01_Balance_de_Cargas"],
+    "en": ["01_Loads_and_Supply", "LV-MC-01_Load_Schedule"]
+  },
+  "requires": ["supply.system", "design.criteria"],
+  "publishes": ["loads.circuits", "loads.boards", "loads.total_demand_kva", "loads.total_required_kva"]
+}

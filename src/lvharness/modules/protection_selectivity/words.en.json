@@ -1,0 +1,2 @@
+{"dash": "–", "none": "none", "device": "Device", "circuit": "Circuit", "type": "Type", "breaking": "Breaking capacity", "overload": "Overload",
+ "magnetic": "Magnetic trip", "thermal": "Thermal stress", "selectivity": "Selectivity", "yes": "complies", "no": "does not comply", "total": "total", "partial": "partial"}

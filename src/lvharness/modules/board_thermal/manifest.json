@@ -1,0 +1,14 @@
+{
+  "id": "board-thermal",
+  "version": "1.0.0",
+  "title": "Board thermal check (BT-MC-12)",
+  "question": "Can every enclosure shed the power its devices dissipate?",
+  "entry_point": "lvharness.modules.board_thermal.module:BoardThermalModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["03_Protecciones", "BT-MC-12_Verificacion_Termica_de_Tableros"],
+    "en": ["03_Protection", "LV-MC-12_Board_Thermal_Check"]
+  },
+  "requires": ["loads.circuits", "loads.boards", "protection.devices"],
+  "publishes": ["boards.thermal"]
+}

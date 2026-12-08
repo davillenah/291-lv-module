@@ -1,0 +1,13 @@
+{
+ "title": "Inputs of reactive-compensation",
+ "type": "object",
+ "properties": {
+  "target_power_factor": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "target_power_factor"
+ ],
+ "additionalProperties": false
+}

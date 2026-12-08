@@ -1,0 +1,32 @@
+{
+ "incomers": [
+  {
+   "circuit": "TG",
+   "section_type": "main_line",
+   "length_m": 15,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  },
+  {
+   "circuit": "TS1",
+   "section_type": "sectional",
+   "length_m": 35,
+   "method": "C",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  }
+ ]
+}

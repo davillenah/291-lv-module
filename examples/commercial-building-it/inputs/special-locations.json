@@ -1,0 +1,20 @@
+{
+ "bathrooms": [
+  {
+   "id": "WC-1",
+   "current_a": 32,
+   "distance_m": 0.8,
+   "partition_width_m": 0.1
+  }
+ ],
+ "charging_points": [
+  {
+   "id": "EV-1",
+   "sockets": 2,
+   "circuit_a": 32,
+   "outlet_max_a": 16,
+   "residual_ma": 30,
+   "dc_detection_ma": 6
+  }
+ ]
+}

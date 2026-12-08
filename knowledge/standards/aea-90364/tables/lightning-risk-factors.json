@@ -1,0 +1,241 @@
+{
+ "id": "lightning-risk-factors",
+ "title": "Lightning protection: base frequency, risk factors and level parameters",
+ "source": {
+  "file": "library/standards/IEC 62305 / AEA 90364 (typical values).pdf",
+  "pages": []
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "lightning",
+  "risk",
+  "protection level"
+ ],
+ "grids": [
+  {
+   "name": "base_frequency",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "value",
+     0.0055
+    ]
+   ]
+  },
+  {
+   "name": "environment_cd",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "surrounded_by_taller",
+     0.25
+    ],
+    [
+     "surrounded_equal",
+     0.5
+    ],
+    [
+     "isolated",
+     1.0
+    ],
+    [
+     "isolated_on_hill",
+     2.0
+    ]
+   ]
+  },
+  {
+   "name": "structure_c2",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "metal_metal_roof",
+     0.5
+    ],
+    [
+     "metal_common_roof",
+     1.0
+    ],
+    [
+     "common_metal_roof",
+     1.0
+    ],
+    [
+     "common_common_roof",
+     2.0
+    ],
+    [
+     "wood_common_roof",
+     3.0
+    ],
+    [
+     "wood_flammable_roof",
+     5.0
+    ]
+   ]
+  },
+  {
+   "name": "contents_c3",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "no_value",
+     0.5
+    ],
+    [
+     "normal_value",
+     1.0
+    ],
+    [
+     "high_value",
+     2.0
+    ],
+    [
+     "exceptional_value",
+     3.0
+    ],
+    [
+     "flammable_explosive",
+     5.0
+    ]
+   ]
+  },
+  {
+   "name": "occupancy_c4",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "unoccupied",
+     0.5
+    ],
+    [
+     "normal",
+     1.0
+    ],
+    [
+     "difficult_evacuation",
+     3.0
+    ]
+   ]
+  },
+  {
+   "name": "consequences_c5",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "no_service_continuity",
+     1.0
+    ],
+    [
+     "service_continuity",
+     5.0
+    ],
+    [
+     "danger_to_surroundings",
+     10.0
+    ]
+   ]
+  },
+  {
+   "name": "efficiency_levels",
+   "columns": [
+    "min_efficiency",
+    "level"
+   ],
+   "rows": [
+    [
+     0.98,
+     "I+"
+    ],
+    [
+     0.95,
+     "I"
+    ],
+    [
+     0.9,
+     "II"
+    ],
+    [
+     0.8,
+     "III"
+    ],
+    [
+     0.0,
+     "IV"
+    ]
+   ]
+  },
+  {
+   "name": "level_parameters",
+   "columns": [
+    "level",
+    "sphere_m",
+    "mesh_m",
+    "down_conductors_spacing_m"
+   ],
+   "rows": [
+    [
+     "I",
+     20,
+     5,
+     10
+    ],
+    [
+     "II",
+     30,
+     10,
+     10
+    ],
+    [
+     "III",
+     45,
+     15,
+     15
+    ],
+    [
+     "IV",
+     60,
+     20,
+     20
+    ]
+   ]
+  },
+  {
+   "name": "collection_radius_height_multiple",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "value",
+     3.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Typical values, to review. Belongs to the earthing and lightning protection harness; kept here as the source project stored it.",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

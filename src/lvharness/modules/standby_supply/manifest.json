@@ -1,0 +1,14 @@
+{
+  "id": "standby-supply",
+  "version": "1.0.0",
+  "title": "Standby supply (BT-MC-09)",
+  "question": "Which generator, UPS and transfer switch keep the essential loads supplied?",
+  "entry_point": "lvharness.modules.standby_supply.module:StandbySupplyModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["01_Cargas_y_Suministro", "BT-MC-09_Respaldo_de_Energia"],
+    "en": ["01_Loads_and_Supply", "LV-MC-09_Standby_Supply"]
+  },
+  "requires": ["supply.system", "loads.circuits"],
+  "publishes": ["standby.generator", "standby.ups", "standby.transfer_current_a"]
+}

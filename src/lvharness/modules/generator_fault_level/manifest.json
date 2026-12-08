@@ -1,0 +1,14 @@
+{
+  "id": "generator-fault-level",
+  "version": "1.0.0",
+  "title": "Generator fault level (BT-MC-19)",
+  "question": "Which short-circuit current does the standby generator give, initially and sustained?",
+  "entry_point": "lvharness.modules.generator_fault_level.module:GeneratorFaultLevelModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["03_Protecciones", "BT-MC-19_Nivel_de_Falla_del_Generador"],
+    "en": ["03_Protection", "LV-MC-19_Generator_Fault_Level"]
+  },
+  "requires": ["supply.system", "standby.generator"],
+  "publishes": ["fault_generator.origin"]
+}

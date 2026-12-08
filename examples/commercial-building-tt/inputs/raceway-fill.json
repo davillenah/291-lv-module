@@ -1,0 +1,64 @@
+{
+ "routes": [
+  {
+   "id": "R-1",
+   "shape": "conduit",
+   "role": "final",
+   "internal_diameter_mm": 25,
+   "cables": [
+    {
+     "circuit": "TG-1",
+     "outer_diameter_mm": 9.5,
+     "count": 1
+    },
+    {
+     "circuit": "TG-5",
+     "outer_diameter_mm": 5.5,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "R-2",
+   "shape": "conduit",
+   "role": "main_sectional",
+   "internal_diameter_mm": 40,
+   "cables": [
+    {
+     "circuit": "TG-3",
+     "outer_diameter_mm": 13,
+     "count": 1
+    },
+    {
+     "circuit": "TG-2",
+     "outer_diameter_mm": 9.5,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "R-3",
+   "shape": "tray",
+   "role": "main_sectional",
+   "width_mm": 200,
+   "height_mm": 60,
+   "cables": [
+    {
+     "circuit": "TS1-2",
+     "outer_diameter_mm": 9.5,
+     "count": 2
+    },
+    {
+     "circuit": "TS1-3",
+     "outer_diameter_mm": 9.5,
+     "count": 1
+    },
+    {
+     "circuit": "TS1-4",
+     "outer_diameter_mm": 9.5,
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

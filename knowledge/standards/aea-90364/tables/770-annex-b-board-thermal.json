@@ -1,0 +1,138 @@
+{
+ "id": "770-annex-b-board-thermal",
+ "title": "Board thermal balance data",
+ "source": {
+  "file": "library/standards/AEA 90364-7-770.pdf",
+  "pages": [],
+  "clause": "Annex B, Tables 770-B.X, 770-B.XI, 770-B.XII"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "board",
+  "thermal",
+  "dissipated power"
+ ],
+ "grids": [
+  {
+   "name": "factors",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "ke",
+     0.85
+    ],
+    [
+     "wiring_increase",
+     0.2
+    ]
+   ]
+  },
+  {
+   "name": "k_by_circuit_count",
+   "columns": [
+    "min_circuits",
+    "k"
+   ],
+   "rows": [
+    [
+     10,
+     0.5
+    ],
+    [
+     6,
+     0.6
+    ],
+    [
+     4,
+     0.7
+    ],
+    [
+     2,
+     0.8
+    ]
+   ]
+  },
+  {
+   "name": "dissipated_power_per_pole_w",
+   "columns": [
+    "max_in_a",
+    "w_per_pole"
+   ],
+   "rows": [
+    [
+     10,
+     3.0
+    ],
+    [
+     16,
+     3.5
+    ],
+    [
+     25,
+     4.5
+    ],
+    [
+     32,
+     6.0
+    ],
+    [
+     40,
+     7.5
+    ],
+    [
+     50,
+     9.0
+    ],
+    [
+     63,
+     13.0
+    ],
+    [
+     100,
+     15.0
+    ],
+    [
+     125,
+     20.0
+    ]
+   ]
+  },
+  {
+   "name": "residual_current_device_breaking_capacity",
+   "columns": [
+    "max_in_a",
+    "breaking_capacity_a"
+   ],
+   "rows": [
+    [
+     25,
+     500
+    ],
+    [
+     40,
+     500
+    ],
+    [
+     63,
+     630
+    ],
+    [
+     80,
+     800
+    ],
+    [
+     100,
+     1000
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

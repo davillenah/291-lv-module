@@ -1,0 +1,3 @@
+{"circuit": "Circuit", "starter": "Starter", "section": "Section [mm²]", "drop": "Drop at starting", "relay": "Thermal relay [A]", "magnetic": "Magnetic min. [A]",
+ "verdict": "Check", "complies": "complies", "fails": "does not comply", "not_calculated": "not calculated (section above the tabulated maximum)",
+ "starters": {"dol": "direct on line", "dol_ol": "direct with overload relay", "dol_rcd": "direct with residual-current device", "star_delta": "star-delta", "softstarter": "soft starter", "vfd": "drive"}}

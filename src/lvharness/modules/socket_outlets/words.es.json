@@ -1,0 +1,35 @@
+{
+ "room": "Local",
+ "use": "Uso",
+ "area": "Superficie [m²]",
+ "basis": "Criterio",
+ "outlets": "Bocas",
+ "family": "Familia",
+ "load": "Carga [VA]",
+ "circuits": "Circuitos mín.",
+ "verdict": "Altura de montaje",
+ "complies": "cumple",
+ "fails": "no cumple",
+ "uses": {
+  "general": "Local de uso general",
+  "office": "Oficina (salón general)",
+  "classroom": "Aula",
+  "bedroom": "Dormitorio",
+  "living": "Sala de estar o comedor",
+  "kitchen": "Cocina",
+  "bathroom": "Baño",
+  "corridor": "Pasillo",
+  "workshop": "Taller",
+  "warehouse": "Depósito",
+  "meeting_room": "Sala de reuniones",
+  "private_office": "Oficina privada",
+  "reception": "Recepción"
+ },
+ "bases": {
+  "area": "por superficie",
+  "perimeter": "por perímetro",
+  "length": "por longitud",
+  "fixed": "número fijo",
+  "project": "definido por el proyecto"
+ }
+}

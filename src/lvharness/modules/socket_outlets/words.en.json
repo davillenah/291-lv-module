@@ -1,0 +1,35 @@
+{
+ "room": "Room",
+ "use": "Use",
+ "area": "Area [m²]",
+ "basis": "Basis",
+ "outlets": "Outlets",
+ "family": "Family",
+ "load": "Load [VA]",
+ "circuits": "Min. circuits",
+ "verdict": "Mounting height",
+ "complies": "complies",
+ "fails": "does not comply",
+ "uses": {
+  "general": "General room",
+  "office": "Office (open-plan room)",
+  "classroom": "Classroom",
+  "bedroom": "Bedroom",
+  "living": "Living or dining room",
+  "kitchen": "Kitchen",
+  "bathroom": "Bathroom",
+  "corridor": "Corridor",
+  "workshop": "Workshop",
+  "warehouse": "Warehouse",
+  "meeting_room": "Meeting room",
+  "private_office": "Private office",
+  "reception": "Reception"
+ },
+ "bases": {
+  "area": "by area",
+  "perimeter": "by perimeter",
+  "length": "by length",
+  "fixed": "fixed number",
+  "project": "set by the project"
+ }
+}

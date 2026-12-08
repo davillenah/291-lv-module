@@ -1,0 +1,3 @@
+{"circuit": "Circuit", "section": "Section [mm²]", "length": "Length [m]", "max": "Maximum Ik at the end [kA]", "min": "Minimum Ik at the end [kA]",
+ "origin_project": "declared by the project", "origin_norm": "default norm value, pending review",
+ "motors_negligible": "The contribution of the motors is negligible against the network current.", "motors_significant": "The contribution of the motors is not negligible and is added to the network current."}

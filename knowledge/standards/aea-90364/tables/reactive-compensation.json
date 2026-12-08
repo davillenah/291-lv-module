@@ -1,0 +1,53 @@
+{
+ "id": "reactive-compensation",
+ "title": "Reactive power compensation, typical values",
+ "source": {
+  "file": "library/standards/typical values.pdf",
+  "pages": []
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "power factor",
+  "reactive",
+  "capacitor"
+ ],
+ "grids": [
+  {
+   "name": "compensation",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "steps_kvar",
+     [
+      5,
+      10,
+      12.5,
+      25,
+      50
+     ]
+    ],
+    [
+     "capacitor_current_factor",
+     1.43
+    ],
+    [
+     "target_power_factor",
+     0.95
+    ],
+    [
+     "minimum_steps",
+     4
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Typical values, to review.",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

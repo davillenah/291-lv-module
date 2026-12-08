@@ -1,0 +1,7 @@
+{
+  "dash": "–", "board": "Tablero", "installed": "Instalada [kW]", "demand": "Demanda [kVA]", "pf": "cos φ", "current": "Corriente [A]",
+  "required": "Con reserva [kVA]", "unbalance": "Desequilibrio", "circuit": "Circuito", "description": "Descripción", "kind": "Tipo",
+  "phases": "Fases", "power": "Potencia [W]", "use": "Utilización", "ib": "Ib [A]", "verdict": "Verificación", "complies": "Cumple", "fails": "No cumple",
+  "single_phase_supply": "El suministro es monofásico: no hay reparto entre fases.",
+  "kinds": {"lighting": "Iluminación", "sockets": "Tomacorrientes", "power": "Fuerza motriz", "motor": "Motor", "hvac": "Climatización", "other": "Otro"}
+}

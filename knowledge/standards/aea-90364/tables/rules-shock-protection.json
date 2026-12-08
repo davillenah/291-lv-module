@@ -1,0 +1,182 @@
+{
+ "id": "rules-shock-protection",
+ "title": "Engineering rules, shock protection",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   "41-40",
+   "41-47",
+   "41-48",
+   "41-49"
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "shock protection",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "shock-protection.voltage-limit-24v",
+     "mandatory",
+     "voltage limit 24v",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "ul_v": 24
+     },
+     "413.1.3",
+     "AEA 90364-4-41 (2006)",
+     "41-47"
+    ],
+    [
+     "shock-protection.tt-only-rcds",
+     "mandatory",
+     "tt only rcds",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "413.1.3",
+     "AEA 90364-4-41 (2006)",
+     "41-47"
+    ],
+    [
+     "shock-protection.times-table-41-3",
+     "mandatory",
+     "times table 41 3",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "reach": "final circuits up to 32 A"
+     },
+     "Tabla 41.3 y 413.1.3.1",
+     "AEA 90364-4-41 (2006)",
+     "41-48"
+    ],
+    [
+     "shock-protection.tn-s-time-2s",
+     "mandatory",
+     "tn s time 2s",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "t_max_s": 2,
+      "t_max_selectivity_s": 5
+     },
+     "413.1.3.2",
+     "AEA 90364-4-41 (2006)",
+     "41-49"
+    ],
+    [
+     "shock-protection.tt-time-1s",
+     "mandatory",
+     "tt time 1s",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "t_max_s": 1
+     },
+     "413.1.3.3",
+     "AEA 90364-4-41 (2006)",
+     "41-49"
+    ],
+    [
+     "shock-protection.equipotential-supplementary-if-no-reaches",
+     "mandatory",
+     "equipotential supplementary if no reaches",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "413.1.3.5",
+     "AEA 90364-4-41 (2006)",
+     "41-49"
+    ],
+    [
+     "shock-protection.dd-30ma-protection-additional",
+     "mandatory",
+     "dd 30ma protection additional",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "idn_max_ma": 30
+     },
+     "412.5.1 y 412.5.2",
+     "AEA 90364-4-41 (2006)",
+     "41-40"
+    ],
+    [
+     "shock-protection.dd-30ma-circuits-required",
+     "mandatory",
+     "dd 30ma circuits required",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "idn_max_ma": 30,
+      "socket-outlets_up-to_a": 32,
+      "height_luminaire_m": 3,
+      "schemes": [
+       "TT",
+       "TN-S",
+       "TN-C-S"
+      ]
+     },
+     "412.5.3",
+     "AEA 90364-4-41 (2006)",
+     "41-40"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

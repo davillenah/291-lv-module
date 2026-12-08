@@ -1,0 +1,14 @@
+{
+  "id": "socket-outlets",
+  "version": "1.0.0",
+  "title": "Socket outlets (BT-MC-17)",
+  "question": "How many socket outlets does every room need for its use, which load do they add and does their mounting height comply?",
+  "entry_point": "lvharness.modules.socket_outlets.module:SocketOutletsModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["01_Cargas_y_Suministro", "BT-MC-17_Tomacorrientes"],
+    "en": ["01_Loads_and_Supply", "LV-MC-17_Socket_Outlets"]
+  },
+  "requires": ["supply.system"],
+  "publishes": ["sockets.rooms"]
+}

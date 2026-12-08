@@ -1,0 +1,2 @@
+{"dash": "–", "board": "Tablero", "name": "Nombre", "current": "Corriente [A]", "required": "Potencia a instalar [kVA]", "type": "Tipo", "curve": "Curva",
+ "rcd": "Diferencial [mA]", "quantity": "Cantidad", "spare": "Reserva", "types": {"mcb": "interruptor termomagnético", "mccb": "interruptor en caja moldeada", "fusible_gg": "fusible gG"}}

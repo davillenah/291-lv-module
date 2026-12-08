@@ -1,0 +1,78 @@
+{
+ "id": "transformer-standard-ratings",
+ "title": "Standard distribution transformer ratings",
+ "source": {
+  "file": "EPC-291 data file standard_ratings.json (convention; no clause located)",
+  "pages": []
+ },
+ "read_from": "data file of the source project",
+ "status": "pending review",
+ "keywords": [
+  "transformer",
+  "rating",
+  "kva"
+ ],
+ "grids": [
+  {
+   "name": "ratings",
+   "columns": [
+    "rating_kva"
+   ],
+   "rows": [
+    [
+     25
+    ],
+    [
+     50
+    ],
+    [
+     63
+    ],
+    [
+     100
+    ],
+    [
+     160
+    ],
+    [
+     250
+    ],
+    [
+     315
+    ],
+    [
+     400
+    ],
+    [
+     500
+    ],
+    [
+     630
+    ],
+    [
+     800
+    ],
+    [
+     1000
+    ],
+    [
+     1250
+    ],
+    [
+     1600
+    ],
+    [
+     2000
+    ],
+    [
+     2500
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Commonly published preferred distribution-transformer ratings (IEC/IEEE style). To be verified against the supply authority or the manufacturer catalogue.",
+  "The page was not recorded by the source project: there is no clause."
+ ]
+}

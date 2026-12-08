@@ -1,0 +1,10 @@
+{
+ "id": "lv-practice",
+ "title": "Common low-voltage practice: values that are convention, not a clause",
+ "issuer": "none",
+ "jurisdiction": "any",
+ "source_file": "EPC-291 data files (private source project)",
+ "note": "Conventions kept as data so that no design value is hard-coded. Every value is pending review.",
+ "status": "pending review",
+ "pending": []
+}

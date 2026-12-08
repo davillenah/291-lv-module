@@ -1,0 +1,39 @@
+{
+ "norm_section": "771",
+ "mounting_height_m": 0.3,
+ "rooms": [
+  {
+   "id": "R-1",
+   "name": "Oficina general",
+   "use": "office",
+   "length_m": 12,
+   "width_m": 8,
+   "narrow": false,
+   "wet": null,
+   "count": 0,
+   "special_use": false
+  },
+  {
+   "id": "R-2",
+   "name": "Pasillo",
+   "use": "corridor",
+   "length_m": 14,
+   "width_m": 1.5,
+   "narrow": true,
+   "wet": false,
+   "count": 0,
+   "special_use": false
+  },
+  {
+   "id": "R-3",
+   "name": "Sala de reuniones",
+   "use": "meeting_room",
+   "length_m": 6,
+   "width_m": 5,
+   "narrow": false,
+   "wet": false,
+   "count": 0,
+   "special_use": false
+  }
+ ]
+}

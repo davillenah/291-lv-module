@@ -1,0 +1,7 @@
+{
+  "dash": "–", "board": "Board", "installed": "Installed [kW]", "demand": "Demand [kVA]", "pf": "cos φ", "current": "Current [A]",
+  "required": "With spare [kVA]", "unbalance": "Unbalance", "circuit": "Circuit", "description": "Description", "kind": "Type",
+  "phases": "Phases", "power": "Power [W]", "use": "Utilization", "ib": "Ib [A]", "verdict": "Check", "complies": "Complies", "fails": "Does not comply",
+  "single_phase_supply": "The supply is single-phase: there is no spread between phases.",
+  "kinds": {"lighting": "Lighting", "sockets": "Socket outlets", "power": "Power", "motor": "Motor", "hvac": "HVAC", "other": "Other"}
+}

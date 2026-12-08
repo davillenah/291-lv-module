@@ -1,0 +1,420 @@
+{
+ "id": "rules-protective-conductors",
+ "title": "Engineering rules, protective conductors",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   "54-11",
+   "54-12",
+   "54-13",
+   "54-14",
+   "54-15",
+   "54-16",
+   "54-17"
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "protective conductors",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "protective-conductors.pe-table-54-5",
+     "mandatory",
+     "pe table 54 5",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "s_le_16": "S",
+      "s_16_a_35_mm2": 16,
+      "s_gt_35": "S/2",
+      "other_material": "k1/k2"
+     },
+     "Tabla 54.5",
+     "AEA 90364-5-54 (2006)",
+     "54-11"
+    ],
+    [
+     "protective-conductors.pe-formula-adiabatic",
+     "mandatory",
+     "pe formula adiabatic",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "formula": "S = sqrt(I^2 * t) / k",
+      "t_min_s": 0.1,
+      "t_max_s": 5,
+      "verification_limiters": "k^2 * S^2 >= I^2 * t"
+     },
+     "543.1.2",
+     "AEA 90364-5-54 (2006)",
+     "54-12"
+    ],
+    [
+     "protective-conductors.pe-section-standard-upper",
+     "mandatory",
+     "pe section standard upper",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "543.1.2",
+     "AEA 90364-5-54 (2006)",
+     "54-12"
+    ],
+    [
+     "protective-conductors.k-pe-insulated-table-54-6",
+     "mandatory",
+     "k pe insulated table 54 6",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "temperature_initial_c": 40
+     },
+     "Tabla 54.6",
+     "AEA 90364-5-54 (2006)",
+     "54-12"
+    ],
+    [
+     "protective-conductors.k-pe-bare-table-54-7",
+     "mandatory",
+     "k pe bare table 54 7",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "temperature_initial_c": 40
+     },
+     "Tabla 54.7",
+     "AEA 90364-5-54 (2006)",
+     "54-13"
+    ],
+    [
+     "protective-conductors.k-pe-in-cable-table-54-8",
+     "mandatory",
+     "k pe in cable table 54 8",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "Tabla 54.8",
+     "AEA 90364-5-54 (2006)",
+     "54-13"
+    ],
+    [
+     "protective-conductors.k-cover-metallic-table-54-9",
+     "mandatory",
+     "k cover metallic table 54 9",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "Tabla 54.9",
+     "AEA 90364-5-54 (2006)",
+     "54-13"
+    ],
+    [
+     "protective-conductors.k-bare-table-54-10",
+     "mandatory",
+     "k bare table 54 10",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "Tabla 54.10",
+     "AEA 90364-5-54 (2006)",
+     "54-14"
+    ],
+    [
+     "protective-conductors.pe-minimum-independent",
+     "mandatory",
+     "pe minimum independent",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "with_protection_mechanical": {
+       "cu_mm2": 2.5,
+       "al_mm2": 16
+      },
+      "without_protection_mechanical": {
+       "cu_mm2": 4,
+       "al_mm2": 16
+      }
+     },
+     "543.1.3",
+     "AEA 90364-5-54 (2006)",
+     "54-14"
+    ],
+    [
+     "protective-conductors.pe-common-several-circuits",
+     "mandatory",
+     "pe common several circuits",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "543.1.4",
+     "AEA 90364-5-54 (2006)",
+     "54-14"
+    ],
+    [
+     "protective-conductors.pe-types-allowed",
+     "mandatory",
+     "pe types allowed",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "543.2.1",
+     "AEA 90364-5-54 (2006)",
+     "54-14"
+    ],
+    [
+     "protective-conductors.no-use-as-pe",
+     "prohibited",
+     "no use as pe",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "543.2.3",
+     "AEA 90364-5-54 (2006)",
+     "54-15"
+    ],
+    [
+     "protective-conductors.pe-without-device-breaking",
+     "prohibited",
+     "pe without device breaking",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "543.3.3",
+     "AEA 90364-5-54 (2006)",
+     "54-15"
+    ],
+    [
+     "protective-conductors.pe-without-garland",
+     "prohibited",
+     "pe without garland",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "543.3.5",
+     "AEA 90364-5-54 (2006)",
+     "54-15"
+    ],
+    [
+     "protective-conductors.pen-prohibited-in-properties",
+     "prohibited",
+     "pen prohibited in properties",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "scheme": "TN-C"
+     },
+     "543.4 Nota 1",
+     "AEA 90364-5-54 (2006)",
+     "54-15"
+    ],
+    [
+     "protective-conductors.pen-section-minimum",
+     "mandatory",
+     "pen section minimum",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "cu_mm2": 10,
+      "al_mm2": 16
+     },
+     "543.4.1",
+     "AEA 90364-5-54 (2006)",
+     "54-16"
+    ],
+    [
+     "protective-conductors.pen-spacing-n-pe",
+     "mandatory",
+     "pen spacing n pe",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "543.4.3",
+     "AEA 90364-5-54 (2006)",
+     "54-16"
+    ],
+    [
+     "protective-conductors.pe-next-to-a-live-with-overcurrent",
+     "mandatory",
+     "pe next-to a live with overcurrent",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "schemes": [
+       "TN-S",
+       "IT, collective exposed-conductive-parts"
+      ]
+     },
+     "543.6",
+     "AEA 90364-5-54 (2006)",
+     "54-16"
+    ],
+    [
+     "protective-conductors.pe-reinforced-leakage-10ma",
+     "mandatory",
+     "pe reinforced leakage 10ma",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "current_leakage_threshold_ma": 10,
+      "cu_mm2": 10,
+      "al_mm2": 16
+     },
+     "543.7",
+     "AEA 90364-5-54 (2006)",
+     "54-16"
+    ],
+    [
+     "protective-conductors.equipotential-main",
+     "mandatory",
+     "equipotential main",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "fraction_pe_greater": 0.5,
+      "min_cu_mm2": 6,
+      "min_al_mm2": 16,
+      "min_steel_mm2": 50,
+      "max_cu_mm2": 25
+     },
+     "544.1.1",
+     "AEA 90364-5-54 (2006)",
+     "54-17"
+    ],
+    [
+     "protective-conductors.equipotential-supplementary-exposed-part-exposed-part",
+     "mandatory",
+     "equipotential supplementary exposed-part exposed-part",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "544.2.1",
+     "AEA 90364-5-54 (2006)",
+     "54-17"
+    ],
+    [
+     "protective-conductors.equipotential-supplementary-exposed-part-extraneous",
+     "mandatory",
+     "equipotential supplementary exposed-part extraneous",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "fraction_pe": 0.5
+     },
+     "544.2.2",
+     "AEA 90364-5-54 (2006)",
+     "54-17"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

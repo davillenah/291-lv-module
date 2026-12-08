@@ -1,0 +1,20 @@
+{
+ "essential": [
+  {
+   "circuit": "TG-4",
+   "topology": "star_delta"
+  },
+  {
+   "circuit": "TG-5",
+   "topology": ""
+  },
+  {
+   "circuit": "TG-3",
+   "topology": "softstarter"
+  }
+ ],
+ "ups_circuits": [
+  "TS1-3"
+ ],
+ "autonomy_min": 15
+}

@@ -1,0 +1,261 @@
+{
+ "id": "socket-outlets-by-use",
+ "title": "Socket outlets needed by the use of the room, mounting height and circuits",
+ "source": {
+  "file": "EPC-291 data file uses.json (rows cite AEA 90364-7-771 tables where the source project did)",
+  "pages": []
+ },
+ "read_from": "data file of the source project",
+ "status": "pending review",
+ "keywords": [
+  "socket",
+  "outlet",
+  "room",
+  "use",
+  "mounting height",
+  "TUG",
+  "TUE"
+ ],
+ "grids": [
+  {
+   "name": "uses",
+   "columns": [
+    "use",
+    "basis",
+    "per_unit",
+    "minimum",
+    "family",
+    "wet",
+    "small_room_below_m2",
+    "small_room_minimum",
+    "narrow_per_m",
+    "clause"
+   ],
+   "rows": [
+    [
+     "general",
+     "area",
+     10,
+     2,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "typical value, no clause"
+    ],
+    [
+     "office",
+     "area",
+     9,
+     2,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "771.8.VI"
+    ],
+    [
+     "classroom",
+     "perimeter",
+     4,
+     4,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "typical value, no clause"
+    ],
+    [
+     "bedroom",
+     "fixed",
+     null,
+     3,
+     "TUG",
+     false,
+     10,
+     2,
+     null,
+     "771.8.III"
+    ],
+    [
+     "living",
+     "area",
+     6,
+     2,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "771.8.III"
+    ],
+    [
+     "kitchen",
+     "fixed",
+     null,
+     5,
+     "TUG",
+     true,
+     null,
+     null,
+     null,
+     "771.8.III"
+    ],
+    [
+     "bathroom",
+     "fixed",
+     null,
+     1,
+     "TUG",
+     true,
+     null,
+     null,
+     null,
+     "771.8.III"
+    ],
+    [
+     "corridor",
+     "length",
+     5,
+     1,
+     "TUG",
+     false,
+     null,
+     null,
+     10,
+     "771.8.III, 771.8.VI"
+    ],
+    [
+     "workshop",
+     "perimeter",
+     6,
+     2,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "typical value, no clause"
+    ],
+    [
+     "warehouse",
+     "perimeter",
+     9,
+     2,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "771 rule sockets (warehouse perimeter)"
+    ],
+    [
+     "meeting_room",
+     "area",
+     9,
+     2,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "771.8.VI"
+    ],
+    [
+     "private_office",
+     "fixed",
+     null,
+     2,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "771.8.VI"
+    ],
+    [
+     "reception",
+     "area",
+     18,
+     1,
+     "TUG",
+     false,
+     null,
+     null,
+     null,
+     "771.8.VI"
+    ]
+   ]
+  },
+  {
+   "name": "mounting_height_m",
+   "columns": [
+    "section",
+    "minimum",
+    "maximum"
+   ],
+   "rows": [
+    [
+     "771",
+     0.15,
+     null
+    ],
+    [
+     "770",
+     0.2,
+     0.3
+    ],
+    [
+     "wet_room",
+     0.2,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "circuit_max_outlets",
+   "columns": [
+    "family",
+    "maximum"
+   ],
+   "rows": [
+    [
+     "TUG",
+     15
+    ],
+    [
+     "TUE",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "outlet_power_va",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "general",
+     100
+    ],
+    [
+     "special",
+     2200
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Basis: area = one outlet per per_unit m2, perimeter = one per per_unit m of wall, length = one per per_unit m of the longer side, fixed = the minimum.",
+  "Rows without a clause are typical values of practice, to verify.",
+  "A narrow corridor follows the perimeter basis with narrow_per_m, and only when the project states it is narrow.",
+  "Outlet powers are illustrative values of the source project, to be replaced by those of the catalogue in use.",
+  "Two rules follow owner decisions of the source project of 2026-11-10: bedrooms under 10 m2 need 2 outlets and corridors follow one outlet per 5 m of the longer side."
+ ]
+}

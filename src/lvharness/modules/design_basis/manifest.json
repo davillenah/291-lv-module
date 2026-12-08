@@ -1,0 +1,14 @@
+{
+  "id": "design-basis",
+  "version": "1.0.0",
+  "title": "Design basis (BT-MC-00)",
+  "question": "Which supply, site conditions and criteria must the low-voltage design meet?",
+  "entry_point": "lvharness.modules.design_basis.module:DesignBasisModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["00_Bases_de_Diseno", "BT-MC-00_Bases_de_Diseno"],
+    "en": ["00_Design_Basis", "LV-MC-00_Design_Basis"]
+  },
+  "requires": [],
+  "publishes": ["supply.system", "supply.short_circuit_ka", "supply.short_circuit_origin", "design.conditions", "design.criteria"]
+}

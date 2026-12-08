@@ -1,0 +1,58 @@
+{
+ "id": "771-16-IX-preassembled-ambient",
+ "title": "Correction factors for ambient temperature, pre-assembled cables",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   121
+  ],
+  "clause": "Table 771.16.IX"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "correction factor",
+  "pre-assembled"
+ ],
+ "grids": [
+  {
+   "name": "factors",
+   "columns": [
+    "temperature_c",
+    "factor"
+   ],
+   "rows": [
+    [
+     20,
+     1.18
+    ],
+    [
+     25,
+     1.14
+    ],
+    [
+     30,
+     1.1
+    ],
+    [
+     35,
+     1.05
+    ],
+    [
+     40,
+     1.0
+    ],
+    [
+     45,
+     0.95
+    ],
+    [
+     50,
+     0.89
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

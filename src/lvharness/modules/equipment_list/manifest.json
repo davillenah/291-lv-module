@@ -1,0 +1,14 @@
+{
+  "id": "equipment-list",
+  "version": "1.0.0",
+  "title": "Equipment schedule (BT-LE-01)",
+  "question": "Which equipment does the installation need and in which quantities?",
+  "entry_point": "lvharness.modules.equipment_list.module:EquipmentListModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["03_Protecciones", "BT-LE-01_Lista_de_Equipos"],
+    "en": ["03_Protection", "LV-LE-01_Equipment_Schedule"]
+  },
+  "requires": ["loads.boards", "transformer.rating", "protection.devices"],
+  "publishes": ["equipment.schedule"]
+}

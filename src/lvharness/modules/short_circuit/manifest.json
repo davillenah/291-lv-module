@@ -1,0 +1,14 @@
+{
+  "id": "short-circuit",
+  "version": "1.0.0",
+  "title": "Short circuit (BT-MC-05)",
+  "question": "Which maximum and minimum fault currents appear at the origin of the installation and at the end of every circuit?",
+  "entry_point": "lvharness.modules.short_circuit.module:ShortCircuitModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["03_Cortocircuito_y_Protecciones", "BT-MC-05_Cortocircuito"],
+    "en": ["03_Short_Circuit_and_Protection", "LV-MC-05_Short_Circuit"]
+  },
+  "requires": ["supply.system", "supply.short_circuit_ka", "supply.short_circuit_origin", "feeders.sections"],
+  "publishes": ["short_circuit.origin", "short_circuit.circuits"]
+}

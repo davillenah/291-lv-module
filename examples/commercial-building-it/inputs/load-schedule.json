@@ -1,0 +1,119 @@
+{
+ "main_simultaneity": 0.85,
+ "boards": [
+  {
+   "id": "TG",
+   "name": "Tablero general",
+   "simultaneity": 0.8,
+   "circuits": [
+    {
+     "id": "TG-1",
+     "description": "Iluminación planta baja",
+     "kind": "lighting",
+     "phases": 1,
+     "phase": "",
+     "power_w": 3200,
+     "power_factor": 0.95,
+     "utilization": 1.0
+    },
+    {
+     "id": "TG-2",
+     "description": "Tomacorrientes planta baja",
+     "kind": "sockets",
+     "phases": 1,
+     "phase": "",
+     "power_w": 4400,
+     "power_factor": 0.9,
+     "utilization": 0.6
+    },
+    {
+     "id": "TG-3",
+     "description": "Climatización",
+     "kind": "hvac",
+     "phases": 3,
+     "phase": "",
+     "power_w": 18000,
+     "power_factor": 0.85,
+     "utilization": 0.8
+    },
+    {
+     "id": "TG-4",
+     "description": "Ascensor",
+     "kind": "motor",
+     "phases": 3,
+     "phase": "",
+     "power_w": 11000,
+     "power_factor": 0.8,
+     "utilization": 0.5
+    },
+    {
+     "id": "TG-5",
+     "description": "Iluminación de emergencia",
+     "kind": "lighting",
+     "phases": 1,
+     "phase": "T",
+     "power_w": 900,
+     "power_factor": 0.95,
+     "utilization": 1.0
+    }
+   ]
+  },
+  {
+   "id": "TS1",
+   "name": "Tablero seccional piso 1",
+   "simultaneity": 0.7,
+   "circuits": [
+    {
+     "id": "TS1-1",
+     "description": "Iluminación piso 1",
+     "kind": "lighting",
+     "phases": 1,
+     "phase": "",
+     "power_w": 2800,
+     "power_factor": 0.95,
+     "utilization": 1.0
+    },
+    {
+     "id": "TS1-2",
+     "description": "Tomacorrientes piso 1",
+     "kind": "sockets",
+     "phases": 1,
+     "phase": "",
+     "power_w": 5500,
+     "power_factor": 0.9,
+     "utilization": 0.6
+    },
+    {
+     "id": "TS1-3",
+     "description": "Puestos de trabajo",
+     "kind": "power",
+     "phases": 1,
+     "phase": "",
+     "power_w": 6600,
+     "power_factor": 0.9,
+     "utilization": 0.7
+    },
+    {
+     "id": "TS1-4",
+     "description": "Iluminación de pasillos y baños",
+     "kind": "lighting",
+     "phases": 1,
+     "phase": "",
+     "power_w": 3600,
+     "power_factor": 0.95,
+     "utilization": 1.0
+    },
+    {
+     "id": "TS1-5",
+     "description": "Tomacorrientes de servicio",
+     "kind": "sockets",
+     "phases": 1,
+     "phase": "",
+     "power_w": 4800,
+     "power_factor": 0.9,
+     "utilization": 0.6
+    }
+   ]
+  }
+ ]
+}

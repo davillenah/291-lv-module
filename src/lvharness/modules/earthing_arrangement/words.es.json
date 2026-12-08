@@ -1,0 +1,5 @@
+{"dash": "–", "none": "ninguno", "circuit": "Circuito", "device": "Dispositivo", "max": "máxima", "limit": "Límite", "verdict": "Verificación",
+ "complies": "cumple", "fails": "no cumple",
+ "methods": {"TN": "En el esquema TN se verifica Zs ≤ c_min · U0 / Ia, con Zs la impedancia del lazo fase-PE y Ia la corriente que hace actuar al dispositivo.",
+             "TT": "En el esquema TT se verifica Ra ≤ Ra máxima = mín(0,5 · UL / IΔn ; 40 Ω), con UL = 24 V y la resistencia máxima redondeada hacia abajo a dos decimales; la Ra declarada se redondea hacia arriba.",
+             "IT": "En el esquema IT, ante una segunda falla con masas interconectadas, se verifica 2 · Ia · Zs ≤ U (o U0 con neutro distribuido)."}}

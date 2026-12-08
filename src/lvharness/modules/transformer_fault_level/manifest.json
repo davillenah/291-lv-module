@@ -1,0 +1,34 @@
+{
+  "id": "transformer-fault-level",
+  "version": "1.0.0",
+  "title": "Transformer fault level (BT-MC-14)",
+  "question": "Which short-circuit current does the transformer give at its secondary, and does the declared level cover it?",
+  "entry_point": "lvharness.modules.transformer_fault_level.module:TransformerFaultLevelModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": [
+      "03_Protecciones",
+      "BT-MC-14_Nivel_de_Falla_del_Transformador"
+    ],
+    "en": [
+      "03_Protection",
+      "LV-MC-14_Transformer_Fault_Level"
+    ]
+  },
+  "requires": [
+    "supply.system",
+    "supply.short_circuit_ka",
+    "transformer.rating"
+  ],
+  "publishes": [
+    "fault_transformer.origin"
+  ],
+  "installation": {
+    "method": {
+      "supply": [
+        "utility",
+        "utility-standby"
+      ]
+    }
+  }
+}

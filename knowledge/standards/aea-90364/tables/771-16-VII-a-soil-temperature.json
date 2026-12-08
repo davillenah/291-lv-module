@@ -1,0 +1,152 @@
+{
+ "id": "771-16-VII-a-soil-temperature",
+ "title": "Correction factor for soil temperature other than 25 C",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   119
+  ],
+  "clause": "Table 771.16.VII.a"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "correction factor",
+  "soil temperature",
+  "buried"
+ ],
+ "grids": [
+  {
+   "name": "pvc",
+   "columns": [
+    "temperature_c",
+    "factor"
+   ],
+   "rows": [
+    [
+     10,
+     1.16
+    ],
+    [
+     20,
+     1.05
+    ],
+    [
+     25,
+     1
+    ],
+    [
+     30,
+     0.94
+    ],
+    [
+     35,
+     0.88
+    ],
+    [
+     40,
+     0.81
+    ],
+    [
+     45,
+     0.75
+    ],
+    [
+     50,
+     0.66
+    ],
+    [
+     55,
+     0.58
+    ],
+    [
+     60,
+     0.47
+    ],
+    [
+     65,
+     null
+    ],
+    [
+     70,
+     null
+    ],
+    [
+     75,
+     null
+    ],
+    [
+     80,
+     null
+    ]
+   ]
+  },
+  {
+   "name": "xlpe",
+   "columns": [
+    "temperature_c",
+    "factor"
+   ],
+   "rows": [
+    [
+     10,
+     1.11
+    ],
+    [
+     20,
+     1.04
+    ],
+    [
+     25,
+     1
+    ],
+    [
+     30,
+     0.97
+    ],
+    [
+     35,
+     0.93
+    ],
+    [
+     40,
+     0.89
+    ],
+    [
+     45,
+     0.83
+    ],
+    [
+     50,
+     0.79
+    ],
+    [
+     55,
+     0.74
+    ],
+    [
+     60,
+     0.68
+    ],
+    [
+     65,
+     0.63
+    ],
+    [
+     70,
+     0.55
+    ],
+    [
+     75,
+     0.48
+    ],
+    [
+     80,
+     0.4
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

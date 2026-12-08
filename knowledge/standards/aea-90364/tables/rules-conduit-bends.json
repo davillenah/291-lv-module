@@ -1,0 +1,104 @@
+{
+ "id": "rules-conduit-bends",
+ "title": "Engineering rules, conduit bends",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   "52-24"
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "conduit bends",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "conduit-bends.max-three-bends",
+     "mandatory",
+     "max three bends",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "bends_max_between_boxes": 3,
+      "angle_interior_min_degrees": 90
+     },
+     "521.8.8",
+     "AEA 90364-5-52 (2006)",
+     "52-24"
+    ],
+    [
+     "conduit-bends.distance-between-bends",
+     "mandatory",
+     "distance between bends",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "distance_min_times_diameter": 10
+     },
+     "521.8.8",
+     "AEA 90364-5-52 (2006)",
+     "52-24"
+    ],
+    [
+     "conduit-bends.radii-metallic-table-52-11",
+     "mandatory",
+     "radii metallic table 52 11",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "Tabla 52.11",
+     "AEA 90364-5-52 (2006)",
+     "52-24"
+    ],
+    [
+     "conduit-bends.radii-synthetic-table-52-12",
+     "mandatory",
+     "radii synthetic table 52 12",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "Tabla 52.12",
+     "AEA 90364-5-52 (2006)",
+     "52-24"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

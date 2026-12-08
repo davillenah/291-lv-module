@@ -1,0 +1,81 @@
+{
+ "title": "Inputs of load-schedule",
+ "type": "object",
+ "properties": {
+  "boards": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "circuits": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "string"
+        },
+        "id": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "phase": {
+         "type": "string"
+        },
+        "phases": {
+         "type": "number"
+        },
+        "power_factor": {
+         "type": "number"
+        },
+        "power_w": {
+         "type": "number"
+        },
+        "utilization": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "description",
+        "id",
+        "kind",
+        "phase",
+        "phases",
+        "power_factor",
+        "power_w",
+        "utilization"
+       ]
+      }
+     },
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "simultaneity": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "circuits",
+     "id",
+     "name",
+     "simultaneity"
+    ]
+   }
+  },
+  "main_simultaneity": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "boards",
+  "main_simultaneity"
+ ],
+ "additionalProperties": false
+}

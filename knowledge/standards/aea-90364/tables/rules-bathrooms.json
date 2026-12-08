@@ -1,0 +1,240 @@
+{
+ "id": "rules-bathrooms",
+ "title": "Engineering rules, bathrooms",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   6,
+   7,
+   8,
+   10,
+   43
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "bathrooms",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "bathrooms.zone0-shower-without-receptacle",
+     "mandatory",
+     "zone0 shower without receptacle",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_zone0_cm": 10
+     },
+     "701.30.2",
+     "AEA 90364-7-701 (2012)",
+     6
+    ],
+    [
+     "bathrooms.zone1-height",
+     "mandatory",
+     "zone1 height",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_cm": 225
+     },
+     "701.30.3",
+     "AEA 90364-7-701 (2012)",
+     7
+    ],
+    [
+     "bathrooms.zone1-shower-head-mobile",
+     "mandatory",
+     "zone1 shower-head mobile",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "distance_cm": 120
+     },
+     "701.30.3",
+     "AEA 90364-7-701 (2012)",
+     7
+    ],
+    [
+     "bathrooms.zone1-shower-without-receptacle-fixed",
+     "mandatory",
+     "zone1 shower without receptacle fixed",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "distance_horizontal_cm": 60
+     },
+     "701.30.3",
+     "AEA 90364-7-701 (2012)",
+     7
+    ],
+    [
+     "bathrooms.zone2-width",
+     "mandatory",
+     "zone2 width",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "width_cm": 60
+     },
+     "701.30.4",
+     "AEA 90364-7-701 (2012)",
+     7
+    ],
+    [
+     "bathrooms.ip-zone-0",
+     "mandatory",
+     "ip zone 0",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "ip_min": "IPX7",
+      "ip_min_with_jets": "IPX7"
+     },
+     "701.512.2",
+     "AEA 90364-7-701 (2012)",
+     10
+    ],
+    [
+     "bathrooms.ip-zone-1",
+     "mandatory",
+     "ip zone 1",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "ip_min": "IPX5",
+      "ip_min_with_jets": "IPX5"
+     },
+     "701.512.2",
+     "AEA 90364-7-701 (2012)",
+     10
+    ],
+    [
+     "bathrooms.ip-zone-2",
+     "mandatory",
+     "ip zone 2",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "ip_min": "IPX4",
+      "ip_min_with_jets": "IPX5"
+     },
+     "701.512.2",
+     "AEA 90364-7-701 (2012)",
+     10
+    ],
+    [
+     "bathrooms.ip-zone-3",
+     "mandatory",
+     "ip zone 3",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "ip_min": "IPX1",
+      "ip_min_with_jets": "IPX5"
+     },
+     "701.512.2",
+     "AEA 90364-7-701 (2012)",
+     10
+    ],
+    [
+     "bathrooms.residual-current-30ma",
+     "mandatory",
+     "residual-current 30ma",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "i_dn_max_ma": 30
+     },
+     "701.412.5",
+     "AEA 90364-7-701 (2012)",
+     8
+    ],
+    [
+     "bathrooms.spacing-electrical",
+     "mandatory",
+     "spacing electrical",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "loads_max": 1
+     },
+     "701.413.5",
+     "AEA 90364-7-701 (2012)",
+     10
+    ],
+    [
+     "bathrooms.whirlpool-supply",
+     "mandatory",
+     "whirlpool supply",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "i_dn_max_ma": 30,
+      "residual-current_dedicated": true
+     },
+     "771.8.5 s)",
+     "AEA 90364-7-771 (2006)",
+     43
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

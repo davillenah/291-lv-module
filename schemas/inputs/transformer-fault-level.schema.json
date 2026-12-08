@@ -1,0 +1,25 @@
+{
+ "title": "Inputs of transformer-fault-level",
+ "type": "object",
+ "properties": {
+  "copper_loss_w": {
+   "type": "number"
+  },
+  "uk_pct": {
+   "type": "number"
+  },
+  "upstream_sk_mva": {
+   "type": "number"
+  },
+  "voltage_tolerance_pct": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "copper_loss_w",
+  "uk_pct",
+  "upstream_sk_mva",
+  "voltage_tolerance_pct"
+ ],
+ "additionalProperties": false
+}

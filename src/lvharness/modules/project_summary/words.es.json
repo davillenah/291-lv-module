@@ -1,0 +1,4 @@
+{"requirement": "Requisito", "data": "Dato técnico", "supply": "Suministro", "phases": "fases", "demand": "Demanda máxima", "required": "a instalar",
+ "transformer": "Transformador", "loaded": "de carga", "short_circuit": "Cortocircuito en el origen", "minimum": "mínima", "conductors": "Conductores",
+ "circuits": "circuitos", "voltage_drop": "Caída de tensión máxima", "worst": "peor circuito", "protection": "Protecciones", "devices": "aparatos",
+ "earthing": "Protección contra contactos indirectos", "checks_ok": "circuitos verificados", "no_observations": "Sin observaciones."}

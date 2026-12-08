@@ -1,0 +1,15 @@
+{
+  "id": "project-summary",
+  "version": "1.0.0",
+  "title": "Project summary (BT-SP-01)",
+  "question": "What are the main requirements and technical data of the low-voltage design on one page?",
+  "entry_point": "lvharness.modules.project_summary.module:ProjectSummaryModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["00_Sintesis", "BT-SP-01_Sintesis_de_Proyecto"],
+    "en": ["00_Summary", "LV-SP-01_Project_Summary"]
+  },
+  "requires": ["supply.system", "loads.total_demand_kva", "loads.total_required_kva", "transformer.rating", "feeders.sections",
+               "voltage_drop.worst_pct", "short_circuit.origin", "protection.devices", "earthing.checks"],
+  "publishes": ["summary.project"]
+}

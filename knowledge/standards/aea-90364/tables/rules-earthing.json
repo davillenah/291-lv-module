@@ -1,0 +1,318 @@
+{
+ "id": "rules-earthing",
+ "title": "Engineering rules, earthing",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   "54-10",
+   "54-4",
+   "54-5",
+   "54-6",
+   "54-7",
+   "54-8",
+   "54-9"
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "earthing",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "earthing.tt-ra-maximum",
+     "mandatory",
+     "tt ra maximum",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "ra_max_ohm": 40,
+      "voltage_limit_v": 24
+     },
+     "541.3",
+     "AEA 90364-5-54 (2006)",
+     "54-4"
+    ],
+    [
+     "earthing.tt-ra-table-54-1",
+     "mandatory",
+     "tt ra table 54 1",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "column_adopted": 3,
+      "ra_max_general_ohm": 40
+     },
+     "Tabla 54.1",
+     "AEA 90364-5-54 (2006)",
+     "54-5"
+    ],
+    [
+     "earthing.electrodes-materials-resistance",
+     "mandatory",
+     "electrodes materials resistance",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "542.2.1",
+     "AEA 90364-5-54 (2006)",
+     "54-5"
+    ],
+    [
+     "earthing.electrodes-dimensions-table-54-2",
+     "mandatory",
+     "electrodes dimensions table 54 2",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "Tabla 54.2",
+     "AEA 90364-5-54 (2006)",
+     "54-6"
+    ],
+    [
+     "earthing.rod-minimum",
+     "mandatory",
+     "rod minimum",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "diameter_mm": 16,
+      "length_mm": 1500,
+      "rod_steel_copper_min": "JL or JA 14 x 1500 mm"
+     },
+     "542.2.3",
+     "AEA 90364-5-54 (2006)",
+     "54-8"
+    ],
+    [
+     "earthing.reinforcement-no-electrode",
+     "prohibited",
+     "reinforcement no electrode",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "542.2.3",
+     "AEA 90364-5-54 (2006)",
+     "54-8"
+    ],
+    [
+     "earthing.ring-foundations-two-driven",
+     "mandatory",
+     "ring foundations two driven",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "electrodes_driven_min": 2
+     },
+     "542.2.3",
+     "AEA 90364-5-54 (2006)",
+     "54-8"
+    ],
+    [
+     "earthing.conduits-no-electrode",
+     "prohibited",
+     "conduits no electrode",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "542.2.6",
+     "AEA 90364-5-54 (2006)",
+     "54-8"
+    ],
+    [
+     "earthing.electrode-chamber-inspection",
+     "mandatory",
+     "electrode chamber inspection",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "542.2.6 Nota 2",
+     "AEA 90364-5-54 (2006)",
+     "54-8"
+    ],
+    [
+     "earthing.rods-spacing",
+     "recommended",
+     "rods spacing",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "spacing_min_times_length": 2
+     },
+     "542.2.2 Nota",
+     "AEA 90364-5-54 (2006)",
+     "54-7"
+    ],
+    [
+     "earthing.verify-per-measurement",
+     "mandatory",
+     "verify per measurement",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "542.2.2",
+     "AEA 90364-5-54 (2006)",
+     "54-7"
+    ],
+    [
+     "earthing.conductor-buried-table-54-3",
+     "mandatory",
+     "conductor buried table 54 3",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "cu_mm2": {
+       "protected_corrosion_and_mechanical": 4,
+       "protected_corrosion_without_mechanical": 16,
+       "without_protection_corrosion": 25
+      },
+      "fe_mm2": {
+       "protected_corrosion_and_mechanical": 10,
+       "protected_corrosion_without_mechanical": 16,
+       "without_protection_corrosion": 50
+      }
+     },
+     "Tabla 54.3",
+     "AEA 90364-5-54 (2006)",
+     "54-9"
+    ],
+    [
+     "earthing.bar-measurement-dimensions",
+     "mandatory",
+     "bar measurement dimensions",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "width_mm": 30,
+      "thickness_mm": 3,
+      "length_mm": 100,
+      "perforations_min": 5
+     },
+     "542.4",
+     "AEA 90364-5-54 (2006)",
+     "54-9"
+    ],
+    [
+     "earthing.bep-mandatory",
+     "mandatory",
+     "bep mandatory",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "542.4.1",
+     "AEA 90364-5-54 (2006)",
+     "54-9"
+    ],
+    [
+     "earthing.bep-disconnection-individual",
+     "mandatory",
+     "bep disconnection individual",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "542.4.2",
+     "AEA 90364-5-54 (2006)",
+     "54-10"
+    ],
+    [
+     "earthing.conductor-fe-colour",
+     "recommended",
+     "conductor fe colour",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "mark": "FE",
+      "colour_recommended": "white"
+     },
+     "542.4.1 Nota 2",
+     "AEA 90364-5-54 (2006)",
+     "54-10"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

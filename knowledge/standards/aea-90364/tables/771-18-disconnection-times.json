@@ -1,0 +1,199 @@
+{
+ "id": "771-18-disconnection-times",
+ "title": "Disconnection times, touch voltage limits and earth resistance",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [],
+  "clause": "771.18, Table 771.18.III"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "disconnection time",
+  "touch voltage",
+  "earth resistance",
+  "tt",
+  "tn"
+ ],
+ "grids": [
+  {
+   "name": "tn_times",
+   "columns": [
+    "u0_v",
+    "max_time_s",
+    "max_time_other_s"
+   ],
+   "rows": [
+    [
+     120,
+     0.4,
+     null
+    ],
+    [
+     230,
+     0.2,
+     5.0
+    ],
+    [
+     400,
+     0.06,
+     0.2
+    ]
+   ]
+  },
+  {
+   "name": "tt_times",
+   "columns": [
+    "u0_v",
+    "max_time_s",
+    "max_time_other_s"
+   ],
+   "rows": [
+    [
+     120,
+     0.2,
+     null
+    ],
+    [
+     230,
+     0.06,
+     0.2
+    ],
+    [
+     400,
+     0.01,
+     0.02
+    ]
+   ]
+  },
+  {
+   "name": "sectional_time_s",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "TT",
+     1.0
+    ],
+    [
+     "TN",
+     2.0
+    ]
+   ]
+  },
+  {
+   "name": "sectional_time_selectivity_tn_s",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "tn",
+     5.0
+    ]
+   ]
+  },
+  {
+   "name": "ra_max_ohm",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "ra_max",
+     40.0
+    ],
+    [
+     "adoption_factor",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "touch_voltage_limit_v",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "general",
+     24.0
+    ],
+    [
+     "column_1",
+     50.0
+    ]
+   ]
+  },
+  {
+   "name": "protective_conductor_steps",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "equal_to_phase_up_to_mm2",
+     16
+    ],
+    [
+     "fixed_mm2",
+     16
+    ],
+    [
+     "fixed_up_to_mm2",
+     35
+    ],
+    [
+     "upper_divisor",
+     2
+    ]
+   ]
+  },
+  {
+   "name": "neutral_equal_to_phase_up_to_mm2",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "copper",
+     16
+    ]
+   ]
+  },
+  {
+   "name": "main_bonding",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "factor_of_largest_pe",
+     0.5
+    ],
+    [
+     "minimum_mm2",
+     6
+    ],
+    [
+     "maximum_mm2",
+     25
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Main bonding conductor: not less than half of the largest PE, minimum 6 mm2 (copper), may be limited to 25 mm2 (copper); AEA 90364-5-54 (2006), 544.1.1.",
+  "Protective conductor steps: equal to the phase section up to equal_to_phase_up_to_mm2; fixed_mm2 up to fixed_up_to_mm2; above that the phase section divided by upper_divisor.",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

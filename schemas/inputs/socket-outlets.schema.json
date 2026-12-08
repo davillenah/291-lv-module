@@ -1,0 +1,63 @@
+{
+ "title": "Inputs of socket-outlets",
+ "type": "object",
+ "properties": {
+  "mounting_height_m": {
+   "type": "number"
+  },
+  "norm_section": {
+   "type": "string"
+  },
+  "rooms": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "count": {
+      "type": "number"
+     },
+     "id": {
+      "type": "string"
+     },
+     "length_m": {
+      "type": "number"
+     },
+     "name": {
+      "type": "string"
+     },
+     "narrow": {
+      "type": "boolean"
+     },
+     "special_use": {
+      "type": "boolean"
+     },
+     "use": {
+      "type": "string"
+     },
+     "wet": {},
+     "width_m": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "count",
+     "id",
+     "length_m",
+     "name",
+     "narrow",
+     "special_use",
+     "use",
+     "wet",
+     "width_m"
+    ]
+   }
+  }
+ },
+ "required": [
+  "mounting_height_m",
+  "norm_section",
+  "rooms"
+ ],
+ "additionalProperties": false
+}

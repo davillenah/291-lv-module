@@ -1,0 +1,8 @@
+{
+  "no_harmonics": "No circuit declares third-harmonic content.", "factor_word": "factor", "applied": {"line": "applied to the line", "neutral": "applied to the neutral"},
+  "dash": "–", "none": "none", "circuit": "Circuit", "ib": "Ib [A]", "method": "Method", "factor": "Total factor", "iz": "Iz [A]",
+  "section": "Section [mm²]", "pe": "PE [mm²]", "neutral": "N [mm²]", "bound": "Set by", "complies": "complies", "fails": "does not comply",
+  "no_protection": "No circuit declares its protection: the coordination is checked in the protection report.",
+  "bounds": {"ampacity": "current capacity", "voltage drop": "voltage drop", "minimum": "minimum section"},
+  "material": {"copper": "copper", "aluminium": "aluminium"}
+}

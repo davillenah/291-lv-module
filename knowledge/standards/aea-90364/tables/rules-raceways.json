@@ -1,0 +1,313 @@
+{
+ "id": "rules-raceways",
+ "title": "Engineering rules, raceways",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   13,
+   43,
+   54,
+   58,
+   63,
+   64,
+   71,
+   83,
+   182
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "raceways",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "raceways.orthogonality",
+     "mandatory",
+     "orthogonality",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "diagonal_allowed": false
+     },
+     "771.12.3.1",
+     "AEA 90364-7-771 (2006)",
+     54
+    ],
+    [
+     "raceways.distance-boxes-a-frames-floors-ceilings",
+     "mandatory",
+     "distance boxes a frames floors ceilings",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "a_frame_max_m": 0.25,
+      "a_ceiling_max_m": 0.3,
+      "a_floor_max_m": 0.2
+     },
+     "771.12.3.1",
+     "AEA 90364-7-771 (2006)",
+     54
+    ],
+    [
+     "raceways.bends-max-between-boxes",
+     "mandatory",
+     "bends max between boxes",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "bends_max": 3
+     },
+     "771.12.3.1",
+     "AEA 90364-7-771 (2006)",
+     54
+    ],
+    [
+     "raceways.distance-between-bends",
+     "mandatory",
+     "distance between bends",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "distance_min_in_diameters_exteriors": 10
+     },
+     "771.12.3.8.5",
+     "AEA 90364-7-771 (2006)",
+     64
+    ],
+    [
+     "raceways.boxes-step-distance",
+     "mandatory",
+     "boxes step distance",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "horizontal_max_m": 12,
+      "vertical_max_m": 15
+     },
+     "771.12.3.8.3",
+     "AEA 90364-7-771 (2006)",
+     63
+    ],
+    [
+     "raceways.fixing-flexible",
+     "mandatory",
+     "fixing flexible",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "spacing_max_m": 1
+     },
+     "771.12.3.3.4 b)",
+     "AEA 90364-7-771 (2006)",
+     58
+    ],
+    [
+     "raceways.fill-max-conduits-no-tabulated",
+     "mandatory",
+     "fill max conduits no tabulated",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "occupancy_max_pct": 35,
+      "spare_free_min_pct": 65
+     },
+     "771.12.3.13.4",
+     "AEA 90364-7-771 (2006)",
+     83
+    ],
+    [
+     "raceways.diameter-min-main-sectional",
+     "mandatory",
+     "diameter min main sectional",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "diameter_internal_min_mm": 15,
+      "designation": "RL 19 / RS 19",
+      "section_min_other_shapes_mm2": 200
+     },
+     "771.12.3.13.4",
+     "AEA 90364-7-771 (2006)",
+     83
+    ],
+    [
+     "raceways.diameter-min-final",
+     "mandatory",
+     "diameter min final",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "diameter_internal_min_mm": 13,
+      "designation": "RL 16 / RS 16",
+      "section_min_other_shapes_mm2": 150
+     },
+     "771.12.3.13.4",
+     "AEA 90364-7-771 (2006)",
+     83
+    ],
+    [
+     "raceways.board-main-a-sectional",
+     "mandatory",
+     "board main a sectional",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "designation_min": "R19",
+      "inches": 0.75
+     },
+     "771.8.5 t)",
+     "AEA 90364-7-771 (2006)",
+     43
+    ],
+    [
+     "raceways.recommendation-r25-dwellings",
+     "recommended",
+     "recommendation r25 dwellings",
+     [
+      "dwellings"
+     ],
+     {
+      "designation": "R25",
+      "inches": 1
+     },
+     "770.7.1",
+     "AEA 90364-7-770 (2017)",
+     13
+    ],
+    [
+     "raceways.one-conductor-in-conduit-metallic",
+     "prohibited",
+     "one conductor in conduit metallic",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {},
+     "771.12.3.13.4",
+     "AEA 90364-7-771 (2006)",
+     83
+    ],
+    [
+     "raceways.one-conductor-in-conduit-no-metallic",
+     "mandatory",
+     "one conductor in conduit no metallic",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "ratio_diameter_min": 1.5
+     },
+     "771.12.3.13.4",
+     "AEA 90364-7-771 (2006)",
+     83
+    ],
+    [
+     "raceways.profiles-occupancy",
+     "mandatory",
+     "profiles occupancy",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "occupancy_max_couplings_exteriors_pct": 45,
+      "occupancy_max_couplings_interiors_pct": 35
+     },
+     "771.12.3.10.2",
+     "AEA 90364-7-771 (2006)",
+     71
+    ],
+    [
+     "raceways.columns-luminaires-35pct",
+     "mandatory",
+     "columns luminaires 35pct",
+     [
+      "outdoor lighting"
+     ],
+     {
+      "occupancy_max_pct": 35
+     },
+     "771-B.8.3.7",
+     "AEA 90364-7-771 (2006)",
+     182
+    ],
+    [
+     "raceways.bends-factory-table",
+     "mandatory",
+     "bends factory table",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "unit": "mm",
+      "fields": [
+       "designacion_IRAM_mm",
+       "radio_min",
+       "radio_max"
+      ]
+     },
+     "Tabla 771.12.VIII",
+     "AEA 90364-7-771 (2006)",
+     64
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "771-16-VII-c-buried-direct-grouping",
+ "title": "Reduction factors for more than one circuit, directly buried cables",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   120
+  ],
+  "clause": "Table 771.16.VII.c"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "correction factor",
+  "grouping",
+  "buried"
+ ],
+ "grids": [
+  {
+   "name": "grouping",
+   "columns": [
+    "circuits",
+    "touching",
+    "1 diameter",
+    "0.125 m",
+    "0.25 m",
+    "0.5 m"
+   ],
+   "rows": [
+    [
+     2,
+     0.75,
+     0.8,
+     0.85,
+     0.9,
+     0.9
+    ],
+    [
+     3,
+     0.65,
+     0.7,
+     0.75,
+     0.8,
+     0.85
+    ],
+    [
+     4,
+     0.6,
+     0.6,
+     0.7,
+     0.75,
+     0.8
+    ],
+    [
+     5,
+     0.55,
+     0.55,
+     0.65,
+     0.7,
+     0.8
+    ],
+    [
+     6,
+     0.5,
+     0.55,
+     0.6,
+     0.7,
+     0.8
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feeder-sizing",
+  "version": "1.0.0",
+  "title": "Feeder sizing (BT-MC-03)",
+  "question": "Which conductor section carries the design current of every circuit under its installation conditions?",
+  "entry_point": "lvharness.modules.feeder_sizing.module:FeederSizingModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["02_Conductores", "BT-MC-03_Dimensionamiento_de_Alimentadores"],
+    "en": ["02_Conductors", "LV-MC-03_Feeder_Sizing"]
+  },
+  "requires": ["supply.system", "design.conditions", "design.criteria", "loads.circuits"],
+  "publishes": ["feeders.sections"]
+}

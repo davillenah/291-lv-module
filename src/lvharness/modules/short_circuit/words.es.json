@@ -1,0 +1,3 @@
+{"circuit": "Circuito", "section": "Sección [mm²]", "length": "Longitud [m]", "max": "Ik máxima al final [kA]", "min": "Ik mínima al final [kA]",
+ "origin_project": "declarada por el proyecto", "origin_norm": "valor normativo por defecto, pendiente de revisión",
+ "motors_negligible": "El aporte de los motores es despreciable frente a la corriente de la red.", "motors_significant": "El aporte de los motores no es despreciable y se suma a la corriente de la red."}

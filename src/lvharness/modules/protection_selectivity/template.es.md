@@ -1,0 +1,38 @@
+# Introducción
+
+La presente memoria verifica cada dispositivo de protección: su poder de corte frente a la corriente máxima de cortocircuito, la protección del cable contra la sobrecarga y contra la solicitación térmica, el disparo magnético con la corriente mínima y la selectividad con el dispositivo aguas arriba.
+
+# Datos de diseño
+
+Las corrientes de proyecto, las capacidades de corriente y las secciones provienen del dimensionamiento de conductores; las corrientes de cortocircuito, de la memoria de cortocircuito. Las corrientes asignadas, los poderes de corte y la energía pasante de cada dispositivo son datos del fabricante declarados por el proyecto. Los datos normativos provienen de: @@NORM_TABLES@@.
+
+# Metodología general de cálculo
+
+- Poder de corte: Icu no menor que la corriente máxima de cortocircuito en el origen (conservador para tableros aguas abajo).
+- Sobrecarga: Ib ≤ In ≤ Iz e I2 = k2 · In ≤ 1,45 · Iz.
+- Disparo magnético: la corriente mínima al final del circuito no es menor que el múltiplo superior de la curva por In.
+- Solicitación térmica: k² · S² ≥ I²t, con la energía pasante del dispositivo.
+- Selectividad: In aguas arriba / In aguas abajo no menor que @@RATIO@@ (parte térmica); la parte magnética es selectiva hasta la corriente que el dispositivo aguas arriba no debe disparar, y es total si esa corriente alcanza el máximo de cortocircuito.
+
+# Desarrollo del cálculo
+
+@@DEVICE_TABLE@@
+
+# Resultados
+
+Dispositivos que no cumplen alguna verificación: @@FAILING@@.
+
+# Conclusiones
+
+Un dispositivo que no cumple impide emitir los documentos hasta que se adopte otra corriente asignada, otra curva u otro poder de corte. Los valores normativos permanecen pendientes de revisión.
+
+# Referencias
+
+- Dimensionamiento de conductores y cortocircuito del proyecto.
+- Datos normativos de `knowledge/standards`: @@NORM_TABLES@@.
+
+# Anexos
+
+## Anexo A - Datos de entrada
+
+Los datos de entrada son los dispositivos declarados por el proyecto.

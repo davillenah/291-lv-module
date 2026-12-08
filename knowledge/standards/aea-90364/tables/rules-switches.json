@@ -1,0 +1,139 @@
+{
+ "id": "rules-switches",
+ "title": "Engineering rules, switches",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   37,
+   43,
+   44
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "switches",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "switches.height-centre",
+     "mandatory",
+     "height centre",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_min_m": 0.9,
+      "height_max_m": 1.3,
+      "height_recommended_m": 1.1
+     },
+     "771.8.6.1",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "switches.distance-frame",
+     "mandatory",
+     "distance frame",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "distance_max_frame_m": 0.15
+     },
+     "771.8.6.1",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "switches.corridors-larger-3m",
+     "mandatory",
+     "corridors larger 3m",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "length_threshold_m": 3,
+      "distance_max_between_switches_m": 6,
+      "distance_max_access_m": 0.15
+     },
+     "771.8.6.1",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "switches.lifts",
+     "mandatory",
+     "lifts",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "distance_max_a_door_lift_m": 2
+     },
+     "771.8.6.1",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "switches.no-share-box-with-sockets-low",
+     "mandatory",
+     "no share box with sockets low",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_threshold_m": 0.9
+     },
+     "771.8.5 p)",
+     "AEA 90364-7-771 (2006)",
+     43
+    ],
+    [
+     "switches.garages-height-minimum",
+     "mandatory",
+     "garages height minimum",
+     [
+      "garages"
+     ],
+     {
+      "height_min_m": 1.5
+     },
+     "771.8.3.4",
+     "AEA 90364-7-771 (2006)",
+     37
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

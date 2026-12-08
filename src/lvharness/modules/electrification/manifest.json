@@ -1,0 +1,14 @@
+{
+  "id": "electrification",
+  "version": "1.0.0",
+  "title": "Degree of electrification (BT-MC-13)",
+  "question": "Which degree of electrification applies to the premises and which simultaneity does the standard allow?",
+  "entry_point": "lvharness.modules.electrification.module:ElectrificationModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["01_Cargas_y_Suministro", "BT-MC-13_Grado_de_Electrificacion"],
+    "en": ["01_Loads_and_Supply", "LV-MC-13_Electrification_Degree"]
+  },
+  "requires": ["loads.boards", "loads.circuits"],
+  "publishes": ["electrification.degree"]
+}

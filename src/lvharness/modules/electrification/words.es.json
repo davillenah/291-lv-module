@@ -1,0 +1,2 @@
+{"board": "Tablero", "circuits": "Circuitos", "count_coefficient": "Coeficiente por cantidad de circuitos", "declared": "Simultaneidad declarada", "no_data": "sin dato en la norma",
+ "premises": {"dwelling": "vivienda", "office": "oficina", "premises": "local"}, "degrees": {"minimum": "mínimo", "medium": "medio", "high": "elevado", "superior": "superior"}}

@@ -1,0 +1,163 @@
+{
+ "feeders": [
+  {
+   "circuit": "TG-1",
+   "section_type": "final_lighting",
+   "length_m": 45,
+   "method": "B2",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  },
+  {
+   "circuit": "TG-2",
+   "section_type": "socket_outlets",
+   "length_m": 40,
+   "method": "B2",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  },
+  {
+   "circuit": "TG-3",
+   "section_type": "sectional",
+   "length_m": 35,
+   "method": "E",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 40,
+   "protection_type": "mccb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 40,
+   "route": []
+  },
+  {
+   "circuit": "TG-4",
+   "section_type": "specific_use",
+   "length_m": 28,
+   "method": "C",
+   "grouped_circuits": 2,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "protection_in_a": 25,
+   "protection_type": "mcb",
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  },
+  {
+   "circuit": "TS1-1",
+   "section_type": "final_lighting",
+   "length_m": 30,
+   "method": "B2",
+   "grouped_circuits": 3,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  },
+  {
+   "circuit": "TS1-2",
+   "section_type": "socket_outlets",
+   "length_m": 25,
+   "method": "B2",
+   "grouped_circuits": 3,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  },
+  {
+   "circuit": "TS1-3",
+   "section_type": "socket_outlets",
+   "length_m": 22,
+   "method": "C",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  },
+  {
+   "circuit": "TG-5",
+   "section_type": "final_lighting",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": [
+    {
+     "kind": "tray_perforated",
+     "length_m": 30,
+     "circuits": 2,
+     "ambient_c": 30,
+     "soil_c": 20,
+     "rho_kmw": 2.5
+    },
+    {
+     "kind": "conduit_air",
+     "length_m": 20,
+     "circuits": 1,
+     "ambient_c": 30,
+     "soil_c": 20,
+     "rho_kmw": 2.5
+    }
+   ]
+  },
+  {
+   "circuit": "TS1-4",
+   "section_type": "final_lighting",
+   "length_m": 38,
+   "method": "B2",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  },
+  {
+   "circuit": "TS1-5",
+   "section_type": "socket_outlets",
+   "length_m": 33,
+   "method": "B2",
+   "grouped_circuits": 1,
+   "parallel": 1,
+   "conductor_class": 2,
+   "neutral": true,
+   "spacing": "",
+   "d2_column": "",
+   "third_harmonic_pct": 0,
+   "route": []
+  }
+ ]
+}

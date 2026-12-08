@@ -1,0 +1,3 @@
+{"none": "No se declaran.", "bathroom": "Baño", "limit": "Límite", "zone2": "Radio zona 2", "verdict": "Verificación", "complies": "cumple", "fails": "no cumple",
+ "point": "Punto de carga", "sockets": "Tomas", "sockets_ok": "Cantidad de tomas", "half_ok": "Circuito ≥ mitad de las bocas", "minimum_ok": "Corriente mínima",
+ "residual_ok": "Diferencial", "dc_ok": "Detección de c.c."}

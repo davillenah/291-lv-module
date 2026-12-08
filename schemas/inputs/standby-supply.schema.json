@@ -1,0 +1,40 @@
+{
+ "title": "Inputs of standby-supply",
+ "type": "object",
+ "properties": {
+  "autonomy_min": {
+   "type": "number"
+  },
+  "essential": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "circuit": {
+      "type": "string"
+     },
+     "topology": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "circuit",
+     "topology"
+    ]
+   }
+  },
+  "ups_circuits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "autonomy_min",
+  "essential",
+  "ups_circuits"
+ ],
+ "additionalProperties": false
+}

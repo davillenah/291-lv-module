@@ -1,0 +1,29 @@
+{
+ "title": "Inputs of motor-circuits",
+ "type": "object",
+ "properties": {
+  "motors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "circuit": {
+      "type": "string"
+     },
+     "topology": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "circuit",
+     "topology"
+    ]
+   }
+  }
+ },
+ "required": [
+  "motors"
+ ],
+ "additionalProperties": false
+}

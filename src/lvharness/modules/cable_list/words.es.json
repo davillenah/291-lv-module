@@ -1,0 +1,3 @@
+{"dash": "–", "circuit": "Circuito", "board": "Tablero", "cable": "Cable", "length": "Longitud [m]", "protection": "Protección", "drop": "Caída",
+ "material": "Material", "insulation": "Aislación", "section": "Sección [mm²]", "total_length": "Longitud a proveer por conductor [m]",
+ "materials": {"copper": "cobre", "aluminium": "aluminio"}}

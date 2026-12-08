@@ -1,0 +1,73 @@
+{
+ "title": "Inputs of special-locations",
+ "type": "object",
+ "properties": {
+  "bathrooms": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "current_a": {
+      "type": "number"
+     },
+     "distance_m": {
+      "type": "number"
+     },
+     "id": {
+      "type": "string"
+     },
+     "partition_width_m": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "current_a",
+     "distance_m",
+     "id",
+     "partition_width_m"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "charging_points": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "circuit_a": {
+      "type": "number"
+     },
+     "dc_detection_ma": {
+      "type": "number"
+     },
+     "id": {
+      "type": "string"
+     },
+     "outlet_max_a": {
+      "type": "number"
+     },
+     "residual_ma": {
+      "type": "number"
+     },
+     "sockets": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "circuit_a",
+     "dc_detection_ma",
+     "id",
+     "outlet_max_a",
+     "residual_ma",
+     "sockets"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "bathrooms",
+  "charging_points"
+ ],
+ "additionalProperties": false
+}

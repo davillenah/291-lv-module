@@ -1,0 +1,253 @@
+{
+ "id": "design-criteria-starting-values",
+ "title": "Starting values proposed for the design criteria",
+ "source": {
+  "file": "library/standards/source platform proposal.pdf",
+  "pages": []
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "design criteria",
+  "starting values"
+ ],
+ "grids": [
+  {
+   "name": "criteria",
+   "columns": [
+    "id",
+    "group",
+    "label",
+    "unit",
+    "type",
+    "options",
+    "min",
+    "max",
+    "default"
+   ],
+   "rows": [
+    [
+     "nominal_voltage_v",
+     "Supply",
+     "Nominal voltage (three-phase)",
+     "V",
+     "choice",
+     [
+      220,
+      380,
+      400
+     ],
+     null,
+     null,
+     380
+    ],
+    [
+     "frequency_hz",
+     "Supply",
+     "Frequency",
+     "Hz",
+     "choice",
+     [
+      50,
+      60
+     ],
+     null,
+     null,
+     50
+    ],
+    [
+     "socket_height_m",
+     "Mounting heights",
+     "Socket outlets height",
+     "m",
+     "number",
+     null,
+     0.1,
+     2.0,
+     0.3
+    ],
+    [
+     "switch_height_m",
+     "Mounting heights",
+     "Light switches height",
+     "m",
+     "number",
+     null,
+     0.5,
+     1.6,
+     1.1
+    ],
+    [
+     "board_height_m",
+     "Mounting heights",
+     "Board operating height (top)",
+     "m",
+     "number",
+     null,
+     1.0,
+     2.2,
+     1.8
+    ],
+    [
+     "vd_sectional_pct",
+     "Voltage drop",
+     "Maximum drop in sectional lines (feeders)",
+     "%",
+     "number",
+     null,
+     1,
+     5,
+     1
+    ],
+    [
+     "vd_lighting_sockets_pct",
+     "Voltage drop",
+     "Maximum drop in lighting and socket circuits",
+     "%",
+     "number",
+     null,
+     3,
+     10,
+     3
+    ],
+    [
+     "vd_motors_pct",
+     "Voltage drop",
+     "Maximum drop in motor circuits",
+     "%",
+     "number",
+     null,
+     5,
+     15,
+     5
+    ],
+    [
+     "conductor_material",
+     "Conductors",
+     "Conductor material",
+     "",
+     "choice",
+     [
+      "cobre",
+      "aluminio"
+     ],
+     null,
+     null,
+     "copper"
+    ],
+    [
+     "insulation",
+     "Conductors",
+     "Insulation",
+     "",
+     "choice",
+     [
+      "XLPE",
+      "PVC"
+     ],
+     null,
+     null,
+     "XLPE"
+    ],
+    [
+     "min_section_lighting_mm2",
+     "Conductors",
+     "Minimum section, lighting circuits",
+     "mm²",
+     "number",
+     null,
+     1.5,
+     6,
+     1.5
+    ],
+    [
+     "min_section_sockets_mm2",
+     "Conductors",
+     "Minimum section, socket circuits",
+     "mm²",
+     "number",
+     null,
+     2.5,
+     10,
+     2.5
+    ],
+    [
+     "rcd_sensitivity_ma",
+     "Protection",
+     "Residual current device sensitivity",
+     "mA",
+     "choice",
+     [
+      10,
+      30,
+      100,
+      300
+     ],
+     null,
+     null,
+     30
+    ],
+    [
+     "board_spare_pct",
+     "Protection",
+     "Spare capacity in boards",
+     "%",
+     "number",
+     null,
+     5,
+     100,
+     20
+    ],
+    [
+     "raceway_fill_max_pct",
+     "Raceways",
+     "Maximum raceway fill",
+     "%",
+     "number",
+     null,
+     40,
+     60,
+     40
+    ],
+    [
+     "ambient_temp_c",
+     "Installation conditions",
+     "Ambient air temperature",
+     "°C",
+     "number",
+     null,
+     10,
+     60,
+     40
+    ],
+    [
+     "soil_temp_c",
+     "Installation conditions",
+     "Soil temperature (buried cables)",
+     "°C",
+     "number",
+     null,
+     10,
+     40,
+     25
+    ],
+    [
+     "soil_resistivity_kmw",
+     "Installation conditions",
+     "Soil thermal resistivity",
+     "K·m/W",
+     "number",
+     null,
+     0.5,
+     3,
+     1
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Starting values proposed by the source platform, NOT validated against the standards. A project overrides any of them.",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

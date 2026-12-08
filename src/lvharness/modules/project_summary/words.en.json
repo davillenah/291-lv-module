@@ -1,0 +1,4 @@
+{"requirement": "Requirement", "data": "Technical data", "supply": "Supply", "phases": "phases", "demand": "Maximum demand", "required": "to install",
+ "transformer": "Transformer", "loaded": "loaded", "short_circuit": "Short circuit at the origin", "minimum": "minimum", "conductors": "Conductors",
+ "circuits": "circuits", "voltage_drop": "Maximum voltage drop", "worst": "worst circuit", "protection": "Protection", "devices": "devices",
+ "earthing": "Protection against indirect contact", "checks_ok": "circuits verified", "no_observations": "No observations."}

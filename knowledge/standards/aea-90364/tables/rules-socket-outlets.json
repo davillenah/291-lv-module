@@ -1,0 +1,350 @@
+{
+ "id": "rules-socket-outlets",
+ "title": "Engineering rules, socket outlets",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   12,
+   13,
+   24,
+   36,
+   41,
+   43,
+   44
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "socket outlets",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "socket-outlets.height-edge-lower-771",
+     "mandatory",
+     "height edge lower 771",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_min_m": 0.15,
+      "reference": "lower edge of the box"
+     },
+     "771.8.6.2",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "socket-outlets.height-edge-lower-770",
+     "mandatory",
+     "height edge lower 770",
+     [
+      "dwellings"
+     ],
+     {
+      "height_min_m": 0.2,
+      "height_max_m": 0.3,
+      "reference": "lower edge of the box"
+     },
+     "770.7.2",
+     "AEA 90364-7-770 (2017)",
+     13
+    ],
+    [
+     "socket-outlets.worktops-771",
+     "mandatory",
+     "worktops 771",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_min_over_worktop_m": 0.1
+     },
+     "771.8.6.2",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "socket-outlets.worktops-770",
+     "mandatory",
+     "worktops 770",
+     [
+      "dwellings"
+     ],
+     {
+      "height_min_over_worktop_m": 0.1
+     },
+     "770.7.2",
+     "AEA 90364-7-770 (2017)",
+     13
+    ],
+    [
+     "socket-outlets.children-low-2x10t-771",
+     "mandatory",
+     "children low 2x10t 771",
+     [
+      "dwellings"
+     ],
+     {
+      "height_threshold_m": 0.9,
+      "type": "2x10+PE IRAM 2071 screened"
+     },
+     "771.8.6.2",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "socket-outlets.hosing-771",
+     "mandatory",
+     "hosing 771",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_min_m": 0.2,
+      "ip_over_height": "IP20",
+      "ip_under_height": "IP54"
+     },
+     "771.8.6.2",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "socket-outlets.hosing-770",
+     "mandatory",
+     "hosing 770",
+     [
+      "dwellings"
+     ],
+     {
+      "height_min_m": 0.3
+     },
+     "770.7.2",
+     "AEA 90364-7-770 (2017)",
+     13
+    ],
+    [
+     "socket-outlets.holes-towards-above",
+     "recommended",
+     "holes towards above",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {},
+     "771.8.6.2",
+     "AEA 90364-7-771 (2006)",
+     44
+    ],
+    [
+     "socket-outlets.mixed-under-090",
+     "prohibited",
+     "mixed under 090",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_threshold_m": 0.9
+     },
+     "771.8.5 p)",
+     "AEA 90364-7-771 (2006)",
+     43
+    ],
+    [
+     "socket-outlets.toilet-socket-in-lighting",
+     "mandatory",
+     "toilet socket in lighting",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {},
+     "771.8.5 n)",
+     "AEA 90364-7-771 (2006)",
+     43
+    ],
+    [
+     "socket-outlets.ate-colour-red",
+     "mandatory",
+     "ate colour red",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "colour": "red"
+     },
+     "771.7.6 c1) II",
+     "AEA 90364-7-771 (2006)",
+     24
+    ],
+    [
+     "socket-outlets.schools-classrooms-blackboard",
+     "mandatory",
+     "schools classrooms blackboard",
+     [
+      "educational establishments"
+     ],
+     {
+      "height_outlet_low_min_m": 0.2,
+      "height_outlet_low_max_m": 0.4,
+      "height_outlet_high_m": 2.3,
+      "outlets": 2
+     },
+     "771.8.4 j)",
+     "AEA 90364-7-771 (2006)",
+     41
+    ],
+    [
+     "socket-outlets.schools-initial-1-7m",
+     "prohibited",
+     "schools initial 1 7m",
+     [
+      "educational establishments"
+     ],
+     {
+      "height_min_m": 1.7
+     },
+     "771.8.4 j)",
+     "AEA 90364-7-771 (2006)",
+     41
+    ],
+    [
+     "socket-outlets.store-perimeter",
+     "mandatory",
+     "store perimeter",
+     [
+      "stores and processing of non-flammable substances"
+     ],
+     {
+      "perimeter_per_outlet_use_general_m": 9,
+      "outlets_minimum_use_general": 2,
+      "perimeter_per_outlet_use_special_m": 18,
+      "outlets_minimum_use_special": 1
+     },
+     "771.8.3.3.3.1 a 771.8.3.3.3.4",
+     "AEA 90364-7-771 (2006)",
+     36
+    ],
+    [
+     "socket-outlets.ev-mode-0-2-interior",
+     "mandatory",
+     "ev mode 0 2 interior",
+     [
+      "electric vehicles"
+     ],
+     {
+      "type": "IRAM 2071",
+      "current_a": 10
+     },
+     "722, apartado 3.4.1",
+     "AEA 90364-7-722 (2018)",
+     13
+    ],
+    [
+     "socket-outlets.ev-one-vehicle-per-module",
+     "prohibited",
+     "ev one vehicle per module",
+     [
+      "electric vehicles"
+     ],
+     {
+      "vehicles_max_per_module": 1
+     },
+     "722, apartado 3.1",
+     "AEA 90364-7-722 (2018)",
+     12
+    ],
+    [
+     "socket-outlets.ev-residual-current-30ma-class-a",
+     "mandatory",
+     "ev residual-current 30ma class a",
+     [
+      "electric vehicles"
+     ],
+     {
+      "i_dn_max_ma": 30,
+      "class": "A"
+     },
+     "722, apartado 3.2",
+     "AEA 90364-7-722 (2018)",
+     12
+    ],
+    [
+     "socket-outlets.ev-mode-3-4-acu",
+     "mandatory",
+     "ev mode 3 4 acu",
+     [
+      "electric vehicles"
+     ],
+     {
+      "circuit": "ACU"
+     },
+     "722, apartado 3.4.2 y 3.5.2",
+     "AEA 90364-7-722 (2018)",
+     13
+    ],
+    [
+     "socket-outlets.ev-ip-outdoor",
+     "mandatory",
+     "ev ip outdoor",
+     [
+      "electric vehicles"
+     ],
+     {
+      "ip_without_jet": "IP44",
+      "ip_with_jet": "IP55"
+     },
+     "722, apartado 3.5.1 y 3.5.2",
+     "AEA 90364-7-722 (2018)",
+     13
+    ],
+    [
+     "socket-outlets.ev-one-service-entrance",
+     "prohibited",
+     "ev one service-entrance",
+     [
+      "electric vehicles"
+     ],
+     {
+      "service-entrances_max": 1
+     },
+     "722, apartado 3.6",
+     "AEA 90364-7-722 (2018)",
+     13
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

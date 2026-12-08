@@ -1,0 +1,3 @@
+{"dash": "–", "none": "none", "route": "Route", "shape": "Type", "cables": "Cables", "area": "Free area [mm²]", "fill": "Fill", "limit": "Limit",
+ "diameter": "Minimum diameter", "verdict": "Check", "complies": "complies", "fails": "does not comply",
+ "shapes": {"conduit": "Conduit", "trunking": "Trunking", "tray": "Tray"}}

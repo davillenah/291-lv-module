@@ -1,0 +1,146 @@
+{
+ "title": "Inputs of design-basis",
+ "type": "object",
+ "properties": {
+  "conditions": {
+   "type": "object",
+   "properties": {
+    "ambient_temp_c": {
+     "type": "number"
+    },
+    "soil_resistivity_km_w": {
+     "type": "number"
+    },
+    "soil_temp_c": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "ambient_temp_c",
+    "soil_resistivity_km_w",
+    "soil_temp_c"
+   ],
+   "additionalProperties": false
+  },
+  "criteria": {
+   "type": "object",
+   "properties": {
+    "board_spare_pct": {
+     "type": "number"
+    },
+    "conductor_material": {
+     "type": "string"
+    },
+    "insulation": {
+     "type": "string"
+    },
+    "min_section_lighting_mm2": {
+     "type": "number"
+    },
+    "min_section_sockets_mm2": {
+     "type": "number"
+    },
+    "raceway_fill_max_pct": {
+     "type": "number"
+    },
+    "rcd_sensitivity_ma": {
+     "type": "number"
+    },
+    "vd_lighting_sockets_pct": {
+     "type": "number"
+    },
+    "vd_motors_pct": {
+     "type": "number"
+    },
+    "vd_sectional_pct": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "board_spare_pct",
+    "conductor_material",
+    "insulation",
+    "min_section_lighting_mm2",
+    "min_section_sockets_mm2",
+    "raceway_fill_max_pct",
+    "rcd_sensitivity_ma",
+    "vd_lighting_sockets_pct",
+    "vd_motors_pct",
+    "vd_sectional_pct"
+   ],
+   "additionalProperties": false
+  },
+  "project": {
+   "type": "object",
+   "properties": {
+    "client": {
+     "type": "string"
+    },
+    "locality": {
+     "type": "string"
+    },
+    "site": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "client",
+    "locality",
+    "site"
+   ],
+   "additionalProperties": false
+  },
+  "supply": {
+   "type": "object",
+   "properties": {
+    "earthing_system": {
+     "type": "string"
+    },
+    "frequency_hz": {
+     "type": "number"
+    },
+    "nominal_voltage_v": {
+     "type": "number"
+    },
+    "phase_voltage_v": {
+     "type": "number"
+    },
+    "phases": {
+     "type": "number"
+    },
+    "short_circuit": {
+     "type": "object",
+     "properties": {
+      "level_ka": {
+       "type": "number"
+      },
+      "origin": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "level_ka",
+      "origin"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "earthing_system",
+    "frequency_hz",
+    "nominal_voltage_v",
+    "phase_voltage_v",
+    "phases",
+    "short_circuit"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "conditions",
+  "criteria",
+  "project",
+  "supply"
+ ],
+ "additionalProperties": false
+}

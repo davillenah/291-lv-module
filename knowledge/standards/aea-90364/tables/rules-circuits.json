@@ -1,0 +1,344 @@
+{
+ "id": "rules-circuits",
+ "title": "Engineering rules, circuits",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25,
+   42,
+   43
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "circuits",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "circuits.iug-current-unit",
+     "mandatory",
+     "iug current unit",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "current_unit_max_a": 10
+     },
+     "771.7.6 a) I",
+     "AEA 90364-7-771 (2006)",
+     22
+    ],
+    [
+     "circuits.iug-protection-max",
+     "mandatory",
+     "iug protection max",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "protection_max_a": 16,
+      "poles_protected": "both"
+     },
+     "771.7.6 a) I",
+     "AEA 90364-7-771 (2006)",
+     22
+    ],
+    [
+     "circuits.iug-outlets-max",
+     "mandatory",
+     "iug outlets max",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "outlets_max": 15
+     },
+     "771.7.6 a) I",
+     "AEA 90364-7-771 (2006)",
+     22
+    ],
+    [
+     "circuits.tug-current-unit",
+     "mandatory",
+     "tug current unit",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "current_unit_max_a": 10,
+      "current_unit_max_iec60309_a": 16
+     },
+     "771.7.6 a) II",
+     "AEA 90364-7-771 (2006)",
+     22
+    ],
+    [
+     "circuits.tug-protection-max",
+     "mandatory",
+     "tug protection max",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "protection_max_a": 20,
+      "poles_protected": "both"
+     },
+     "771.7.6 a) II",
+     "AEA 90364-7-771 (2006)",
+     22
+    ],
+    [
+     "circuits.tug-outlets-max",
+     "mandatory",
+     "tug outlets max",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "outlets_max": 15
+     },
+     "771.7.6 a) II",
+     "AEA 90364-7-771 (2006)",
+     22
+    ],
+    [
+     "circuits.use-special-protection-and-outlets",
+     "mandatory",
+     "use special protection and outlets",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "protection_max_a": 32,
+      "outlets_max": 12
+     },
+     "771.7.6 b)",
+     "AEA 90364-7-771 (2006)",
+     23
+    ],
+    [
+     "circuits.tue-current-unit",
+     "mandatory",
+     "tue current unit",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "current_unit_max_a": 20,
+      "current_unit_max_iec60309_a": 16
+     },
+     "771.7.6 b) II",
+     "AEA 90364-7-771 (2006)",
+     23
+    ],
+    [
+     "circuits.iue-a-outdoor",
+     "mandatory",
+     "iue a outdoor",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "mandatory_a_outdoor": true
+     },
+     "771.7.6 b) I",
+     "AEA 90364-7-771 (2006)",
+     23
+    ],
+    [
+     "circuits.lighting-greater-10a",
+     "mandatory",
+     "lighting greater 10a",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "threshold_iug_a": 10,
+      "iue_max_a": 20
+     },
+     "771.8.5 b)",
+     "AEA 90364-7-771 (2006)",
+     42
+    ],
+    [
+     "circuits.apm",
+     "mandatory",
+     "apm",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "outlets_max": 15,
+      "current_per_outlet_max_a": 10,
+      "protection_max_a": 25
+     },
+     "771.7.6 c2) I",
+     "AEA 90364-7-771 (2006)",
+     24
+    ],
+    [
+     "circuits.elv-f",
+     "mandatory",
+     "elv-f",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "outlets_max": 15,
+      "current_per_outlet_max_a": 10,
+      "protection_max_a": 20
+     },
+     "771.7.6 c2) III",
+     "AEA 90364-7-771 (2006)",
+     24
+    ],
+    [
+     "circuits.ate-outlets-max",
+     "mandatory",
+     "ate outlets max",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "outlets_max": 15
+     },
+     "771.7.6 c1) II",
+     "AEA 90364-7-771 (2006)",
+     24
+    ],
+    [
+     "circuits.ite",
+     "mandatory",
+     "ite",
+     [
+      "offices",
+      "premises"
+     ],
+     {
+      "outlets_max_per_phase": 12,
+      "current_per_outlet_max_a": 10,
+      "protection": "all-pole"
+     },
+     "771.7.6 c2) IV",
+     "AEA 90364-7-771 (2006)",
+     25
+    ],
+    [
+     "circuits.sources-communications-2200va",
+     "mandatory",
+     "sources communications 2200va",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "power_total_max_va": 2200
+     },
+     "771.8.5 j)",
+     "AEA 90364-7-771 (2006)",
+     42
+    ],
+    [
+     "circuits.sockets-per-outlet",
+     "mandatory",
+     "sockets per outlet",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "sockets_max_box_50x100": 2,
+      "sockets_max_box_100x100": 4,
+      "sockets_max_per_outlet": 4
+     },
+     "771.8.5 a)",
+     "AEA 90364-7-771 (2006)",
+     42
+    ],
+    [
+     "circuits.box-step-as-outlet",
+     "mandatory",
+     "box step as outlet",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_min_m": 1.8
+     },
+     "771.7.6 Nota 1",
+     "AEA 90364-7-771 (2006)",
+     21
+    ],
+    [
+     "circuits.balance-three-phase",
+     "recommended",
+     "balance three-phase",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {},
+     "771.8.5 q)",
+     "AEA 90364-7-771 (2006)",
+     43
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

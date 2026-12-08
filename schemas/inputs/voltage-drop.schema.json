@@ -1,0 +1,7 @@
+{
+ "title": "Inputs of voltage-drop",
+ "type": "object",
+ "properties": {},
+ "required": [],
+ "additionalProperties": false
+}

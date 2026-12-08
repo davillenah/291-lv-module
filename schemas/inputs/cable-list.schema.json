@@ -1,0 +1,13 @@
+{
+ "title": "Inputs of cable-list",
+ "type": "object",
+ "properties": {
+  "length_allowance_pct": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "length_allowance_pct"
+ ],
+ "additionalProperties": false
+}

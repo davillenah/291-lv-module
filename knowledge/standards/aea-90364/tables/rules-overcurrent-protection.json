@@ -1,0 +1,167 @@
+{
+ "id": "rules-overcurrent-protection",
+ "title": "Engineering rules, overcurrent protection",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   "43-10",
+   "43-6",
+   "43-7",
+   "43-8",
+   "43-9"
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "overcurrent protection",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "overcurrent-protection.coordination-ib-in-iz",
+     "mandatory",
+     "coordination ib in iz",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "condition_1a": "IB <= In",
+      "condition_1b": "In <= IZ",
+      "condition_2": "I2 <= 1,45 * IZ"
+     },
+     "433.1",
+     "AEA 90364-4-43 (2006)",
+     "43-10"
+    ],
+    [
+     "overcurrent-protection.i2-definition",
+     "mandatory",
+     "i2 definition",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "433.1",
+     "AEA 90364-4-43 (2006)",
+     "43-10"
+    ],
+    [
+     "overcurrent-protection.temperatures-table-43-1",
+     "mandatory",
+     "temperatures table 43 1",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "Tabla 43.1",
+     "AEA 90364-4-43 (2006)",
+     "43-6"
+    ],
+    [
+     "overcurrent-protection.neutral-protection-equal-section",
+     "mandatory",
+     "neutral protection equal section",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "431.2.1",
+     "AEA 90364-4-43 (2006)",
+     "43-7"
+    ],
+    [
+     "overcurrent-protection.neutral-it-no-distribute",
+     "recommended",
+     "neutral it no distribute",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "431.2.2",
+     "AEA 90364-4-43 (2006)",
+     "43-7"
+    ],
+    [
+     "overcurrent-protection.neutral-sequence-operation",
+     "mandatory",
+     "neutral sequence operation",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "431.3",
+     "AEA 90364-4-43 (2006)",
+     "43-8"
+    ],
+    [
+     "overcurrent-protection.capacity-breaking",
+     "mandatory",
+     "capacity breaking",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "432.1 Nota 2",
+     "AEA 90364-4-43 (2006)",
+     "43-8"
+    ],
+    [
+     "overcurrent-protection.am-no-overload",
+     "prohibited",
+     "am no overload",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "432.3 Nota 1",
+     "AEA 90364-4-43 (2006)",
+     "43-9"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

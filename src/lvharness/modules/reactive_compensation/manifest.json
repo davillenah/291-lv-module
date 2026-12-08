@@ -1,0 +1,14 @@
+{
+  "id": "reactive-compensation",
+  "version": "1.0.0",
+  "title": "Reactive compensation (BT-MC-11)",
+  "question": "Which capacitor bank brings every board to the target power factor?",
+  "entry_point": "lvharness.modules.reactive_compensation.module:ReactiveCompensationModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["01_Cargas_y_Suministro", "BT-MC-11_Compensacion_Reactiva"],
+    "en": ["01_Loads_and_Supply", "LV-MC-11_Reactive_Compensation"]
+  },
+  "requires": ["supply.system", "loads.boards"],
+  "publishes": ["compensation.banks"]
+}

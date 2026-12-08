@@ -1,0 +1,55 @@
+{
+ "id": "special-locations",
+ "title": "Special locations: magnetic induction and electric vehicle charging",
+ "source": {
+  "file": "library/standards/AEA 90364-7-701 and AEA 90364-7-722.pdf",
+  "pages": []
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "special location",
+  "electric vehicle",
+  "magnetic field"
+ ],
+ "grids": [
+  {
+   "name": "zone_701",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "max_induction_t",
+     2.5e-05
+    ],
+    [
+     "zone_2_radius_m",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "ev_charging",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "rated_residual_current_ma",
+     30.0
+    ],
+    [
+     "dc_detection_ma",
+     6.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

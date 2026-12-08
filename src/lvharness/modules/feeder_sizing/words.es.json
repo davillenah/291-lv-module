@@ -1,0 +1,8 @@
+{
+  "no_harmonics": "Ningún circuito declara contenido de terceras armónicas.", "factor_word": "factor", "applied": {"line": "aplicado a la línea", "neutral": "aplicado al neutro"},
+  "dash": "–", "none": "ninguno", "circuit": "Circuito", "ib": "Ib [A]", "method": "Método", "factor": "Factor total", "iz": "Iz [A]",
+  "section": "Sección [mm²]", "pe": "PE [mm²]", "neutral": "N [mm²]", "bound": "Definida por", "complies": "cumple", "fails": "no cumple",
+  "no_protection": "Ningún circuito declara su protección: la coordinación se verifica en la memoria de protecciones.",
+  "bounds": {"ampacity": "capacidad de corriente", "voltage drop": "caída de tensión", "minimum": "sección mínima"},
+  "material": {"copper": "cobre", "aluminium": "aluminio"}
+}

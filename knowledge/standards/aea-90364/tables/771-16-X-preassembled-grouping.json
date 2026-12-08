@@ -1,0 +1,45 @@
+{
+ "id": "771-16-X-preassembled-grouping",
+ "title": "Reduction factors for grouped pre-assembled cables",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   121
+  ],
+  "clause": "Table 771.16.X"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "correction factor",
+  "grouping",
+  "pre-assembled"
+ ],
+ "grids": [
+  {
+   "name": "factors",
+   "columns": [
+    "cables",
+    "factor"
+   ],
+   "rows": [
+    [
+     1,
+     1.0
+    ],
+    [
+     2,
+     0.89
+    ],
+    [
+     3,
+     0.8
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Spaced between a quarter of a diameter and one diameter, in one plane."
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "enclosures": [
+  {
+   "board": "TG",
+   "main_device": "Q-TG-2",
+   "admissible_w": 300,
+   "auxiliary_w": 20
+  },
+  {
+   "board": "TS1",
+   "main_device": "Q-TG-3",
+   "admissible_w": 150
+  }
+ ]
+}

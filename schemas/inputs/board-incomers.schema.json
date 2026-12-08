@@ -1,0 +1,69 @@
+{
+ "title": "Inputs of board-incomers",
+ "type": "object",
+ "properties": {
+  "incomers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "circuit": {
+      "type": "string"
+     },
+     "conductor_class": {
+      "type": "number"
+     },
+     "d2_column": {
+      "type": "string"
+     },
+     "grouped_circuits": {
+      "type": "number"
+     },
+     "length_m": {
+      "type": "number"
+     },
+     "method": {
+      "type": "string"
+     },
+     "neutral": {
+      "type": "boolean"
+     },
+     "parallel": {
+      "type": "number"
+     },
+     "route": {
+      "type": "array"
+     },
+     "section_type": {
+      "type": "string"
+     },
+     "spacing": {
+      "type": "string"
+     },
+     "third_harmonic_pct": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "circuit",
+     "conductor_class",
+     "d2_column",
+     "grouped_circuits",
+     "length_m",
+     "method",
+     "neutral",
+     "parallel",
+     "route",
+     "section_type",
+     "spacing",
+     "third_harmonic_pct"
+    ]
+   }
+  }
+ },
+ "required": [
+  "incomers"
+ ],
+ "additionalProperties": false
+}

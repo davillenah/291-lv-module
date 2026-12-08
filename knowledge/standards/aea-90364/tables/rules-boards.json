@@ -1,0 +1,214 @@
+{
+ "id": "rules-boards",
+ "title": "Engineering rules, boards",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   12,
+   53,
+   147
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "boards",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "boards.spare-771",
+     "mandatory",
+     "spare 771",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "current_max_a": 250,
+      "spare_min_pct": 20,
+      "spare_minimum_one_switch_per_type": true
+     },
+     "771.20.4",
+     "AEA 90364-7-771 (2006)",
+     147
+    ],
+    [
+     "boards.spare-770",
+     "mandatory",
+     "spare 770",
+     [
+      "dwellings"
+     ],
+     {
+      "spare_min_pct": 20
+     },
+     "770.16.4",
+     "AEA 90364-7-770 (2017)",
+     53
+    ],
+    [
+     "boards.height-controls",
+     "mandatory",
+     "height controls",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_min_m": 0.4,
+      "height_max_m": 2.0
+     },
+     "771.20.4",
+     "AEA 90364-7-771 (2006)",
+     147
+    ],
+    [
+     "boards.height-terminals",
+     "mandatory",
+     "height terminals",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_min_m": 0.2
+     },
+     "771.20.4",
+     "AEA 90364-7-771 (2006)",
+     147
+    ],
+    [
+     "boards.cabinets-in-zones-vehicles",
+     "mandatory",
+     "cabinets in zones vehicles",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "height_min_m": 1.5
+     },
+     "771.20.4",
+     "AEA 90364-7-771 (2006)",
+     147
+    ],
+    [
+     "boards.ip-minimum-dwellings-offices",
+     "mandatory",
+     "ip minimum dwellings offices",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "ip_min": "IP41 or IP31D"
+     },
+     "771.20.4",
+     "AEA 90364-7-771 (2006)",
+     147
+    ],
+    [
+     "boards.ip-outdoor-main",
+     "mandatory",
+     "ip outdoor main",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "ip_min": "IP54"
+     },
+     "771.20.3.1",
+     "AEA 90364-7-771 (2006)",
+     147
+    ],
+    [
+     "boards.no-in-bathrooms",
+     "prohibited",
+     "no in bathrooms",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "location_prohibited": "bathroom"
+     },
+     "771.20.3.1 y 771.20.3.2",
+     "AEA 90364-7-771 (2006)",
+     147
+    ],
+    [
+     "boards.no-in-bathrooms-701",
+     "prohibited",
+     "no in bathrooms 701",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "location_prohibited": "bathroom"
+     },
+     "701.512.4",
+     "AEA 90364-7-701 (2012)",
+     12
+    ],
+    [
+     "boards.verification-heating",
+     "mandatory",
+     "verification heating",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {},
+     "771.20.4",
+     "AEA 90364-7-771 (2006)",
+     147
+    ],
+    [
+     "boards.mounting-components",
+     "prohibited",
+     "mounting components",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {},
+     "771.20.4",
+     "AEA 90364-7-771 (2006)",
+     147
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "transformer-sizing",
+  "version": "1.0.0",
+  "title": "Transformer sizing (BT-MC-02)",
+  "question": "Which standard transformer rating supplies the demand with the growth the project declares?",
+  "entry_point": "lvharness.modules.transformer_sizing.module:TransformerSizingModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["01_Cargas_y_Suministro", "BT-MC-02_Transformador"],
+    "en": ["01_Loads_and_Supply", "LV-MC-02_Transformer"]
+  },
+  "requires": ["supply.system", "loads.total_demand_kva"],
+  "publishes": ["transformer.rating"],
+  "installation": {"method": {"supply": ["utility", "utility-standby"]}}
+}

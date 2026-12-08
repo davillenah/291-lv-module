@@ -1,0 +1,19 @@
+{
+ "id": "aea-90364",
+ "title": "Argentine low-voltage electrical installations standard, AEA 90364 (parts 4, 5, 7-701, 7-722, 7-770, 7-771)",
+ "issuer": "AEA - Asociacion Electrotecnica Argentina",
+ "jurisdiction": "Argentina",
+ "source_file": "library/standards/ (AEA 90364 documents, private)",
+ "note": "Extracted data only, ported once from the EPC-291 project (see docs/adr/0006-port-from-epc-291.md). Every value is pending review: confirm it against the official edition before using it in a deliverable. The documents are private and not part of the repository.",
+ "status": "pending review",
+ "pending": [
+  {
+   "content": "Table 771.16.XII (unreadable in the source text layer) and the landscape B52 tables of IEC 60364-5-52",
+   "pages": []
+  },
+  {
+   "content": "Parts 4 and 5 tables obtained by OCR (41.3, 43.1, 54.x), to verify visually",
+   "pages": []
+  }
+ ]
+}

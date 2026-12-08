@@ -1,0 +1,2 @@
+{"dash": "–", "board": "Board", "name": "Name", "current": "Current [A]", "required": "Power to install [kVA]", "type": "Type", "curve": "Curve",
+ "rcd": "Residual current [mA]", "quantity": "Quantity", "spare": "Spare", "types": {"mcb": "miniature circuit breaker", "mccb": "moulded-case circuit breaker", "fusible_gg": "gG fuse"}}

@@ -1,0 +1,8 @@
+{
+ "rated_voltage_v": 400,
+ "subtransient_reactance_pu": 0.14,
+ "synchronous_reactance_pu": 2.0,
+ "resistance_pu": 0.02,
+ "power_factor": 0.8,
+ "voltage_tolerance_pct": 6
+}

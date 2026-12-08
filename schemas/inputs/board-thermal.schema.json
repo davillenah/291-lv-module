@@ -1,0 +1,36 @@
+{
+ "title": "Inputs of board-thermal",
+ "type": "object",
+ "properties": {
+  "enclosures": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "admissible_w": {
+      "type": "number"
+     },
+     "auxiliary_w": {
+      "type": "number"
+     },
+     "board": {
+      "type": "string"
+     },
+     "main_device": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "admissible_w",
+     "board",
+     "main_device"
+    ]
+   }
+  }
+ },
+ "required": [
+  "enclosures"
+ ],
+ "additionalProperties": false
+}

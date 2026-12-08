@@ -1,0 +1,13 @@
+{
+ "title": "Inputs of fault-thermal",
+ "type": "object",
+ "properties": {
+  "fault_duration_s": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "fault_duration_s"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,59 @@
+{
+ "id": "771-16-II-b-grouping-conduit",
+ "title": "Correction factor for circuits grouped in one conduit",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   106
+  ],
+  "clause": "Table 771.16.II.b"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "correction factor",
+  "grouping",
+  "conduit"
+ ],
+ "grids": [
+  {
+   "name": "grouping",
+   "columns": [
+    "circuits",
+    "max_loaded_conductors",
+    "factor",
+    "table_771_16_I_column"
+   ],
+   "rows": [
+    [
+     "2 single-phase",
+     4,
+     0.8,
+     "2x"
+    ],
+    [
+     "3 single-phase",
+     6,
+     0.7,
+     "2x"
+    ],
+    [
+     "2 three-phase",
+     6,
+     0.8,
+     "3x"
+    ],
+    [
+     "3 three-phase",
+     9,
+     0.7,
+     "3x"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "PE is not counted as loaded; the neutral is counted only where it carries current (see the source clause)."
+ ]
+}

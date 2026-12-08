@@ -1,0 +1,195 @@
+{
+ "id": "771-16-IV-grouping-air",
+ "title": "Reduction factors for more than one circuit or multicore cable (in air)",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   110
+  ],
+  "clause": "Table 771.16.IV"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "correction factor",
+  "grouping",
+  "air"
+ ],
+ "grids": [
+  {
+   "name": "grouping",
+   "columns": [
+    "item",
+    "arrangement",
+    "reference_methods",
+    "circuits",
+    "factors"
+   ],
+   "rows": [
+    [
+     "1",
+     "grouped in air, on a surface, embedded or enclosed",
+     [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "D1",
+      "D2"
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      16,
+      20
+     ],
+     [
+      1.0,
+      0.8,
+      0.7,
+      0.65,
+      0.6,
+      0.57,
+      0.54,
+      0.52,
+      0.5,
+      0.45,
+      0.41,
+      0.38
+     ]
+    ],
+    [
+     "2",
+     "single layer on wall, floor or non-perforated tray",
+     [
+      "C"
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     [
+      1.0,
+      0.85,
+      0.79,
+      0.75,
+      0.73,
+      0.72,
+      0.72,
+      0.71,
+      0.7
+     ]
+    ],
+    [
+     "3",
+     "single layer fixed under a ceiling",
+     [
+      "C"
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     [
+      0.95,
+      0.81,
+      0.72,
+      0.68,
+      0.66,
+      0.64,
+      0.63,
+      0.62,
+      0.61
+     ]
+    ],
+    [
+     "4",
+     "single layer on horizontal or vertical perforated tray",
+     [
+      "E",
+      "F"
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     [
+      1.0,
+      0.88,
+      0.82,
+      0.77,
+      0.75,
+      0.73,
+      0.73,
+      0.72,
+      0.72
+     ]
+    ],
+    [
+     "5",
+     "single layer on ladder or cleat tray",
+     [
+      "E",
+      "F"
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     [
+      1.0,
+      0.87,
+      0.82,
+      0.8,
+      0.8,
+      0.79,
+      0.79,
+      0.78,
+      0.78
+     ]
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "For more than nine circuits in items 2 to 5 no further reduction is required.",
+  "With spacing between cables greater than two diameters no reduction factor applies."
+ ]
+}

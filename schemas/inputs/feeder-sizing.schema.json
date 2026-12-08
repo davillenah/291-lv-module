@@ -1,0 +1,105 @@
+{
+ "title": "Inputs of feeder-sizing",
+ "type": "object",
+ "properties": {
+  "feeders": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "circuit": {
+      "type": "string"
+     },
+     "conductor_class": {
+      "type": "number"
+     },
+     "d2_column": {
+      "type": "string"
+     },
+     "grouped_circuits": {
+      "type": "number"
+     },
+     "length_m": {
+      "type": "number"
+     },
+     "method": {
+      "type": "string"
+     },
+     "neutral": {
+      "type": "boolean"
+     },
+     "parallel": {
+      "type": "number"
+     },
+     "protection_in_a": {
+      "type": "number"
+     },
+     "protection_type": {
+      "type": "string"
+     },
+     "route": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "ambient_c": {
+         "type": "number"
+        },
+        "circuits": {
+         "type": "number"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "length_m": {
+         "type": "number"
+        },
+        "rho_kmw": {
+         "type": "number"
+        },
+        "soil_c": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "ambient_c",
+        "circuits",
+        "kind",
+        "length_m",
+        "rho_kmw",
+        "soil_c"
+       ]
+      }
+     },
+     "section_type": {
+      "type": "string"
+     },
+     "spacing": {
+      "type": "string"
+     },
+     "third_harmonic_pct": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "circuit",
+     "conductor_class",
+     "d2_column",
+     "grouped_circuits",
+     "neutral",
+     "parallel",
+     "route",
+     "section_type",
+     "spacing",
+     "third_harmonic_pct"
+    ]
+   }
+  }
+ },
+ "required": [
+  "feeders"
+ ],
+ "additionalProperties": false
+}

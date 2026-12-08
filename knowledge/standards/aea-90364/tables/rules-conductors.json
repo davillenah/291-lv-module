@@ -1,0 +1,208 @@
+{
+ "id": "rules-conductors",
+ "title": "Engineering rules, conductors",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   "52-62",
+   "52-63"
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "conductors",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "conductors.sections-minimum-table-52-24",
+     "mandatory",
+     "sections minimum table 52 24",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "lighting_cu_mm2": 1.5,
+      "socket-outlets_cu_mm2": 2.5,
+      "connection_fixed_other_cu_mm2": 1.5,
+      "aluminium_mm2": 10,
+      "control_marking_cu_mm2": 1,
+      "control_electronic_min_mm2": 0.1,
+      "pe_insulated_cu_mm2": 2.5,
+      "earthing_bare_cu_mm2": 4,
+      "flexible_elv_applications_special_cu_mm2": 0.75,
+      "flexible_other_cu_mm2": 1.5
+     },
+     "Tabla 52.24",
+     "AEA 90364-5-52 (2006)",
+     "52-62"
+    ],
+    [
+     "conductors.neutral-equal-a-line",
+     "mandatory",
+     "neutral equal a line",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "line_max_cu_mm2": 16,
+      "line_max_al_mm2": 25,
+      "harmonic_min_pct": 15,
+      "harmonic_max_pct": 33
+     },
+     "524.2.1",
+     "AEA 90364-5-52 (2006)",
+     "52-62"
+    ],
+    [
+     "conductors.neutral-reduced",
+     "recommended",
+     "neutral reduced",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "min_cu_mm2": 16,
+      "min_al_mm2": 25,
+      "fraction_usual_min": 0.5
+     },
+     "524.2.2",
+     "AEA 90364-5-52 (2006)",
+     "52-63"
+    ],
+    [
+     "conductors.neutral-harmonics-145",
+     "mandatory",
+     "neutral harmonics 145",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "harmonic_threshold_pct": 33,
+      "factor_current_neutral": 1.45
+     },
+     "524.2.3",
+     "AEA 90364-5-52 (2006)",
+     "52-63"
+    ],
+    [
+     "conductors.neutral-no-common",
+     "prohibited",
+     "neutral no common",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {},
+     "524.2.4",
+     "AEA 90364-5-52 (2006)",
+     "52-63"
+    ],
+    [
+     "conductors.drop-voltage-lighting",
+     "mandatory",
+     "drop voltage lighting",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "du_max_pct": 3
+     },
+     "525 1)",
+     "AEA 90364-5-52 (2006)",
+     "52-63"
+    ],
+    [
+     "conductors.drop-voltage-motors",
+     "mandatory",
+     "drop voltage motors",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "du_steady-state_pct": 5,
+      "du_starting_pct": 15
+     },
+     "525 2)",
+     "AEA 90364-5-52 (2006)",
+     "52-63"
+    ],
+    [
+     "conductors.drop-voltage-other-loads",
+     "mandatory",
+     "drop voltage other loads",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "du_steady-state_pct": 5
+     },
+     "525 3)",
+     "AEA 90364-5-52 (2006)",
+     "52-63"
+    ],
+    [
+     "conductors.drop-voltage-sectional-recommended",
+     "recommended",
+     "drop voltage sectional recommended",
+     [
+      "dwellings",
+      "industries",
+      "offices",
+      "premises"
+     ],
+     {
+      "du_sectional_pct": 1,
+      "du_final_pct": 2
+     },
+     "525 Nota",
+     "AEA 90364-5-52 (2006)",
+     "52-63"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

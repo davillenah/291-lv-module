@@ -1,0 +1,16 @@
+{
+ "title": "Inputs of project-summary",
+ "type": "object",
+ "properties": {
+  "observations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "observations"
+ ],
+ "additionalProperties": false
+}

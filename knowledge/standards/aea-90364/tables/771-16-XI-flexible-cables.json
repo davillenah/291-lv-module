@@ -1,0 +1,79 @@
+{
+ "id": "771-16-XI-flexible-cables",
+ "title": "Admissible currents of flexible cables (mobile or portable equipment)",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   121
+  ],
+  "clause": "Table 771.16.XI"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "ampacity",
+  "flexible",
+  "portable"
+ ],
+ "grids": [
+  {
+   "name": "flexible_cables",
+   "columns": [
+    "conductors_x_section_mm2",
+    "admissible_current_a"
+   ],
+   "rows": [
+    [
+     "3x2.5",
+     16
+    ],
+    [
+     "4x2.5",
+     16
+    ],
+    [
+     "5x2.5",
+     16
+    ],
+    [
+     "3x4",
+     22
+    ],
+    [
+     "4x4",
+     22
+    ],
+    [
+     "5x4",
+     22
+    ],
+    [
+     "3x6",
+     30
+    ],
+    [
+     "4x6",
+     30
+    ],
+    [
+     "5x6",
+     30
+    ],
+    [
+     "3x10",
+     40
+    ],
+    [
+     "4x10",
+     40
+    ],
+    [
+     "5x10",
+     40
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": []
+}

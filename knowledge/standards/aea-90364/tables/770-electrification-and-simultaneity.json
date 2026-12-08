@@ -1,0 +1,319 @@
+{
+ "id": "770-electrification-and-simultaneity",
+ "title": "Degrees of electrification, power per circuit and simultaneity",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [],
+  "clause": "771.8, 771.9, 770.7, 770.8"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "electrification",
+  "simultaneity",
+  "demand",
+  "dwelling"
+ ],
+ "grids": [
+  {
+   "name": "degree_coefficient_770",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "minimum",
+     1.0
+    ],
+    [
+     "medium",
+     0.9
+    ],
+    [
+     "high",
+     0.8
+    ],
+    [
+     "superior",
+     0.7
+    ]
+   ]
+  },
+  {
+   "name": "circuit_count_coefficients",
+   "columns": [
+    "min_circuits",
+    "coefficient"
+   ],
+   "rows": [
+    [
+     6,
+     0.6
+    ],
+    [
+     5,
+     0.7
+    ],
+    [
+     3,
+     0.8
+    ],
+    [
+     2,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "electrification_by_area_771",
+   "columns": [
+    "premises",
+    "area_limit_m2",
+    "degree",
+    "reference_dpms_kva"
+   ],
+   "rows": [
+    [
+     "dwelling",
+     60,
+     "minimum",
+     3.7
+    ],
+    [
+     "dwelling",
+     130,
+     "medium",
+     7.0
+    ],
+    [
+     "dwelling",
+     200,
+     "high",
+     11.0
+    ],
+    [
+     "dwelling",
+     null,
+     "superior",
+     null
+    ],
+    [
+     "office",
+     30,
+     "minimum",
+     4.5
+    ],
+    [
+     "office",
+     75,
+     "medium",
+     7.8
+    ],
+    [
+     "office",
+     150,
+     "high",
+     12.2
+    ],
+    [
+     "office",
+     null,
+     "superior",
+     null
+    ],
+    [
+     "premises",
+     300,
+     "minimum",
+     6.7
+    ],
+    [
+     "premises",
+     2000,
+     "medium",
+     10.0
+    ],
+    [
+     "premises",
+     5000,
+     "high",
+     14.5
+    ],
+    [
+     "premises",
+     null,
+     "superior",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "electrification_by_area_770",
+   "columns": [
+    "area_limit_m2",
+    "degree"
+   ],
+   "rows": [
+    [
+     60,
+     "minimum"
+    ],
+    [
+     130,
+     "medium"
+    ],
+    [
+     200,
+     "high"
+    ],
+    [
+     null,
+     "superior"
+    ]
+   ]
+  },
+  {
+   "name": "dwelling_groups_coefficients_771_9_III",
+   "columns": [
+    "min_units",
+    "minimum_or_medium",
+    "high_or_superior"
+   ],
+   "rows": [
+    [
+     26,
+     0.5,
+     0.4
+    ],
+    [
+     15.5,
+     0.6,
+     0.5
+    ],
+    [
+     5,
+     0.8,
+     0.6
+    ],
+    [
+     2,
+     0.9,
+     0.7
+    ]
+   ]
+  },
+  {
+   "name": "power_per_item_va",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "lighting_outlet_dwelling_771",
+     150.0
+    ],
+    [
+     "lighting_outlet_770",
+     60.0
+    ],
+    [
+     "general_socket_circuit",
+     2200.0
+    ],
+    [
+     "specific_socket_circuit",
+     3300.0
+    ]
+   ]
+  },
+  {
+   "name": "three_phase_recommendation_threshold",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "dpms_va",
+     7000.0
+    ],
+    [
+     "i_a",
+     32.0
+    ]
+   ]
+  },
+  {
+   "name": "phase_unbalance_max_pct",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "max",
+     30.0
+    ]
+   ]
+  },
+  {
+   "name": "multi_socket_circuit",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "max_sockets",
+     8
+    ],
+    [
+     "min_current_a",
+     10.0
+    ],
+    [
+     "outlet_fraction",
+     0.5
+    ]
+   ]
+  },
+  {
+   "name": "system_demand_factors",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "lighting",
+     1.0
+    ],
+    [
+     "receptacles",
+     1.0
+    ],
+    [
+     "power",
+     1.0
+    ],
+    [
+     "hvac_power",
+     1.0
+    ],
+    [
+     "other",
+     1.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Grid columns of the area tables: premises type, upper area limit in m2 (null = no limit), electrification degree, reference maximum simultaneous power demand in kVA (null = no data).",
+  "Demand factors by load type are 1.0 until the project fixes another value (the standard gives circuit minimum powers and simultaneity by degree, not a factor per load type).",
+  "Sources: AEA 90364-7-771 (2006) 771.8, 771.9; AEA 90364-7-770 (2017) 770.7.I, 770.8; AEA 90364-7-722 (2018).",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

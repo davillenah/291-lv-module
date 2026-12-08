@@ -1,0 +1,10 @@
+{
+  "boards": [
+    {"name": "Main board", "circuits": [
+      {"description": "Ground floor lighting"}, {"description": "Ground floor socket outlets"}, {"description": "Air conditioning"},
+      {"description": "Lift"}, {"description": "Emergency lighting"}]},
+    {"name": "Sectional board, floor 1", "circuits": [
+      {"description": "Floor 1 lighting"}, {"description": "Floor 1 socket outlets"}, {"description": "Workstations"},
+      {"description": "Corridor and toilet lighting"}, {"description": "Service socket outlets"}]}
+  ]
+}

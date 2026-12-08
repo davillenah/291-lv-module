@@ -1,0 +1,154 @@
+{
+ "id": "rules-buried-cables",
+ "title": "Engineering rules, buried cables",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   86,
+   87
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "buried cables",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "buried-cables.depth-cables-direct",
+     "mandatory",
+     "depth cables direct",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "depth_min_m": 0.7
+     },
+     "771.12.4.2.1",
+     "AEA 90364-7-771 (2006)",
+     86
+    ],
+    [
+     "buried-cables.cover-ducts",
+     "mandatory",
+     "cover ducts",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "cover_min_m": 0.7,
+      "slope_min_pct": 1
+     },
+     "771.12.4.2.2",
+     "AEA 90364-7-771 (2006)",
+     86
+    ],
+    [
+     "buried-cables.slope-ducts",
+     "mandatory",
+     "slope ducts",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "slope_min_pct": 1
+     },
+     "771.12.4.2.2",
+     "AEA 90364-7-771 (2006)",
+     86
+    ],
+    [
+     "buried-cables.diameter-ducts-table",
+     "mandatory",
+     "diameter ducts table",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "d_is": "cable outer diameter in mm"
+     },
+     "Tabla 771.12.XIV",
+     "AEA 90364-7-771 (2006)",
+     86
+    ],
+    [
+     "buried-cables.under-constructions",
+     "mandatory",
+     "under constructions",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "extension_min_m": 0.3
+     },
+     "771.12.4.2.3",
+     "AEA 90364-7-771 (2006)",
+     87
+    ],
+    [
+     "buried-cables.crossings-conduit-spare",
+     "mandatory",
+     "crossings conduit spare",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "conduits_spare_min": 1
+     },
+     "771.12.4.2.3",
+     "AEA 90364-7-771 (2006)",
+     87
+    ],
+    [
+     "buried-cables.protection-concrete-poor",
+     "mandatory",
+     "protection concrete poor",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "dosing": "1:5",
+      "thickness_min_cm": 5
+     },
+     "771.12.4.2.2",
+     "AEA 90364-7-771 (2006)",
+     86
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "board-incomers",
+  "version": "1.0.0",
+  "title": "Board incomers (BT-MC-18)",
+  "question": "Which cable feeds every board for the current it demands?",
+  "entry_point": "lvharness.modules.board_incomers.module:BoardIncomersModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["02_Conductores", "BT-MC-18_Acometidas_de_Tableros"],
+    "en": ["02_Conductors", "LV-MC-18_Board_Incomers"]
+  },
+  "requires": ["supply.system", "design.conditions", "design.criteria", "loads.boards"],
+  "publishes": ["incomers.sections"]
+}

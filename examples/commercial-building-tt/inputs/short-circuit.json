@@ -1,0 +1,13 @@
+{
+ "voltage_tolerance_pct": 6,
+ "minimum_level_ka": 12,
+ "minimum_origin": "declarado por el suministrador, valor ficticio",
+ "motors": [
+  {
+   "circuit": "TG-4",
+   "power_va": 13750,
+   "locked_rotor_ratio": 6
+  }
+ ],
+ "network_x_r": 10
+}

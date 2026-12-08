@@ -1,0 +1,122 @@
+{
+ "id": "771-16-VIII-admissible-current",
+ "title": "Admissible current of aerial pre-assembled low-voltage cables, ambient 40 C, in sun and still air",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   121
+  ],
+  "clause": "Table 771.16.VIII"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "ampacity",
+  "admissible current",
+  "conductor",
+  "method"
+ ],
+ "grids": [
+  {
+   "name": "xlpe_mixed",
+   "columns": [
+    "section_mm2",
+    "cu_bipolar",
+    "cu_tetrapolar",
+    "al_bipolar",
+    "al_tetrapolar"
+   ],
+   "rows": [
+    [
+     4.0,
+     45,
+     35,
+     null,
+     null
+    ],
+    [
+     6.0,
+     55,
+     45,
+     null,
+     null
+    ],
+    [
+     10.0,
+     70,
+     55,
+     null,
+     null
+    ],
+    [
+     16.0,
+     null,
+     75,
+     75,
+     60
+    ],
+    [
+     25.0,
+     null,
+     null,
+     96,
+     76
+    ],
+    [
+     35.0,
+     null,
+     null,
+     117,
+     96
+    ],
+    [
+     50.0,
+     null,
+     null,
+     145,
+     117
+    ],
+    [
+     70.0,
+     null,
+     null,
+     null,
+     152
+    ],
+    [
+     95.0,
+     null,
+     null,
+     null,
+     200
+    ],
+    [
+     120.0,
+     null,
+     null,
+     null,
+     250
+    ],
+    [
+     150.0,
+     null,
+     null,
+     null,
+     305
+    ],
+    [
+     185.0,
+     null,
+     null,
+     null,
+     380
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Reference conditions: {\"ambient_temperature_c\": 40, \"condition\": \"exposed to sun, still air\", \"conductor_temperature_c\": 90}",
+  "Columns: key = <method>_<loaded conductors>; origin IEC 60364-5-52 tables B52-x."
+ ]
+}

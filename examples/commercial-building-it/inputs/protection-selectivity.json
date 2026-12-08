@@ -1,0 +1,125 @@
+{
+ "devices": [
+  {
+   "id": "Q-MAIN",
+   "circuit": "",
+   "type": "mccb",
+   "curve": "MCCB",
+   "in_a": 160,
+   "icu_ka": 36,
+   "let_through_i2t_a2s": 400000,
+   "upstream": "",
+   "rcd_ma": 300
+  },
+  {
+   "id": "Q-TG-1",
+   "circuit": "TG-1",
+   "type": "mcb",
+   "curve": "C",
+   "in_a": 16,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  },
+  {
+   "id": "Q-TG-2",
+   "circuit": "TG-2",
+   "type": "mcb",
+   "curve": "C",
+   "in_a": 25,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  },
+  {
+   "id": "Q-TG-3",
+   "circuit": "TG-3",
+   "type": "mccb",
+   "curve": "MCCB",
+   "in_a": 40,
+   "icu_ka": 36,
+   "let_through_i2t_a2s": 150000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 0
+  },
+  {
+   "id": "Q-TG-4",
+   "circuit": "TG-4",
+   "type": "mcb",
+   "curve": "C",
+   "in_a": 25,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  },
+  {
+   "id": "Q-TS1-1",
+   "circuit": "TS1-1",
+   "type": "mcb",
+   "curve": "C",
+   "in_a": 16,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  },
+  {
+   "id": "Q-TS1-2",
+   "circuit": "TS1-2",
+   "type": "mcb",
+   "curve": "C",
+   "in_a": 32,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  },
+  {
+   "id": "Q-TS1-3",
+   "circuit": "TS1-3",
+   "type": "mcb",
+   "curve": "C",
+   "in_a": 40,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  },
+  {
+   "id": "Q-TG-5",
+   "circuit": "TG-5",
+   "type": "mcb",
+   "curve": "B",
+   "in_a": 10,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  },
+  {
+   "id": "Q-TS1-4",
+   "circuit": "TS1-4",
+   "type": "mcb",
+   "curve": "C",
+   "in_a": 20,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  },
+  {
+   "id": "Q-TS1-5",
+   "circuit": "TS1-5",
+   "type": "mcb",
+   "curve": "C",
+   "in_a": 25,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 40000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 30
+  }
+ ]
+}

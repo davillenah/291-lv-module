@@ -1,0 +1,14 @@
+{
+  "id": "voltage-drop",
+  "version": "1.0.0",
+  "title": "Voltage drop (BT-MC-04)",
+  "question": "Does every circuit stay within the voltage-drop limit of its kind, and which section would it need if not?",
+  "entry_point": "lvharness.modules.voltage_drop.module:VoltageDropModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["02_Conductores", "BT-MC-04_Caida_de_Tension"],
+    "en": ["02_Conductors", "LV-MC-04_Voltage_Drop"]
+  },
+  "requires": ["supply.system", "design.criteria", "loads.circuits", "feeders.sections"],
+  "publishes": ["voltage_drop.circuits", "voltage_drop.worst_pct"]
+}

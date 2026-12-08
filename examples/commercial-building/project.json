@@ -1,0 +1,39 @@
+{
+  "id": "example-commercial-building",
+  "discipline": "low-voltage",
+  "system_type": "commercial",
+  "installation": {
+    "supply": "utility",
+    "phases": 3,
+    "earthing": "tn-s",
+    "voltage": "low",
+    "country": "XX"
+  },
+  "modules": [
+    "design-basis",
+    "load-schedule",
+    "transformer-sizing",
+    "feeder-sizing",
+    "voltage-drop",
+    "short-circuit",
+    "protection-selectivity",
+    "earthing-arrangement",
+    "raceway-fill",
+    "standby-supply",
+    "motor-circuits",
+    "reactive-compensation",
+    "board-thermal",
+    "electrification",
+    "transformer-fault-level",
+    "fault-thermal",
+    "project-summary",
+    "cable-list",
+    "equipment-list",
+    "special-locations",
+    "socket-outlets",
+    "board-incomers",
+    "generator-fault-level"
+  ],
+  "publish": {},
+  "synthetic_data": true
+}

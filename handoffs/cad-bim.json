@@ -1,0 +1,15 @@
+{
+  "consumer": "cad-bim",
+  "outputs": [
+    "supply.system",
+    "loads.boards",
+    "loads.circuits",
+    "transformer.rating",
+    "feeders.sections",
+    "voltage_drop.circuits",
+    "short_circuit.origin",
+    "protection.devices",
+    "earthing.checks",
+    "raceways.fill"
+  ]
+}

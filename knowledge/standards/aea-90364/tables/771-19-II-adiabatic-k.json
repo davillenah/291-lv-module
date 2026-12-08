@@ -1,0 +1,107 @@
+{
+ "id": "771-19-II-adiabatic-k",
+ "title": "Adiabatic factor k of conductors",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [],
+  "clause": "Table 771.19.II"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "short circuit",
+  "adiabatic",
+  "k factor",
+  "thermal stress"
+ ],
+ "grids": [
+  {
+   "name": "k",
+   "columns": [
+    "insulation",
+    "material",
+    "k"
+   ],
+   "rows": [
+    [
+     "pvc_up_to_300_mm2",
+     "copper",
+     115.0
+    ],
+    [
+     "pvc_up_to_300_mm2",
+     "aluminium",
+     76.0
+    ],
+    [
+     "pvc_over_300_mm2",
+     "copper",
+     103.0
+    ],
+    [
+     "pvc_over_300_mm2",
+     "aluminium",
+     68.0
+    ],
+    [
+     "epr_xlpe",
+     "copper",
+     143.0
+    ],
+    [
+     "epr_xlpe",
+     "aluminium",
+     94.0
+    ],
+    [
+     "rubber_60",
+     "copper",
+     141.0
+    ],
+    [
+     "rubber_60",
+     "aluminium",
+     93.0
+    ],
+    [
+     "mineral_pvc_sheath",
+     "copper",
+     115.0
+    ],
+    [
+     "mineral_bare",
+     "copper",
+     135.0
+    ],
+    [
+     "mineral_bare_exposed",
+     "copper",
+     115.0
+    ],
+    [
+     "mineral_bare",
+     "aluminium",
+     93.0
+    ],
+    [
+     "tinned_joint",
+     "copper",
+     115.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "name": "minimum section",
+   "expression": "S >= sqrt(I^2 * t) / k"
+  },
+  {
+   "name": "withstand",
+   "expression": "k^2 * S^2 >= I^2 * t"
+  }
+ ],
+ "notes": [
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

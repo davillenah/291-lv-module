@@ -1,0 +1,14 @@
+{
+  "id": "fault-thermal",
+  "version": "1.0.0",
+  "title": "Peak and thermal effect of the fault (BT-MC-15)",
+  "question": "Which peak and thermally equivalent currents must the equipment at the origin withstand?",
+  "entry_point": "lvharness.modules.fault_thermal.module:FaultThermalModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["03_Protecciones", "BT-MC-15_Efectos_Dinamico_y_Termico"],
+    "en": ["03_Protection", "LV-MC-15_Dynamic_and_Thermal_Effects"]
+  },
+  "requires": ["supply.system", "short_circuit.origin"],
+  "publishes": ["fault_thermal.origin"]
+}

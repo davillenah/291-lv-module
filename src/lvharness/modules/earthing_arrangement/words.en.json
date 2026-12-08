@@ -1,0 +1,5 @@
+{"dash": "–", "none": "none", "circuit": "Circuit", "device": "Device", "max": "maximum", "limit": "Limit", "verdict": "Check",
+ "complies": "complies", "fails": "does not comply",
+ "methods": {"TN": "In the TN scheme Zs ≤ c_min · U0 / Ia is checked, with Zs the phase-PE loop impedance and Ia the current that makes the device operate.",
+             "TT": "In the TT scheme Ra ≤ maximum Ra = min(0.5 · UL / IΔn ; 40 Ω) is checked, with UL = 24 V and the maximum rounded down to two decimals; the declared Ra is rounded up.",
+             "IT": "In the IT scheme, for a second fault with interconnected exposed parts, 2 · Ia · Zs ≤ U (or U0 with a distributed neutral) is checked."}}

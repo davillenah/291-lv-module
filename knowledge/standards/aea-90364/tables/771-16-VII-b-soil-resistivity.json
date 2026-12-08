@@ -1,0 +1,98 @@
+{
+ "id": "771-16-VII-b-soil-resistivity",
+ "title": "Correction factor for soil thermal resistivity other than 1 K.m/W",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [
+   119
+  ],
+  "clause": "Table 771.16.VII.b"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "correction factor",
+  "soil resistivity",
+  "buried"
+ ],
+ "grids": [
+  {
+   "name": "resistivity",
+   "columns": [
+    "thermal_resistivity_kmw",
+    "buried_duct_d1",
+    "directly_buried_d2"
+   ],
+   "rows": [
+    [
+     0.5,
+     1.08,
+     1.25
+    ],
+    [
+     0.8,
+     1.02,
+     1.08
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.5,
+     0.93,
+     0.85
+    ],
+    [
+     2.0,
+     0.89,
+     0.75
+    ],
+    [
+     2.5,
+     0.85,
+     0.67
+    ],
+    [
+     3.0,
+     0.81,
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "soil_types_in_order_of_resistivity",
+   "columns": [
+    "soil_type"
+   ],
+   "rows": [
+    [
+     "very wet soil"
+    ],
+    [
+     "wet soil"
+    ],
+    [
+     "normal dry soil"
+    ],
+    [
+     "very dry soil"
+    ],
+    [
+     "70 % soil 30 % sand, very dry"
+    ],
+    [
+     "70 % sand 30 % soil, very dry"
+    ],
+    [
+     "very dry sand"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Applicable up to the depth stated in the source note."
+ ]
+}

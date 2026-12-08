@@ -1,0 +1,182 @@
+{
+ "id": "conductor-resistance",
+ "title": "Conductor resistance at 20 C, loop impedance data",
+ "source": {
+  "file": "library/standards/IEC 60228 and AEA 90364-7-771.pdf",
+  "pages": []
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "resistance",
+  "impedance",
+  "loop",
+  "conductor"
+ ],
+ "grids": [
+  {
+   "name": "copper_r20_ohm_per_km",
+   "columns": [
+    "section_mm2",
+    "r20"
+   ],
+   "rows": [
+    [
+     1.5,
+     12.1
+    ],
+    [
+     2.5,
+     7.41
+    ],
+    [
+     4.0,
+     4.61
+    ],
+    [
+     6.0,
+     3.08
+    ],
+    [
+     10.0,
+     1.83
+    ],
+    [
+     16.0,
+     1.15
+    ],
+    [
+     25.0,
+     0.727
+    ],
+    [
+     35.0,
+     0.524
+    ],
+    [
+     50.0,
+     0.387
+    ],
+    [
+     70.0,
+     0.268
+    ],
+    [
+     95.0,
+     0.193
+    ],
+    [
+     120.0,
+     0.153
+    ],
+    [
+     150.0,
+     0.124
+    ],
+    [
+     185.0,
+     0.0991
+    ],
+    [
+     240.0,
+     0.0754
+    ],
+    [
+     300.0,
+     0.0601
+    ]
+   ]
+  },
+  {
+   "name": "aluminium_class2_r20_ohm_per_km",
+   "columns": [
+    "section_mm2",
+    "r20"
+   ],
+   "rows": [
+    [
+     10.0,
+     3.08
+    ],
+    [
+     16.0,
+     1.91
+    ],
+    [
+     25.0,
+     1.2
+    ],
+    [
+     35.0,
+     0.868
+    ],
+    [
+     50.0,
+     0.641
+    ],
+    [
+     70.0,
+     0.443
+    ],
+    [
+     95.0,
+     0.32
+    ],
+    [
+     120.0,
+     0.253
+    ],
+    [
+     150.0,
+     0.206
+    ],
+    [
+     185.0,
+     0.164
+    ],
+    [
+     240.0,
+     0.125
+    ],
+    [
+     300.0,
+     0.1
+    ]
+   ]
+  },
+  {
+   "name": "loop_factors",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "service_temperature_factor",
+     1.2
+    ],
+    [
+     "reactance_ohm_per_km",
+     0.08
+    ],
+    [
+     "aluminium_ratio",
+     1.64
+    ],
+    [
+     "c_source_max",
+     1.05
+    ],
+    [
+     "c_voltage_min",
+     0.95
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Standard values, to review; aluminium class 2 per IEC 60228.",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

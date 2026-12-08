@@ -1,0 +1,17 @@
+{
+ "title": "Inputs of electrification",
+ "type": "object",
+ "properties": {
+  "area_m2": {
+   "type": "number"
+  },
+  "premises": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "area_m2",
+  "premises"
+ ],
+ "additionalProperties": false
+}

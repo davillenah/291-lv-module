@@ -1,0 +1,33 @@
+{
+ "title": "Inputs of generator-fault-level",
+ "type": "object",
+ "properties": {
+  "power_factor": {
+   "type": "number"
+  },
+  "rated_voltage_v": {
+   "type": "number"
+  },
+  "resistance_pu": {
+   "type": "number"
+  },
+  "subtransient_reactance_pu": {
+   "type": "number"
+  },
+  "synchronous_reactance_pu": {
+   "type": "number"
+  },
+  "voltage_tolerance_pct": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "power_factor",
+  "rated_voltage_v",
+  "resistance_pu",
+  "subtransient_reactance_pu",
+  "synchronous_reactance_pu",
+  "voltage_tolerance_pct"
+ ],
+ "additionalProperties": false
+}

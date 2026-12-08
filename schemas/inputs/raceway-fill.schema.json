@@ -1,0 +1,66 @@
+{
+ "title": "Inputs of raceway-fill",
+ "type": "object",
+ "properties": {
+  "routes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "cables": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "circuit": {
+         "type": "string"
+        },
+        "count": {
+         "type": "number"
+        },
+        "outer_diameter_mm": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "circuit",
+        "count",
+        "outer_diameter_mm"
+       ]
+      }
+     },
+     "height_mm": {
+      "type": "number"
+     },
+     "id": {
+      "type": "string"
+     },
+     "internal_diameter_mm": {
+      "type": "number"
+     },
+     "role": {
+      "type": "string"
+     },
+     "shape": {
+      "type": "string"
+     },
+     "width_mm": {
+      "type": "number"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "cables",
+     "id",
+     "role",
+     "shape"
+    ]
+   }
+  }
+ },
+ "required": [
+  "routes"
+ ],
+ "additionalProperties": false
+}

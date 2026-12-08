@@ -1,0 +1,41 @@
+{
+ "id": "system-voltages",
+ "title": "Electrical systems accepted (line voltage and phase-to-earth voltage)",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": []
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "voltage",
+  "system"
+ ],
+ "grids": [
+  {
+   "name": "systems",
+   "columns": [
+    "un_v",
+    "u0_v",
+    "label"
+   ],
+   "rows": [
+    [
+     400.0,
+     230.0,
+     "230/400 V"
+    ],
+    [
+     380.0,
+     220.0,
+     "220/380 V"
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "230/400 V is the transformer secondary system; 220/380 V the points-of-use system. A project defines ONE system and U0 follows from it.",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

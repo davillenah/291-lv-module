@@ -1,0 +1,231 @@
+{
+ "id": "771-19-voltage-drop-data",
+ "title": "Unit voltage drop, drop limits and starting data",
+ "source": {
+  "file": "library/standards/AEA 90364-7-771.pdf",
+  "pages": [],
+  "clause": "771.19, Table 771.19.IV"
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "voltage drop",
+  "unit drop",
+  "limit"
+ ],
+ "grids": [
+  {
+   "name": "unit_drop_va_per_km",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "1.5",
+     26.0
+    ],
+    [
+     "2.5",
+     15.0
+    ],
+    [
+     "4",
+     10.0
+    ],
+    [
+     "6",
+     6.5
+    ],
+    [
+     "10",
+     3.8
+    ],
+    [
+     "16",
+     2.4
+    ],
+    [
+     "25",
+     1.6
+    ],
+    [
+     "35",
+     1.2
+    ],
+    [
+     "50",
+     0.8
+    ],
+    [
+     "70",
+     0.6
+    ],
+    [
+     "95",
+     0.5
+    ],
+    [
+     "120",
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "common_gdc",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "cu|1",
+     0.04
+    ],
+    [
+     "cu|3",
+     0.035
+    ],
+    [
+     "al|1",
+     0.063
+    ],
+    [
+     "al|3",
+     0.055
+    ]
+   ]
+  },
+  {
+   "name": "starting_gdc_two_columns",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "cu|1",
+     [
+      0.016,
+      0.0205
+     ]
+    ],
+    [
+     "al|1",
+     [
+      0.025,
+      0.029
+     ]
+    ],
+    [
+     "cu|3",
+     [
+      0.0135,
+      0.0175
+     ]
+    ],
+    [
+     "al|3",
+     [
+      0.0215,
+      0.0255
+     ]
+    ]
+   ]
+  },
+  {
+   "name": "starting_gdc_sections_mm2",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "cut",
+     25
+    ],
+    [
+     "maximum",
+     70
+    ]
+   ]
+  },
+  {
+   "name": "drop_limits_pct",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "lighting",
+     3.0
+    ],
+    [
+     "socket_outlets",
+     3.0
+    ],
+    [
+     "motor_steady_state",
+     5.0
+    ],
+    [
+     "motor_starting",
+     15.0
+    ],
+    [
+     "sectional",
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "default_nominal_voltage_v",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "mono",
+     220.0
+    ],
+    [
+     "tri",
+     380.0
+    ]
+   ]
+  },
+  {
+   "name": "lighting_end_fraction",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "dwelling",
+     0.66
+    ],
+    [
+     "other",
+     1.0
+    ],
+    [
+     "770_numerator",
+     2.0
+    ],
+    [
+     "770_denominator",
+     3.0
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Drop limits: sectional lines 1 %, lighting and sockets 3 %, motors 5 % steady state and 15 % at starting (source clauses 771.19 and 770.15.6).",
+  "Keys of the common and starting factor grids: material|phases.",
+  "The page was not recorded by the source project: find it from the clause in the standard."
+ ]
+}

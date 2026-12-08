@@ -1,0 +1,49 @@
+{
+ "title": "Inputs of short-circuit",
+ "type": "object",
+ "properties": {
+  "minimum_level_ka": {
+   "type": "number"
+  },
+  "minimum_origin": {
+   "type": "string"
+  },
+  "motors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "circuit": {
+      "type": "string"
+     },
+     "locked_rotor_ratio": {
+      "type": "number"
+     },
+     "power_va": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "circuit",
+     "locked_rotor_ratio",
+     "power_va"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "network_x_r": {
+   "type": "number"
+  },
+  "voltage_tolerance_pct": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "minimum_level_ka",
+  "minimum_origin",
+  "motors",
+  "network_x_r",
+  "voltage_tolerance_pct"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,186 @@
+{
+ "id": "rules-lighting",
+ "title": "Engineering rules, lighting",
+ "source": {
+  "file": "library/standards/AEA 90364.pdf",
+  "pages": [
+   36,
+   37,
+   41,
+   42,
+   43,
+   177
+  ]
+ },
+ "read_from": "text layer of the private document, extracted by the source project",
+ "status": "pending review",
+ "keywords": [
+  "rule",
+  "lighting",
+  "requirement"
+ ],
+ "grids": [
+  {
+   "name": "rules",
+   "columns": [
+    "id",
+    "kind",
+    "topic",
+    "applies_to",
+    "parameters",
+    "clause",
+    "standard",
+    "printed_page"
+   ],
+   "rows": [
+    [
+     "lighting.stairs-one-outlet-each-5m",
+     "mandatory",
+     "stairs one outlet each 5m",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "distance_max_between_outlets_m": 5
+     },
+     "771.8.5 g)",
+     "AEA 90364-7-771 (2006)",
+     42
+    ],
+    [
+     "lighting.fans-count-as-outlet",
+     "mandatory",
+     "fans count as outlet",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "outlets_counted": 1
+     },
+     "771.8.5 c)",
+     "AEA 90364-7-771 (2006)",
+     42
+    ],
+    [
+     "lighting.elv-s-control-rooms-wet",
+     "mandatory",
+     "elv-s control rooms wet",
+     [
+      "dwellings",
+      "offices",
+      "premises"
+     ],
+     {
+      "supply": "MBTS"
+     },
+     "771.8.5 l)",
+     "AEA 90364-7-771 (2006)",
+     43
+    ],
+    [
+     "lighting.schools-louvre",
+     "mandatory",
+     "schools louvre",
+     [
+      "educational establishments"
+     ],
+     {},
+     "771.8.4 i)",
+     "AEA 90364-7-771 (2006)",
+     41
+    ],
+    [
+     "lighting.luminaires-doors-access-2-5m",
+     "mandatory",
+     "luminaires doors access 2 5m",
+     [
+      "outdoor lighting"
+     ],
+     {
+      "height_threshold_m": 2.5
+     },
+     "771-B.8.2.1",
+     "AEA 90364-7-771 (2006)",
+     177
+    ],
+    [
+     "lighting.store-density-minimum",
+     "mandatory",
+     "store density minimum",
+     [
+      "stores and processing of non-flammable substances"
+     ],
+     {
+      "m2_per_outlet_height_2_5_a_3_5": 15,
+      "m2_per_outlet_height_3_5_a_5": 25,
+      "m2_per_outlet_height_greater_5": 35,
+      "outlets_minimum": 2
+     },
+     "771.8.3.3.3.1",
+     "AEA 90364-7-771 (2006)",
+     36
+    ],
+    [
+     "lighting.store-density-medium",
+     "mandatory",
+     "store density medium",
+     [
+      "stores and processing of non-flammable substances"
+     ],
+     {
+      "m2_per_outlet_height_2_5_a_3_5": 15,
+      "m2_per_outlet_height_3_5_a_5": 32,
+      "m2_per_outlet_height_greater_5": 55,
+      "outlets_minimum": 8
+     },
+     "771.8.3.3.3.2",
+     "AEA 90364-7-771 (2006)",
+     36
+    ],
+    [
+     "lighting.store-density-high",
+     "mandatory",
+     "store density high",
+     [
+      "stores and processing of non-flammable substances"
+     ],
+     {
+      "m2_per_outlet_height_2_5_a_3_5": 15,
+      "m2_per_outlet_height_3_5_a_5": 32,
+      "m2_per_outlet_height_greater_5": 55,
+      "outlets_minimum": 36
+     },
+     "771.8.3.3.3.3",
+     "AEA 90364-7-771 (2006)",
+     37
+    ],
+    [
+     "lighting.store-density-upper",
+     "mandatory",
+     "store density upper",
+     [
+      "stores and processing of non-flammable substances"
+     ],
+     {
+      "m2_per_outlet_height_2_5_a_3_5": 15,
+      "m2_per_outlet_height_3_5_a_5": 32,
+      "m2_per_outlet_height_greater_5": 55,
+      "outlets_minimum": 90
+     },
+     "771.8.3.3.3.4",
+     "AEA 90364-7-771 (2006)",
+     37
+    ]
+   ]
+  }
+ ],
+ "formulas": [],
+ "notes": [
+  "Each row is one requirement, derived from the source standards in the source project's own words; only the parameters, the clause and the printed page are kept. Read the clause in the standard before relying on a row.",
+  "Pages are printed page numbers of the standard, not PDF pages."
+ ]
+}
