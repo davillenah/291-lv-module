@@ -44,6 +44,18 @@ class BoardIncomersTest(unittest.TestCase):
         with self.assertRaisesRegex(ParameterError, "no board"):
             m.compute(m.parse(RAW), req)
 
+    def test_incomers_that_feed_a_board_together_split_its_current(self):
+        m = BoardIncomersModule()
+        raw = copy.deepcopy(RAW)
+        raw["incomers"][1]["fed_together"] = 2
+        one = {f["circuit"]: f for f in m.compute(m.parse(RAW), REQ).incomers}["TS1"]
+        two = {f["circuit"]: f for f in m.compute(m.parse(raw), REQ).incomers}["TS1"]
+        self.assertAlmostEqual(two["ib_a"], one["ib_a"] / 2)
+        self.assertLessEqual(two["section_mm2"], one["section_mm2"])
+        raw["incomers"][1]["fed_together"] = 0
+        with self.assertRaises(ParameterError):
+            m.parse(raw)
+
 
 if __name__ == "__main__":
     unittest.main()

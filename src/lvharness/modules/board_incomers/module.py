@@ -38,9 +38,9 @@ class BoardIncomersModule(Module):
         norm = NormTables.load()
         rows = []
         try:
-            for f in p.incomers:
+            for f, share in zip(p.incomers, p.shares):
                 b = boards[f.circuit]
-                row = dict(id=b["id"], board=b["id"], kind="power", phases=3, ib_a=b["current_a"], power_factor=b["power_factor"])
+                row = dict(id=b["id"], board=b["id"], kind="power", phases=3, ib_a=b["current_a"] / share, power_factor=b["power_factor"])
                 rows.append(feeder.size(norm, f, row, requirements["design.criteria"], requirements["design.conditions"], requirements["supply.system"]))
         except (NormDataError, ValueError) as error:
             raise ParameterError(f"board-incomers: {error}") from error

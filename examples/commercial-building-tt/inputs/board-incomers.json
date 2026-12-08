@@ -12,7 +12,8 @@
    "spacing": "",
    "d2_column": "",
    "third_harmonic_pct": 0,
-   "route": []
+   "route": [],
+   "fed_together": 1
   },
   {
    "circuit": "TS1",
@@ -26,7 +27,8 @@
    "spacing": "",
    "d2_column": "",
    "third_harmonic_pct": 0,
-   "route": []
+   "route": [],
+   "fed_together": 1
   }
  ]
 }

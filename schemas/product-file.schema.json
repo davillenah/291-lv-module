@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Products of one category of a manufacturer",
+  "type": "object",
+  "required": ["manufacturer", "category", "products"],
+  "properties": {
+    "manufacturer": {"type": "string"},
+    "category": {"type": "string"},
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "type", "status", "source"],
+        "properties": {
+          "id": {"type": "string"},
+          "family": {"type": "string"},
+          "type": {"type": "string"},
+          "status": {"type": "string", "enum": ["unverified", "verified"]},
+          "source": {"type": "string"},
+          "rated_current_a": {"type": "object"},
+          "voltage": {"type": "string"},
+          "poles": {"type": "array", "items": {"type": "integer"}},
+          "breaking_capacity": {"type": "array", "items": {"type": "object", "required": ["voltage_v", "icu_ka"]}},
+          "standards": {"type": "array", "items": {"type": "string"}},
+          "construction": {"type": "string"},
+          "temperature_c": {"type": "number"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

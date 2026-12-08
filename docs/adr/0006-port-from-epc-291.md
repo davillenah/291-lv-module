@@ -31,3 +31,11 @@ project data are never copied. Norm values keep the status `pending review` unti
 | common helpers | calculation/calc_common | done: `knowledge/norm.py`, `shared/` |
 
 The hash and the destination of every source file are in `docs/migration/EPC-291-ledger.json`.
+
+## Update: the whole `harness/` folder was reviewed
+
+The ledger now lists every text file of the source `harness/` folder (1745 files). Brought in: the manufacturer catalogues
+(`knowledge/catalogs`, facts only, all `unverified`), the incomers that feed a board together (`fed_together`) and the property tests
+of the formulas (`tests/unit/test_properties.py`). The rest is not electrical-low-voltage: other harnesses (drawing, photovoltaic,
+project management, lighting...) or the EPC platform itself (pipeline, CLI, permissions, discovery). The source file
+`config/disciplines/electrical_lv_engine_inputs.json` holds unresolved merge markers and is not valid JSON.

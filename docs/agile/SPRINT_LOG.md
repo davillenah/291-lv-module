@@ -22,3 +22,4 @@
 - Module `board-incomers`; the feeder sizing moved to `shared/feeder.py` and `shared/feeder_inputs.py` so two modules use it without importing each other.
 - Module `generator-fault-level` (K_G, initial and sustained current); CHG-005 done.
 - Engine tests restored for clauses, clause libraries, fingerprints, hidden folder and design feedback (CHG-008 done).
+- Whole EPC-291 harness folder reviewed (ledger 1745 files); manufacturer catalogues, `fed_together` incomers and property tests brought in.

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manufacturer",
+  "type": "object",
+  "required": ["id", "name", "categories"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "country": {"type": "string"},
+    "web": {"type": "string"},
+    "categories": {"type": "array", "items": {"type": "string"}}
+  }
+}

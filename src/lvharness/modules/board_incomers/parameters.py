@@ -9,6 +9,7 @@ from lvharness.shared.feeder_inputs import read_feeder
 @dataclass(frozen=True)
 class Parameters:
     incomers: tuple
+    shares: tuple  # incomers that feed each board together: each carries this fraction of the board current
 
 
 def parse(raw):
@@ -19,4 +20,5 @@ def parse(raw):
     incomers = tuple(read_feeder(ParameterReader(item, f"board-incomers.incomers[{i}]")) for i, item in enumerate(items))
     if len({f.circuit for f in incomers}) != len(incomers):
         raise ParameterError("board-incomers.incomers: a board appears twice")
-    return Parameters(incomers)
+    shares = tuple(int(ParameterReader(item, f"board-incomers.incomers[{i}]").number("fed_together", minimum=1, maximum=10, default=1)) for i, item in enumerate(items))
+    return Parameters(incomers, shares)

@@ -16,6 +16,7 @@ record, not an input.
 When a source file changes, its hash changes: the entry must be reviewed again. When a `pending` or `partial` entry is
 done, change its status and destination in the same change that ports it (`CHG` row in the backlog).
 
-Scope of the ledger: the electrical normative folder, the calculation, drawing and BIM engines and the catalogues of the
-source project. Tests, examples, reference cases and documentation of the source are not copied and are not listed.
-PDFs, golden files and project data are never copied.
+Scope of the ledger: the whole `harness/` folder of the source project, text files only (`.py .json .md .csv .yaml .xlsx`): normative
+data, calculation, drawing and BIM engines, catalogues, schemas, configuration, knowledge, documentation, tests and tools. Examples and
+reference cases of the source are not listed. PDFs, drawings, images, golden files and project data are never copied. The folders
+`dist/`, `tmp/` and `projects/` of the source are build output or project data and are not part of the ledger.
