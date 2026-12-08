@@ -26,4 +26,4 @@ Scope: low-voltage (up to 1 kV) electrical engineering harness. One discipline i
 | CHG-005 | Generator contribution to the short circuit: module `generator-fault-level` (K_G, initial and sustained current); lambda curves and power-station units are not reproduced | EP-004 follow-up | `modules/generator_fault_level` | 3 | done |
 | CHG-006 | Rule checks over the `rules-*` tables and the technical specification (summary, cable and equipment schedules, board incomers done; the memo of a board is the set of module reports) | EP-005 | `knowledge/standards`, `modules/` | 3 | open |
 | CHG-007 | Single-line diagram export and handoff profile for `291-dwg-module` (profile `cad-bim` done; the diagram itself is in the drawing harness) | EP-006 | `contracts/`, `handoffs/` | 2 | done |
-| CHG-008 | Restore the engine tests of handover, clause library and data sources when their features return | EP-001 | `tests/unit` | 3 | open |
+| CHG-008 | Restore the engine tests of handover, clause library and data sources when their features return | EP-001 | `tests/unit` | 3 | done |

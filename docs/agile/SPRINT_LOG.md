@@ -21,3 +21,4 @@
 - Module `socket-outlets` ported from `receptacles` (data in lv-practice); CHG-001 closed.
 - Module `board-incomers`; the feeder sizing moved to `shared/feeder.py` and `shared/feeder_inputs.py` so two modules use it without importing each other.
 - Module `generator-fault-level` (K_G, initial and sustained current); CHG-005 done.
+- Engine tests restored for clauses, clause libraries, fingerprints, hidden folder and design feedback (CHG-008 done).
