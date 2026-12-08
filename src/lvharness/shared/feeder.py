@@ -17,6 +17,17 @@ def minimum_section(norm, feeder, kind, criteria):
 
 
 def size(norm, feeder, circuit, criteria, conditions, system):
+    """The feeder sized in the material of the criteria; when no aluminium section does, in copper (``changed_from`` says so)."""
+    try:
+        return _size(norm, feeder, circuit, criteria, conditions, system)
+    except ValueError:
+        if criteria["conductor_material"] != "aluminium":
+            raise
+    copper = _size(norm, feeder, circuit, {**criteria, "conductor_material": "copper"}, conditions, system)
+    return {**copper, "changed_from": "aluminium"}
+
+
+def _size(norm, feeder, circuit, criteria, conditions, system):
     """Section, protective and neutral conductors and checks of one feeder: the least section that carries the current, meets the
     minimum and keeps the voltage drop; ``bound_by`` says which of the three set it."""
     material, insulation = criteria["conductor_material"], criteria["insulation"]

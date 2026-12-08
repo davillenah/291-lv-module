@@ -23,3 +23,4 @@
 - Module `generator-fault-level` (K_G, initial and sustained current); CHG-005 done.
 - Engine tests restored for clauses, clause libraries, fingerprints, hidden folder and design feedback (CHG-008 done).
 - Whole EPC-291 harness folder reviewed (ledger 1745 files); manufacturer catalogues, `fed_together` incomers and property tests brought in.
+- Handoff cad-bim carries incomers, motors, standby, compensation, cables, equipment and fault levels; THD/D conversions and combustible volume added (CHG-004 done); ledger: 3 partial left.

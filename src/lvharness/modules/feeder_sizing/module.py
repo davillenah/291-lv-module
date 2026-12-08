@@ -71,6 +71,7 @@ class FeederSizingModule(Module):
 
     def warnings(self, p, r):
         found = [f"{f['circuit']}: overload protection not satisfied" for f in r.feeders if "overload" in f and not all(f["overload"].values())]
+        found += [f"{f['circuit']}: no {f['changed_from']} section carries it, sized in {f['material']}" for f in r.feeders if "changed_from" in f]
         return found + ([f"circuits without a feeder: {', '.join(r.unsized)}"] if r.unsized else [])
 
 

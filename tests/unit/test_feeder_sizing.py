@@ -207,6 +207,16 @@ class ModuleTest(unittest.TestCase):
             CRITERIA = saved
         self.assertGreaterEqual(f["section_mm2"], 16)
 
+    def test_a_current_no_aluminium_section_carries_goes_to_copper(self):
+        global CRITERIA
+        saved, CRITERIA = CRITERIA, {**CRITERIA, "conductor_material": "aluminium"}
+        try:
+            changed, kept = self.run_one({**CIRCUIT, "ib_a": 500}), self.run_one({**CIRCUIT, "ib_a": 20})
+        finally:
+            CRITERIA = saved
+        self.assertEqual((changed["material"], changed["changed_from"]), ("copper", "aluminium"))
+        self.assertNotIn("changed_from", kept)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -214,3 +214,43 @@ def resistance_sections(norm, material):
     """Sections that have a tabulated resistance, smallest first."""
     grid = "copper_r20_ohm_per_km" if material == "copper" else "aluminium_class2_r20_ohm_per_km"
     return sorted(row[0] for row in norm.grid(RESISTANCE, grid)["rows"])
+
+
+def _non_fundamental(harmonics):
+    if 1 not in harmonics:
+        raise ValueError("the harmonic spectrum has no fundamental (n = 1)")
+    return math.sqrt(sum(h ** 2 for n, h in harmonics.items() if n >= 2))
+
+
+def thd_pct(harmonics):
+    """THD in % of the rms value; ``harmonics`` maps the order n (1 = fundamental) to its magnitude."""
+    rms = math.sqrt(sum(h ** 2 for h in harmonics.values()))
+    if rms <= 0:
+        raise ValueError("the harmonic spectrum is empty")
+    return 100.0 * _non_fundamental(harmonics) / rms
+
+
+def distortion_d_pct(harmonics):
+    """D in % of the fundamental."""
+    if harmonics.get(1, 0) <= 0:
+        raise ValueError("the fundamental must be positive")
+    return 100.0 * _non_fundamental(harmonics) / harmonics[1]
+
+
+def thd_from_d(d_pu):
+    """THD = D / sqrt(1 + D^2), per unit."""
+    return d_pu / math.sqrt(1.0 + d_pu ** 2)
+
+
+def d_from_thd(thd_pu):
+    """D = THD / sqrt(1 - THD^2), per unit; THD must be below 1."""
+    if not 0 <= thd_pu < 1:
+        raise ValueError("the THD must be in [0, 1) per unit")
+    return thd_pu / math.sqrt(1.0 - thd_pu ** 2)
+
+
+def combustible_volume_dm3_per_m(outer_diameter_mm, conductor_sections_mm2):
+    """Volume of insulation and sheath of a cable, V = pi x De^2 / 4000 - sum(S) / 1000, in dm3 per metre."""
+    if outer_diameter_mm <= 0 or any(s <= 0 for s in conductor_sections_mm2):
+        raise ValueError("diameter and sections must be positive")
+    return math.pi * outer_diameter_mm ** 2 / 4000.0 - sum(conductor_sections_mm2) / 1000.0

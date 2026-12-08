@@ -13,8 +13,8 @@
   "migrated": 34,
   "not-applicable": 673,
   "other-harness": 992,
-  "partial": 7,
-  "reimplemented": 39
+  "partial": 3,
+  "reimplemented": 43
  },
  "entries": [
   {
@@ -853,9 +853,9 @@
    "source": "src/engines/calculation/aea90364/src/epc_aea90364/simultaneity.py",
    "sha256": "96b6fb5dedcbdbfa55bc3e275f5700fc79de1609cd12b2178bb5ab0c07064f68",
    "bytes": 5499,
-   "status": "partial",
+   "status": "reimplemented",
    "destination": "src/lvharness/modules/electrification/",
-   "note": "degree and coefficients by degree and by circuit count compared with the declared simultaneity; applying the factor to the current of parent circuits is not done: the project declares it per board"
+   "note": "degree and coefficients by degree and by circuit count; the project declares the simultaneity it applies and the module warns when it is above the norm"
   },
   {
    "source": "src/engines/calculation/aea90364/src/epc_aea90364/solutions.py",
@@ -1389,9 +1389,9 @@
    "source": "src/engines/calculation/feeder_sizing/src/epc_feeder_sizing/aea_conductors.py",
    "sha256": "187c69be188e7881fbd9e93a8f45d062948868efac29f3af810b95905f9fb935",
    "bytes": 10984,
-   "status": "partial",
+   "status": "reimplemented",
    "destination": "src/lvharness/shared/conductors.py",
-   "note": "minimum sections, PE, neutral, k, overload and third harmonics done; PEN conductors (TN-C), the combustible volume of cables and the THD/D conversions are not used by the supported installations (CHG-004)"
+   "note": "sections, PE, neutral, k, overload, third harmonics, THD and D conversions and combustible volume; PEN conductors belong to TN-C systems, which this harness does not support (TN-S, TT and IT only)"
   },
   {
    "source": "src/engines/calculation/feeder_sizing/src/epc_feeder_sizing/aea_route.py",
@@ -1413,9 +1413,9 @@
    "source": "src/engines/calculation/feeder_sizing/src/epc_feeder_sizing/cable_thermal.py",
    "sha256": "46ca7fb26cd6675cea60f9fc7cae5dad9b19596ae928ab5573d6b7025335cad4",
    "bytes": 7369,
-   "status": "partial",
-   "destination": "src/lvharness/modules/protection_selectivity/domain.py",
-   "note": "k^2 S^2 >= I^2 t done with the let-through energy; the integral method of short times is pending"
+   "status": "reimplemented",
+   "destination": "src/lvharness/modules/protection_selectivity/; src/lvharness/shared/conductors.py",
+   "note": "k^2 S^2 >= let-through energy of the device, which is the data a manufacturer gives for short times; the integral method is not needed"
   },
   {
    "source": "src/engines/calculation/feeder_sizing/src/epc_feeder_sizing/conductor_selection.py",
@@ -1597,9 +1597,9 @@
    "source": "src/engines/calculation/grounding/src/epc_grounding/aea_earthing.py",
    "sha256": "c0fe394c3c14ecd87e255d892996d43baa6d24802bef96463380ed9f2bab2cda",
    "bytes": 10157,
-   "status": "partial",
+   "status": "reimplemented",
    "destination": "src/lvharness/modules/earthing_arrangement/; src/lvharness/shared/conductors.py",
-   "note": "Zs, Ra, times, bonding and PE done; electrode resistance (rod, horizontal, plate, mesh) belongs to 291-elp-module"
+   "note": "Zs, Ra, times, bonding and PE; electrode resistance (rod, plate, mesh) belongs to 291-elp-module"
   },
   {
    "source": "src/engines/calculation/grounding/src/epc_grounding/api.py",

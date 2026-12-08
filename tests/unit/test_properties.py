@@ -121,3 +121,27 @@ class SectionChoiceProperties(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HarmonicsAndVolumeTest(unittest.TestCase):
+    def test_thd_and_d_convert_into_each_other(self):
+        from lvharness.shared import conductors as c
+        spectrum = {1: 100.0, 3: 30.0, 5: 20.0, 7: 10.0}
+        thd, d = c.thd_pct(spectrum), c.distortion_d_pct(spectrum)
+        self.assertAlmostEqual(c.thd_from_d(d / 100) * 100, thd, places=9)
+        self.assertAlmostEqual(c.d_from_thd(thd / 100) * 100, d, places=9)
+        self.assertLess(thd, d)
+
+    def test_a_spectrum_needs_its_fundamental_and_a_thd_below_one(self):
+        from lvharness.shared import conductors as c
+        for bad in ({3: 10.0}, {}):
+            with self.assertRaises(ValueError):
+                c.thd_pct(bad)
+        with self.assertRaises(ValueError):
+            c.d_from_thd(1.0)
+
+    def test_combustible_volume(self):
+        from lvharness.shared import conductors as c
+        self.assertAlmostEqual(c.combustible_volume_dm3_per_m(20, [4] * 4), math.pi * 400 / 4000 - 0.016)
+        with self.assertRaises(ValueError):
+            c.combustible_volume_dm3_per_m(0, [4])

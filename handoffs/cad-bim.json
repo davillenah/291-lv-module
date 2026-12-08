@@ -10,6 +10,16 @@
     "short_circuit.origin",
     "protection.devices",
     "earthing.checks",
-    "raceways.fill"
+    "raceways.fill",
+    "incomers.sections",
+    "motors.circuits",
+    "standby.generator",
+    "standby.ups",
+    "compensation.banks",
+    "cables.schedule",
+    "equipment.schedule",
+    "fault_generator.origin",
+    "fault_transformer.origin",
+    "special.locations"
   ]
 }
