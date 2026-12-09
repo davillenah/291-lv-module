@@ -7,11 +7,13 @@ from pathlib import Path
 
 from lvharness.contracts.envelope import load_envelope
 from lvharness.core.council import DECISIONS, Council
-from lvharness.core.errors import HarnessError, ProjectError
+from lvharness.core.errors import ContractError, HarnessError, KnowledgeError, ProjectError
 from lvharness.core.handover import write_handover
 from lvharness.core.language import DEFAULT, LANGUAGES
 from lvharness.core import questionnaire, scaffold
 from lvharness.core.pipeline import STATUS_FILE, Pipeline
+from lvharness.core.project import add_import
+from lvharness.core.show import SUBJECTS, read as read_subject
 from lvharness.core.project import DEFAULT_SYSTEM, SYSTEM_TYPES, Project
 from lvharness.core.registry import Registry
 from lvharness.core.schema import infer
@@ -69,14 +71,25 @@ def _add_questionnaire(commands):
     steps = form.add_subparsers(dest="action", required=True)
     steps.add_parser("add", help="record the questions of the council").add_argument("file")
     steps.add_parser("build", help="write the HTML form").add_argument("--lang", default=DEFAULT, choices=sorted(LANGUAGES))
-    steps.add_parser("apply", help="copy the saved answers into the inputs")
+    applying = steps.add_parser("apply", help="copy the saved answers into the inputs")
+    applying.add_argument("--answers", help="file with the answers to save first (given by whoever collected them)")
     steps.add_parser("status", help="count the questions still open")
 
 
 def _add_project_files(commands):
+    showing = commands.add_parser("show", help="print, as JSON, what this harness knows about a project (read-only)")
+    showing.add_argument("project", help="project directory")
+    showing.add_argument("what", choices=SUBJECTS)
+    imported = commands.add_parser("import", help="list an envelope from another discipline under the imports of this project")
+    imported.add_argument("project", help="project directory")
+    imported.add_argument("envelope", help="envelope file to list")
     handoff = commands.add_parser("handoff", help="write the design data requested by another harness")
     handoff.add_argument("project", help="project directory, already run")
     handoff.add_argument("--profile", required=True, help="name of a file in handoffs/")
+    handoff.add_argument("--allow-synthetic", action="store_true",
+                         help="hand over invented data too (only for a project declared fictitious by the coordinator)")
+    missing = commands.add_parser("missing", help="list the input values of a project that are still empty")
+    missing.add_argument("project", help="project directory")
     new = commands.add_parser("new", help="create a blank project with every datum to be filled in")
     new.add_argument("directory")
     new.add_argument("--from", dest="source", help="existing project whose modules and wording are kept")
@@ -152,9 +165,21 @@ def _run(arguments):
     print(f"Build directory: {project.build_path}")
 
 
+def _show(arguments):
+    print(json.dumps(read_subject(arguments.what, arguments.project), ensure_ascii=False, indent=1))
+
+
+def _import(arguments):
+    print("imported" if add_import(arguments.project, arguments.envelope) else "already imported")
+
+
 def _handoff(arguments):
     project = Project.load(arguments.project)
-    print(f"written: {write_handover(project, PROFILES / f'{arguments.profile}.json')}")
+    profile = PROFILES / f"{arguments.profile}.json"
+    if not profile.is_file():
+        offered = ", ".join(sorted(p.stem for p in PROFILES.glob("*.json"))) or "none"
+        raise ProjectError(f"no handoff profile named {arguments.profile!r}; available: {offered}")
+    print(f"written: {write_handover(project, profile, arguments.allow_synthetic)}")
 
 
 def _new(arguments):
@@ -166,6 +191,23 @@ def _new(arguments):
                    if not registry.get(m).systems or arguments.system in registry.get(m).systems]
         count = scaffold.from_schemas(arguments.directory, INPUT_SCHEMAS, modules, arguments.system)
     print(f"created {arguments.directory}: {count} values to fill in, listed in {scaffold.PENDING_FILE}")
+
+
+def _missing(arguments):
+    """Every empty input value at once, by module: a run stops at the first one it meets. Some may be derived by the design."""
+    project = Project.load(arguments.project)
+    total = 0
+    for module_id in project.modules:
+        file = Project.inputs_file(project.directory, module_id)
+        if not file.is_file():
+            continue
+        empty = scaffold.pending(read_json(file), module_id)
+        total += len(empty)
+        if empty:
+            print(f"{module_id}: {len(empty)}")
+            for path in empty:
+                print(f"  {path}")
+    print(f"{total} empty values")
 
 
 def _simulate(arguments):
@@ -206,7 +248,7 @@ def _council(arguments):
         _record_council(arguments, project, council, number)
         return
     print(f"simulation {number:03d}: {council.state(project.system_type, number)}")
-    print(f"demands in force: {len(council.demands(project.system_type))}")
+    print(f"demands in force: {len(council.demands_in_force(project.system_type))}")
     for entry in council.proposals():
         print(f"  {entry['id']} [{entry['status']}] {entry['system_type']}, sim-{entry['simulation']:03d}")
 
@@ -219,7 +261,7 @@ def _questionnaire(arguments):
     elif arguments.action == "build":
         print(f"form: {questionnaire.build(folder, arguments.lang, project.id)}")
     elif arguments.action == "apply":
-        print(f"applied {len(questionnaire.apply(folder))} answers; run the project again")
+        print(f"applied {len(questionnaire.apply(folder, read_json(arguments.answers) if arguments.answers else None))} answers; run the project again")
     else:
         counts = questionnaire.counts(folder)
         print(f"open {counts[questionnaire.OPEN]}, applied {counts[questionnaire.APPLIED_STATUS]}")
@@ -239,15 +281,21 @@ def _status(arguments):
 
 def _schemas(arguments):
     project = Project.load(arguments.project)
-    for module_id in project.modules:
+    held = [m for m in project.modules if project.inputs_path(m).is_file()]  # a module left out has no inputs
+    for module_id in held:
         schema = infer(read_json(project.inputs_path(module_id)))
         write_json(INPUT_SCHEMAS / f"{module_id}.schema.json", dict(title=f"Inputs of {module_id}", **schema))
-    print(f"written: {len(project.modules)} schemas in {INPUT_SCHEMAS}")
+    print(f"written: {len(held)} schemas in {INPUT_SCHEMAS}")
 
 
 def _validate(arguments):
     data = read_json(arguments.file)
-    envelopes = [load_envelope(item) for item in data.get("modules", [data])]
+    if not isinstance(data, dict):
+        raise ContractError(f"{arguments.file}: give an envelope or an exchange file (a JSON object)")
+    items = data.get("modules", [data])
+    if not isinstance(items, list):
+        raise ContractError(f"{arguments.file}: modules must be a list of envelopes")
+    envelopes = [load_envelope(item) for item in items]
     print(f"valid: {len(envelopes)} envelope(s)")
 
 
@@ -281,6 +329,14 @@ def _standards(arguments):
         print(f"{name} {table['id']}: {table['title']} (p. {pages})")
 
 
+def _results(file):
+    """The research results of a file: a list of objects."""
+    data = read_json(file)
+    if not isinstance(data, list):
+        raise KnowledgeError(f"{file}: give a list of results")
+    return data
+
+
 def _knowledge(arguments):
     base = KnowledgeBase(arguments.file)
     if arguments.action == "search":
@@ -297,7 +353,7 @@ def _knowledge(arguments):
         shared = [DEFAULT_KNOWLEDGE, *DEFAULT_KNOWLEDGE.parent.glob("experts/*.json")]
         shared += Library(LIBRARY).memory_files()
         others = [KnowledgeBase(p) for p in shared if p.resolve() != target]
-        added, rejected = base.add_many(datetime.date.today().isoformat(), read_json(arguments.results), others)
+        added, rejected = base.add_many(datetime.date.today().isoformat(), _results(arguments.results), others)
         for question, reason in rejected:
             print(f"rejected: {question} ({reason})")
         print(f"added {len(added)}, rejected {len(rejected)}")
@@ -307,7 +363,7 @@ def _knowledge(arguments):
         print(f"saved {entry.id}")
 
 
-HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "new": _new, "simulate": _simulate, "status": _status,
+HANDLERS = {"modules": _modules, "run": _run, "handoff": _handoff, "import": _import, "show": _show, "new": _new, "simulate": _simulate, "status": _status, "missing": _missing,
             "schemas": _schemas, "validate": _validate, "library": _library, "standards": _standards, "knowledge": _knowledge,
             "council": _council, "questionnaire": _questionnaire}
 
@@ -318,5 +374,8 @@ def main(argv=None):
         HANDLERS[arguments.command](arguments)
     except HarnessError as error:
         print(f"error: {error}", file=sys.stderr)
+        return 1
+    except OSError as error:  # a file that cannot be written, a read-only folder, a name that is not allowed
+        print(f"error: {error.strerror or error}: {error.filename}", file=sys.stderr)
         return 1
     return 0

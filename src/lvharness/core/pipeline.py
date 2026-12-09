@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from lvharness.contracts.envelope import Envelope, changed_outputs, load_envelope
 from lvharness.core import clause_library, clauses, installation, installation_clauses, language, templating
 from lvharness.core import fingerprint, input_check, synthetic
-from lvharness.core.errors import ContractError, DependencyError, FeedbackError
+from lvharness.core.errors import ContractError, DependencyError, FeedbackError, ParameterError
 from lvharness.core.hidden import ensure_internal
 from lvharness.core.feedback import MAX_ITERATIONS, DesignLedger
 from lvharness.core.localization import translate
@@ -259,6 +259,8 @@ class Pipeline:
     def _inputs(self, manifest):
         """Project inputs, translated, with the clauses chosen from the library of the module."""
         raw = read_json(self.project.inputs_path(manifest.id))
+        if not isinstance(raw, dict):
+            raise ParameterError(f"{manifest.id}: the inputs file must hold a JSON object")
         if self.language != language.DEFAULT:
             overlay = self.project.translation_path(manifest.id, self.language)
             raw = translate(raw, read_json(overlay), manifest.id)

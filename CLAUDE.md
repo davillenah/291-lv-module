@@ -58,6 +58,7 @@ Read `docs/coding-standards.md` and `docs/testing.md` before changing anything. 
 | Purpose | Command |
 |---|---|
 | Run a project | `python harness.py run ../00-projects/<project>/<language>/low-voltage [--lang en] [--offline]` |
+| List every empty input at once | `python harness.py missing ../00-projects/<project>/<language>/low-voltage` |
 | Tests | `python -m unittest discover -s tests -t .` |
 | Update golden files, on purpose | `python -m tests.golden.update` |
 | Check that nothing private would be published | `python tools/check_privacy.py` |

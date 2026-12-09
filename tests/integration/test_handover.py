@@ -42,6 +42,12 @@ class HandoverTest(unittest.TestCase):
             with self.assertRaisesRegex(ContractError, "invented"):
                 write_handover(project, ROOT / "handoffs" / "cad-bim.json")
 
+    def test_invented_data_is_handed_over_only_when_the_caller_declares_it_fictitious(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = self.run_example(temp, True)
+            written = Path(write_handover(project, ROOT / "handoffs" / "cad-bim.json", allow_synthetic=True))
+            self.assertTrue(written.exists())
+
     def test_the_profile_gives_one_valid_envelope(self):
         with tempfile.TemporaryDirectory() as temp:
             project = self.run_example(temp, False)

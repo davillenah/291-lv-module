@@ -7,6 +7,7 @@ from lvharness.core import fingerprint
 from lvharness.core.errors import FeedbackError
 from lvharness.core.feedback import DesignLedger, Proposal, assign, current_value
 from lvharness.core.hidden import INTERNAL, ensure_internal
+from lvharness.core.project import Project
 from lvharness.core.storage import read_json, write_json
 
 
@@ -45,7 +46,7 @@ class FakeProject:
         self.directory = Path(directory)
 
     def inputs_path(self, module):
-        return self.directory / f"{module}.json"
+        return Project.inputs_file(self.directory, module)  # the ledger writes through Project, so the double reads the same place
 
 
 class FeedbackTest(unittest.TestCase):
