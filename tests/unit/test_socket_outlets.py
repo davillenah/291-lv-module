@@ -46,7 +46,7 @@ class DomainTest(unittest.TestCase):
 
 class ModuleTest(unittest.TestCase):
     def test_example_is_valid(self):
-        self.assertEqual(len(parameters.parse(RAW).rooms), 3)
+        self.assertEqual(len(parameters.parse(RAW).rooms), 4)  # the private office matches a room of the lighting example
 
     def test_invalid_inputs(self):
         for change in ({"norm_section": "999"}, {"rooms": []}, {"rooms": [room("office"), room("office")]}):

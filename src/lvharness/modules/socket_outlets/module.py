@@ -67,7 +67,7 @@ class SocketOutletsModule(Module):
         found = [Output("sockets.rooms", [dict(x) for x in r.rooms], "-", "calculated")]
         if p.placement:  # the drawing harness places the outlets of every room on its plan
             found.append(Output("sockets.positions", [dict(room=x["id"], length_m=x["length_m"], width_m=x["width_m"],
-                                                           family=x["family"], outlets=x["positions"]) for x in r.rooms],
+                                                           family=x["family"], openings=x["openings"], outlets=x["positions"]) for x in r.rooms],
                                 "m", "calculated"))
         return found
 

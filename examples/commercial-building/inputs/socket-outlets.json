@@ -48,6 +48,24 @@
      "width_m": 0.9
     }
    ]
+  },
+  {
+   "id": "R-4",
+   "name": "Oficina privada",
+   "use": "private_office",
+   "length_m": 6,
+   "width_m": 4,
+   "narrow": false,
+   "wet": false,
+   "count": 0,
+   "special_use": false,
+   "openings": [
+    {
+     "wall": "south",
+     "offset_m": 0.4,
+     "width_m": 0.9
+    }
+   ]
   }
  ],
  "placement": {
