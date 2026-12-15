@@ -126,6 +126,27 @@ def correction_factors(norm, method, insulation, conductor_class, ambient_c, soi
             "soil": soil_temperature_factor(norm, insulation, soil_c) * resistivity_factor(norm, method, resistivity) if buried else 1.0}
 
 
+PARALLEL_LAYOUTS = ("single_core_symmetric", "single_core_other", "multicore")
+
+
+def parallel_and_sun_factors(norm, parallel, layout, sun_exposed):
+    """771.16.2.3.2: symmetry factor fs of cables in parallel and the factor of cables in direct sunlight.
+
+    fs = 1 for one cable, and for 2 or 4 single-core cables per phase laid as 771.12.3.13.1 shows; otherwise fs is the
+    reduced value. Only the factors that apply are returned, so a single cable in the shade keeps its factors.
+    """
+    rules = norm.mapping(RULES, "parallel_cables")
+    factors = {}
+    if parallel > 1:
+        if layout not in PARALLEL_LAYOUTS:
+            raise NormDataError(f"cables in parallel need their layout: one of {', '.join(PARALLEL_LAYOUTS)}")
+        symmetric = layout == "single_core_symmetric" and parallel in rules["single_core_without_reduction_per_phase"]
+        factors["symmetry"] = rules["one_cable"] if symmetric else rules["others"]
+    if sun_exposed:
+        factors["solar"] = rules["solar_radiation"]
+    return factors
+
+
 def corrected_ampacity(base_a, parallel, factors):
     """Iz = N x Iz0 x f_class x f_temperature x f_grouping x f_soil."""
     return parallel * base_a * math.prod(factors.values())

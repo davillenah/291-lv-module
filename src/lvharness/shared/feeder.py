@@ -87,6 +87,7 @@ def _ampacity_model(norm, feeder, circuit, insulation, material, conditions):
         table = c.ampacity_by_section(norm, seg["method"], insulation, material, loaded, feeder.d2_column or None)
         factors = c.correction_factors(norm, seg["method"], insulation, feeder.conductor_class, seg["ambient_c"], seg["soil_c"], seg["rho"],
                                        seg["circuits"], circuit["phases"] == 3, feeder.spacing or None)
+        factors |= c.parallel_and_sun_factors(norm, feeder.parallel, feeder.parallel_layout, feeder.sun_exposed)
         per.append((table, factors, seg["method"]))
     sections = set.intersection(*(set(table) for table, _, _ in per))
     return {s: min(((c.corrected_ampacity(t[s], feeder.parallel, f), t[s], f, m) for t, f, m in per), key=lambda v: v[0]) for s in sections}

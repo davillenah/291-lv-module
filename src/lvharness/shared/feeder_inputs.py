@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from lvharness.core.errors import ParameterError
 from lvharness.core.parameters import ParameterReader
-from lvharness.shared.conductors import FILLED
+from lvharness.shared.conductors import FILLED, PARALLEL_LAYOUTS
 
 SECTION_TYPES = ("main_line", "sectional", "final_lighting", "socket_outlets", "lighting_with_sockets", "special_use",
                  "specific_use", "specific_use_elv", "return_effect")
@@ -39,6 +39,8 @@ class Feeder:
     d2_column: str
     third_harmonic_pct: float = 0.0
     route: tuple = ()
+    parallel_layout: str = ""  # only with cables in parallel: how they are laid (771.12.3.13.1)
+    sun_exposed: bool = False
 
 
 def _choice(reader, key, options, default=None):
@@ -79,7 +81,12 @@ def read_feeder(reader):
     conductor_class = reader.integer("conductor_class")
     if conductor_class not in CLASSES:
         raise ParameterError(f"{reader._where('conductor_class')}: use one of {', '.join(map(str, CLASSES))}")
+    parallel = reader.integer("parallel", minimum=1)
+    layout = _choice(reader, "parallel_layout", PARALLEL_LAYOUTS) if parallel > 1 else ""
+    sun = reader.raw("sun_exposed", False)
+    if not isinstance(sun, bool):
+        raise ParameterError(f"{reader._where('sun_exposed')}: use true or false")
     return Feeder(reader.text("circuit"), _choice(reader, "section_type", SECTION_TYPES), 0.0 if route else reader.number("length_m", minimum=0.1), method,
-                  reader.integer("grouped_circuits", minimum=1), reader.integer("parallel", minimum=1), conductor_class, neutral,
+                  reader.integer("grouped_circuits", minimum=1), parallel, conductor_class, neutral,
                   protection, kind, reader.text("spacing", ""), reader.text("d2_column", ""),
-                  reader.number("third_harmonic_pct", minimum=0, maximum=100, default=0), route)
+                  reader.number("third_harmonic_pct", minimum=0, maximum=100, default=0), route, layout, sun)

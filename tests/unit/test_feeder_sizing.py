@@ -109,6 +109,25 @@ class ModuleTest(unittest.TestCase):
         smaller = [s for s in c.ampacity_by_section(NORM, "C", "XLPE", "copper", 3) if s < f["section_mm2"]]
         self.assertTrue(all(c.ampacity_by_section(NORM, "C", "XLPE", "copper", 3)[s] < 30 for s in smaller))
 
+    def test_cables_in_parallel_carry_the_symmetry_factor(self):
+        big = {**CIRCUIT, "ib_a": 600.0}
+        symmetric = self.run_one(big, parallel=2, parallel_layout="single_core_symmetric")
+        other = self.run_one(big, parallel=2, parallel_layout="single_core_other")
+        three = self.run_one(big, parallel=3, parallel_layout="single_core_symmetric")
+        self.assertEqual(symmetric["factors"]["symmetry"], 1.0)
+        self.assertEqual((other["factors"]["symmetry"], three["factors"]["symmetry"]), (0.8, 0.8))
+        self.assertGreaterEqual(other["section_mm2"], symmetric["section_mm2"])
+        self.assertNotIn("symmetry", self.run_one(CIRCUIT)["factors"])
+
+    def test_cables_in_parallel_need_their_layout(self):
+        with self.assertRaisesRegex(ParameterError, "parallel_layout"):
+            self.run_one(CIRCUIT, parallel=2)
+
+    def test_direct_sunlight_reduces_the_ampacity(self):
+        shade, sun = self.run_one(CIRCUIT), self.run_one(CIRCUIT, sun_exposed=True)
+        self.assertEqual(sun["factors"]["solar"], 0.85)
+        self.assertLess(sun["iz_a"] / sun["base_ampacity_a"], shade["iz_a"] / shade["base_ampacity_a"] + 1e-9)
+
     def test_grouping_enlarges_the_section(self):
         self.assertGreater(self.run_one(CIRCUIT, grouped_circuits=4)["section_mm2"], self.run_one(CIRCUIT)["section_mm2"])
 
