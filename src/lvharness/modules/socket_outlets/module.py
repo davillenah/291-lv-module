@@ -13,6 +13,7 @@ from lvharness.knowledge.norm import NormTables
 from lvharness.modules.socket_outlets import domain, parameters
 
 TABLE = "socket-outlets-by-use"
+PLAN = "sockets_plan.png"
 
 
 def words():
@@ -52,12 +53,23 @@ class SocketOutletsModule(Module):
         limits = heights[p.section]
         checks = dict(height_ok=domain.height_complies(p.mounting_height_m, limits["minimum"], limits["maximum"]),
                       wet_ok=(p.mounting_height_m >= heights["wet_room"]["minimum"]) if wet else True)
+        placed = []
+        if p.placement:
+            placed = domain.positions(room.length_m, room.width_m, required, p.mounting_height_m,
+                                      p.placement.corner_clearance_m, room.openings, p.placement.opening_clearance_m,
+                                      p.placement.tag_prefix)
         return dict(id=room.id, name=room.name, use=room.use, area_m2=room.length_m * room.width_m, basis="project" if room.count else rule["basis"],
                     required=required, family=family, load_va=required * each, circuits_min=math.ceil(required / caps[family]), wet=wet,
-                    complies=all(checks.values()), **checks)
+                    complies=all(checks.values()), length_m=room.length_m, width_m=room.width_m,
+                    openings=[dict(wall=w, offset_m=o, width_m=d) for w, o, d in room.openings], positions=placed, **checks)
 
     def outputs(self, p, r):
-        return [Output("sockets.rooms", [dict(x) for x in r.rooms], "-", "calculated")]
+        found = [Output("sockets.rooms", [dict(x) for x in r.rooms], "-", "calculated")]
+        if p.placement:  # the drawing harness places the outlets of every room on its plan
+            found.append(Output("sockets.positions", [dict(room=x["id"], length_m=x["length_m"], width_m=x["width_m"],
+                                                           family=x["family"], outlets=x["positions"]) for x in r.rooms],
+                                "m", "calculated"))
+        return found
 
     def markers(self, p, r):
         w = words()
@@ -68,12 +80,37 @@ class SocketOutletsModule(Module):
                          f"{x['required']} | {x['family']} | {compact(round(x['load_va']))} | {x['circuits_min']} | {w['complies'] if x['complies'] else w['fails']} |")
         h = r.height[p.section]
         span = f"≥ {compact(h['minimum'])} m" if h["maximum"] is None else f"{compact(h['minimum'])} – {compact(h['maximum'])} m"
-        return {"OUTLET_TABLE": "\n".join(lines), "SECTION": p.section, "HEIGHT": compact(p.mounting_height_m), "HEIGHT_LIMITS": span,
+        return {"OUTLET_TABLE": "\n".join(lines), "PLACEMENT": self._placement(p, r, w), "SECTION": p.section, "HEIGHT": compact(p.mounting_height_m), "HEIGHT_LIMITS": span,
                 "TOTAL_OUTLETS": str(sum(x["required"] for x in r.rooms)), "TOTAL_LOAD": compact(round(sum(x["load_va"] for x in r.rooms) / 1000.0, 2)),
                 "NORM_TABLE": f"{r.source['title']} ({r.source['status']})"}
+
+    @staticmethod
+    def _placement(p, r, w):
+        """The method and the table of positions, or the sentence that the project only counts the outlets."""
+        if not p.placement:
+            return w["placement"]["none"]
+        rows = [f"| {w['room']} | {w['placement']['tag']} | {w['placement']['wall']} | x (m) | y (m) | z (m) |",
+                "|---|---|---|---|---|---|"]
+        for x in r.rooms:
+            for o in x["positions"]:
+                tag = o["tag"] if o["free"] else f"{o['tag']} ({w['placement']['blocked']})"
+                rows.append(f"| {x['name'] or x['id']} | {tag} | {w['placement']['walls'][o['wall']]} | "
+                            f"{compact(round(o['x_m'], 2))} | {compact(round(o['y_m'], 2))} | {compact(o['z_m'])} |")
+        method = w["placement"]["method"].format(corner=compact(p.placement.corner_clearance_m),
+                                                 opening=compact(p.placement.opening_clearance_m))
+        return f"{method}\n\n" + "\n".join(rows) + f"\n\n![](./assets/{PLAN}){{ width=90% }}\n\n" + \
+            f"::: {{custom-style=\"caption\"}}\n{w['placement']['caption']}\n:::"
+
+    def figures(self, p, r, directory):
+        if not p.placement:
+            return []
+        from lvharness.modules.socket_outlets import figures
+        return [figures.plan(r.rooms, words()["placement"], directory / PLAN)]
 
     def serialize(self, p, r):
         return dict(rooms=[dict(x) for x in r.rooms], norm=r.source)
 
     def blockers(self, p, r):
-        return [f"{x['id']}: mounting height does not comply" for x in r.rooms if not x["complies"]]
+        found = [f"{x['id']}: mounting height does not comply" for x in r.rooms if not x["complies"]]
+        return found + [f"{x['id']}: outlet {o['tag']} has no free point on its wall, clear of corners and openings"
+                        for x in r.rooms for o in x["positions"] if not o["free"]]

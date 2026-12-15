@@ -31,5 +31,20 @@
   "length": "por longitud",
   "fixed": "número fijo",
   "project": "definido por el proyecto"
+ },
+ "placement": {
+  "none": "El proyecto solo cuenta las bocas: su distribución sobre los muros la define el proyecto.",
+  "method": "Las bocas de cada local se distribuyen de forma pareja sobre sus muros, recorridos en el orden sur, este, norte y oeste desde la esquina (0, 0): cada boca se ubica en el centro de una porción igual del perímetro y luego se aleja {corner} m de las esquinas y {opening} m de las puertas y ventanas de su muro. Las coordenadas se miden desde la esquina sudoeste del local, con x a lo largo del largo y z la altura de montaje. Las aberturas se miden desde el inicio de su muro en ese mismo recorrido.",
+  "tag": "Boca",
+  "wall": "Muro",
+  "blocked": "sin lugar libre",
+  "walls": {
+   "south": "Sur",
+   "east": "Este",
+   "north": "Norte",
+   "west": "Oeste"
+  },
+  "caption": "Figura 1. Ubicación de las bocas de tomacorriente en cada local. Las líneas de trazos son las aberturas.",
+  "figure_title": "Ubicación de tomacorrientes"
  }
 }

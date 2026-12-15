@@ -18,9 +18,13 @@ Depending on the use, one outlet is adopted per so many square metres of area, p
 
 Total: @@TOTAL_OUTLETS@@ outlets, @@TOTAL_LOAD@@ kVA.
 
+## Place of the outlets
+
+@@PLACEMENT@@
+
 # Conclusions
 
-The numbers by use are typical values of practice except where the table cites the standard; the layout on the walls and the actual sockets are defined by the project. The norm values remain pending review.
+The numbers by use are typical values of practice except where the table cites the standard; the actual sockets are defined by the project. The norm values remain pending review.
 
 # References
 

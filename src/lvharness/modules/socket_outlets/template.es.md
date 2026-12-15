@@ -18,9 +18,13 @@ Según el uso, se adopta una boca por cada tantos metros cuadrados de superficie
 
 Total: @@TOTAL_OUTLETS@@ bocas, @@TOTAL_LOAD@@ kVA.
 
+## Ubicación de las bocas
+
+@@PLACEMENT@@
+
 # Conclusiones
 
-Las cantidades por uso son valores típicos de práctica salvo donde la tabla cita la norma; la distribución sobre los muros y los tomacorrientes concretos los define el proyecto. Los valores normativos permanecen pendientes de revisión.
+Las cantidades por uso son valores típicos de práctica salvo donde la tabla cita la norma; los tomacorrientes concretos los define el proyecto. Los valores normativos permanecen pendientes de revisión.
 
 # Referencias
 

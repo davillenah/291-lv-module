@@ -62,3 +62,6 @@ Five defects of the CLI fixed (library, knowledge import, council count) with te
 
 ## 2026-12-08: functional audit, sixth pass
 Sweep with damaged files over every command; all tracebacks and internal messages found are fixed and covered by `test_cli_errors.py`. `cli.py` coverage of modeler3d and lv went from 58 % to 97 and 98 %.
+
+## 2026-12-14: socket outlets placed on the walls (CHG-020)
+Port of the outlet placement of EPC-291: positions along the walls, clear of corners and of declared doors and windows, table and plan figure in BT-MC-17, and `sockets.positions` published for the drawing harness. The commercial example places its outlets.

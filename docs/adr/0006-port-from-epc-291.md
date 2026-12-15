@@ -26,7 +26,7 @@ project data are never copied. Norm values keep the status `pending review` unti
 | transformer-fault-level | calculation/short_circuit (impedancia_transformador, factor_kt) | done |
 | fault-thermal | calculation/short_circuit (aea_icc_decay: kappa_exacto, factor_m) | done; generator decay pending (CHG-005) |
 | special-locations | calculation/aea90364 (aea_special_locations) | done; IP degrees and charging mode are project decisions |
-| socket-outlets | calculation/receptacles (pipeline, data/uses.json) | done; layout on walls belongs to the drawing harness |
+| socket-outlets | calculation/receptacles (pipeline, data/uses.json, layout.py) | done; positions on the walls since CHG-020 (published as `sockets.positions`), the plan drawing belongs to the drawing harness |
 | norm data | config/normative/AR/electrical/aea90364 | done: `knowledge/standards/aea-90364`, `lv-practice` |
 | common helpers | calculation/calc_common | done: `knowledge/norm.py`, `shared/` |
 

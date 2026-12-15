@@ -8,6 +8,26 @@
   "norm_section": {
    "type": "string"
   },
+  "placement": {
+   "type": "object",
+   "properties": {
+    "corner_clearance_m": {
+     "type": "number"
+    },
+    "opening_clearance_m": {
+     "type": "number"
+    },
+    "tag_prefix": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "corner_clearance_m",
+    "opening_clearance_m",
+    "tag_prefix"
+   ],
+   "additionalProperties": false
+  },
   "rooms": {
    "type": "array",
    "items": {
@@ -27,6 +47,29 @@
      },
      "narrow": {
       "type": "boolean"
+     },
+     "openings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "offset_m": {
+         "type": "number"
+        },
+        "wall": {
+         "type": "string"
+        },
+        "width_m": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false,
+       "required": [
+        "offset_m",
+        "wall",
+        "width_m"
+       ]
+      }
      },
      "special_use": {
       "type": "boolean"

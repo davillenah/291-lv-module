@@ -31,5 +31,20 @@
   "length": "by length",
   "fixed": "fixed number",
   "project": "set by the project"
+ },
+ "placement": {
+  "none": "The project only counts the outlets: their place on the walls is set by the project.",
+  "method": "The outlets of each room are spread evenly along its walls, walked in the order south, east, north and west from the corner (0, 0): each outlet sits at the middle of an equal share of the perimeter and is then moved {corner} m away from the corners and {opening} m away from the doors and windows of its wall. Coordinates are measured from the south-west corner of the room, with x along the length and z the mounting height. Openings are measured from the start of their wall along the same walk.",
+  "tag": "Outlet",
+  "wall": "Wall",
+  "blocked": "no free point",
+  "walls": {
+   "south": "South",
+   "east": "East",
+   "north": "North",
+   "west": "West"
+  },
+  "caption": "Figure 1. Place of the socket outlets in each room. Dashed lines are the openings.",
+  "figure_title": "Socket outlet layout"
  }
 }

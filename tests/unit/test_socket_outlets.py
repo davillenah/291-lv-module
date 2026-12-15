@@ -82,3 +82,28 @@ class ModuleTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OutletPlacementTest(unittest.TestCase):
+    """CHG-020: outlets placed along the walls, clear of corners and openings (port of epc_receptacles.layout)."""
+
+    def test_outlets_share_the_perimeter_evenly_and_keep_clear_of_corners(self):
+        from lvharness.modules.socket_outlets import domain
+        placed = domain.positions(4, 2, 4, 0.3, 0.3)
+        self.assertEqual([p["wall"] for p in placed], ["south", "east", "north", "west"])  # 1.5, 4.5, 7.5, 10.5 m of 12
+        self.assertEqual([(p["x_m"], p["y_m"]) for p in placed], [(1.5, 0.0), (4.0, 0.5), (2.5, 2.0), (0.0, 1.5)])
+        self.assertTrue(all(p["z_m"] == 0.3 and p["free"] for p in placed))
+
+    def test_an_outlet_in_a_door_moves_to_the_nearest_free_point(self):
+        from lvharness.modules.socket_outlets import domain
+        placed = domain.positions(4, 2, 4, 0.3, 0.3, openings=[("south", 1.2, 0.9)], opening_m=0.15)
+        self.assertAlmostEqual(placed[0]["x_m"], 1.05)  # 1.5 sits in the door 1.2-2.1; its near edge less 0.15
+
+    def test_a_wall_without_a_free_point_is_flagged(self):
+        from lvharness.modules.socket_outlets import domain
+        placed = domain.positions(1, 1, 1, 0.3, 0.3, openings=[("north", 0.0, 1.0)], opening_m=0.1)  # s = 2 m: north
+        self.assertFalse(placed[0]["free"])
+
+    def test_a_short_wall_takes_its_middle(self):
+        from lvharness.modules.socket_outlets import domain
+        self.assertEqual(domain.clear_of_corners(0.1, 0.5, 0.3), 0.25)

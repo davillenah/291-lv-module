@@ -12,9 +12,9 @@
  "summary": {
   "migrated": 34,
   "not-applicable": 673,
-  "other-harness": 992,
+  "other-harness": 991,
   "partial": 3,
-  "reimplemented": 43
+  "reimplemented": 44
  },
  "entries": [
   {
@@ -3997,9 +3997,9 @@
    "source": "src/engines/calculation/receptacles/src/epc_receptacles/layout.py",
    "sha256": "06e5d63c09443238e99fd6114a0205d1ffc522ae2fcb7bb2059605d3ac95e288",
    "bytes": 2317,
-   "status": "other-harness",
-   "destination": "291-dwg-module",
-   "note": "placement of the outlets along the walls of a plan"
+   "status": "reimplemented",
+   "destination": "src/lvharness/modules/socket_outlets/domain.py",
+   "note": "positions of the outlets along the walls, now also clear of declared openings (CHG-020); the plan drawing reads sockets.positions in 291-dwg-module"
   },
   {
    "source": "src/engines/calculation/receptacles/src/epc_receptacles/messages.py",
