@@ -1,3 +1,10 @@
+---
+title: "Memoria de Cálculo Eléctrico – Tablero @@PANEL_TAG@@"
+subtitle: "@@PROJECT_IDENTIFICATION@@"
+documento: "@@CALCULATION_DOCUMENT_CODE@@"
+revision: "@@DOCUMENT_REVISION@@"
+fecha: "@@DOCUMENT_DATE@@"
+---
 <!-- MEMORIA DE CÁLCULO ELÉCTRICO INDIVIDUAL POR TABLERO (MC) -->
 
 # Objeto
@@ -896,9 +903,11 @@ La siguiente tabla presenta los resultados del dimensionamiento eléctrico de lo
 
 La caída de tensión indicada corresponde al valor acumulado desde el origen de la instalación hasta el punto de alimentación de cada carga.
 
-| **Circuito** | **Destino / Descripción** | **Potencia (kVA)** | **Protección** | **Datos Eléctricos** | **Conductores** | **Instalación** | **Caída de Tensión Acum. (%)** |
-| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
-| @@CIRCUIT_ROW_LOOP_START@@ @@CIRCUIT_ID@@ | @@CIRCUIT_LOAD_DESC@@ | @@CIRCUIT_APPARENT_POWER_KVA@@ | @@CIRCUIT_PROTECTION_DEVICE@@; @@CIRCUIT_PROTECTION_RATING@@; @@CIRCUIT_PROTECTION_CURVE@@; @@CIRCUIT_BREAKING_CAPACITY@@; @@CIRCUIT_DIFFERENTIAL_PROTECTION@@ | @@CIRCUIT_NOMINAL_VOLTAGE@@; @@CIRCUIT_SUPPLY_TYPE@@; @@CIRCUIT_IB@@; FP @@CIRCUIT_POWER_FACTOR@@ | @@CIRCUIT_SECTION_AND_PE@@; @@CIRCUIT_CONDUCTOR_MATERIAL@@; @@CIRCUIT_INSULATION_TYPE@@; @@CIRCUIT_CABLE_RATED_VOLTAGE@@ | @@CIRCUIT_INSTALLATION_METHOD@@; @@CIRCUIT_LENGTH@@ | **@@CIRCUIT_ACCUMULATED_VD_PERCENT@@** @@CIRCUIT_ROW_LOOP_END@@ |
+| **Circuito** | **Destino / Descripción** | **Potencia (kVA)** | **Protección** | **Conductores** | **Instalación** | **Caída de Tensión Acum. (%)** |
+| :---: | :--- | :---: | :--- | :--- | :---: | :---: |
+| @@CIRCUIT_ROW_LOOP_START@@ @@CIRCUIT_ID@@ | @@CIRCUIT_LOAD_DESC@@ | @@CIRCUIT_APPARENT_POWER_KVA@@ | @@CIRCUIT_PROTECTION_SUMMARY@@ | @@CIRCUIT_CABLE_ID@@: `@@CIRCUIT_SECTION_AND_PE@@`; @@CIRCUIT_CONDUCTOR_MATERIAL@@; aislación @@CIRCUIT_INSULATION_TYPE@@; @@CIRCUIT_CABLE_RATED_VOLTAGE@@ | @@CIRCUIT_INSTALLATION_SUMMARY@@ | **@@CIRCUIT_ACCUMULATED_VD_PERCENT@@** @@CIRCUIT_ROW_LOOP_END@@ |
+
+Abreviaturas de la tabla: designación del circuito y del cable que lo alimenta, como en el diagrama unifilar; MCB interruptor termomagnético modular (IEC 60898-1) y MCCB en caja moldeada (IEC 60947-2), con curva, corriente nominal y poder de corte; protección diferencial con su sensibilidad y tipo (IEC 61008-1 / IEC 62423); en Instalación, método de instalación según IEC 60364-5-52 y longitud del circuito.
 
 ### Nomenclatura de Conductores
 

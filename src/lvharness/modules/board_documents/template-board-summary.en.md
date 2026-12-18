@@ -1,3 +1,10 @@
+---
+title: "Electrical Design Summary – Board @@PANEL_TAG@@"
+subtitle: "@@PROJECT_IDENTIFICATION@@"
+documento: "@@SUMMARY_DOCUMENT_CODE@@"
+revision: "@@DOCUMENT_REVISION@@"
+fecha: "@@DOCUMENT_DATE@@"
+---
 <!-- ELECTRICAL PROJECT SUMMARY OF ONE BOARD (SP) -->
 
 # Purpose and Scope
@@ -65,12 +72,3 @@ The voltage drop shown is the value accumulated from the origin of the installat
 # Technical Observations
 
 @@PANEL_TECHNICAL_OBSERVATIONS@@
-
-# Engineering References
-
-| **Document** | **Reference** |
-| :--- | :--- |
-| Electrical Calculation Report of the Board | @@PANEL_CALCULATION_REFERENCE@@ |
-| Single-Line Diagram | @@PANEL_SINGLE_LINE_DIAGRAM_REFERENCE@@ |
-| Protection Documentation | @@PROTECTION_CALCULATION_REFERENCE@@ |
-| Additional Technical Documentation | @@ADDITIONAL_ENGINEERING_REFERENCE@@ |

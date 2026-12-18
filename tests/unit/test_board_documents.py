@@ -62,6 +62,21 @@ class ExampleTest(unittest.TestCase):
             self.assertLess(faults["TS1"]["ik_min_a"], faults["TS1"]["ik_max_a"])
             self.assertAlmostEqual(drops["TS1"]["accumulated_pct"], drops["TG"]["accumulated_pct"] + drops["TS1"]["drop_pct"])
 
+    def test_documents_open_with_their_heading_block_and_a_compact_table(self):
+        from lvharness.core import synthetic
+        marked, _ = synthetic.mark(type("P", (), {"synthetic_data": True})(), "---\r\ntitle: x\r\n---\r\n# Objeto", "es")
+        self.assertTrue(marked.startswith("---\r\ntitle: x\r\n---\r\n> **"))
+        with tempfile.TemporaryDirectory() as temp:
+            pipeline, _ = run("commercial-building", "es", temp)
+            folder = pipeline.build / "board-documents" / "documents"
+            report = (folder / "BT-MC-20_TS1_Memoria_de_Calculo.md").read_text(encoding="utf-8")
+            summary = (folder / "BT-SP-02_TS1_Sintesis.md").read_text(encoding="utf-8")
+        self.assertTrue(report.startswith("---"))
+        self.assertIn("documento: \"BT-MC-20_TS1_Memoria_de_Calculo\"", report)
+        self.assertIn("revision: \"A\"", report)
+        self.assertIn("| TS1-1 | Iluminación piso 1 | 2,95 | MCB C 16 A 30 kA; diferencial 30 mA tipo A |", report)
+        self.assertNotIn("Referencias de Ingeniería", summary)
+
     def test_the_english_run_names_its_documents_in_english(self):
         with tempfile.TemporaryDirectory() as temp:
             pipeline, _ = run("commercial-building", "en", temp)
