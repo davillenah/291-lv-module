@@ -7,6 +7,7 @@ import math
 
 RULES = "771-16-method-rules"
 SECTIONS = "771-13-minimum-sections"
+CONDUCTOR_RULES = "rules-conductors"
 PROTECTION = "771-18-disconnection-times"
 RESISTANCE = "conductor-resistance"
 FILLED = ("B1", "B2", "C", "E", "F", "G", "D1", "D2")
@@ -175,8 +176,16 @@ def minimum_sections(norm):
     return norm.mapping(SECTIONS, "minimum_section_mm2")
 
 
+ALUMINIUM_RULE = "conductors.sections-minimum-table-52-24"
+
+
 def aluminium_minimum_mm2(norm):
-    return norm.value(SECTIONS, "aluminium_minimum_mm2", "aluminium")
+    """Least section of an aluminium conductor in a fixed installation: Table 52.24 of AEA 90364-5-52 (10 mm²).
+
+    The 16 mm² the source project used had no page behind it and is the least PEN section of aluminium (771.13), not
+    the least section of a phase conductor (CHG-022)."""
+    rule = next(r for r in norm.rows(CONDUCTOR_RULES, "rules") if r["id"] == ALUMINIUM_RULE)
+    return float(rule["parameters"]["aluminium_mm2"])
 
 
 def resistance_ohm_km(norm, material, insulation, section):

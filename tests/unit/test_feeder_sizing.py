@@ -224,7 +224,8 @@ class ModuleTest(unittest.TestCase):
             f = self.run_one({**CIRCUIT, "ib_a": 20})
         finally:
             CRITERIA = saved
-        self.assertGreaterEqual(f["section_mm2"], 16)
+        self.assertGreaterEqual(f["section_mm2"], 10)  # Table 52.24 of AEA 90364-5-52 (CHG-022)
+        self.assertEqual(c.aluminium_minimum_mm2(NORM), 10)
 
     def test_a_current_no_aluminium_section_carries_goes_to_copper(self):
         global CRITERIA

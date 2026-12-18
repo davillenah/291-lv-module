@@ -14,7 +14,7 @@ from lvharness.shared import conductors as c
 from lvharness.shared import voltage
 from lvharness.shared.conductors import NormDataError
 
-SOURCES = ("771-16-I-admissible-current", "771-16-III-admissible-current", "771-13-minimum-sections", "771-18-disconnection-times")
+SOURCES = ("771-16-I-admissible-current", "771-16-III-admissible-current", "771-13-minimum-sections", "771-18-disconnection-times", "rules-conductors")
 
 
 def words():

@@ -13,7 +13,7 @@ from lvharness.modules.board_incomers import parameters
 from lvharness.shared import feeder, voltage
 from lvharness.shared.conductors import NormDataError
 
-SOURCES = ("771-16-method-rules", "771-13-minimum-sections", "771-19-voltage-drop-data")
+SOURCES = ("771-16-method-rules", "771-13-minimum-sections", "771-19-voltage-drop-data", "rules-conductors")
 
 
 def words():

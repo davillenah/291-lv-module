@@ -78,23 +78,11 @@
      16.0
     ]
    ]
-  },
-  {
-   "name": "aluminium_minimum_mm2",
-   "columns": [
-    "name",
-    "value"
-   ],
-   "rows": [
-    [
-     "aluminium",
-     16.0
-    ]
-   ]
   }
  ],
  "formulas": [],
  "notes": [
-  "The page was not recorded by the source project: find it from the clause in the standard."
+  "The page was not recorded by the source project: find it from the clause in the standard.",
+  "The least section of an aluminium phase conductor is not in this table: it is 10 mm\u00b2 in Table 52.24 of AEA 90364-5-52 (rules-conductors). 16 mm\u00b2 is the least PEN section of aluminium (CHG-022)."
  ]
 }
