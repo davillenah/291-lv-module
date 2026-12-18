@@ -10,6 +10,7 @@
  "curve": "curve {curve}",
  "residual": "residual current {ma} mA",
  "rcd_type": "type {type}",
+ "rcd_delay": "delay {delay}",
  "no_residual": "no residual-current device",
  "materials": {"copper": "Cu", "aluminium": "Al"},
  "method": "method {method}",
