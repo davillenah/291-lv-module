@@ -18,8 +18,17 @@ def minimum_section(norm, feeder, kind, criteria):
     return candidates[setter], setter
 
 
-def size(norm, feeder, circuit, criteria, conditions, system):
+def cable_criteria(criteria, feeder, group):
+    """The criteria with the material and insulation of this feeder: its own, else its group's (the incomers or its kind of load),
+    else the project's (CHG-038)."""
+    chosen = dict((criteria.get("cable_by_group") or {}).get(group) or {})
+    chosen.update({k: v for k, v in (("conductor_material", feeder.material), ("insulation", feeder.insulation)) if v})
+    return {**criteria, **chosen}
+
+
+def size(norm, feeder, circuit, criteria, conditions, system, group=None):
     """The feeder sized in the material of the criteria; when no aluminium section does, in copper (``changed_from`` says so)."""
+    criteria = cable_criteria(criteria, feeder, group or circuit["kind"])
     try:
         return _size(norm, feeder, circuit, criteria, conditions, system)
     except ValueError:

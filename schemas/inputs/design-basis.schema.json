@@ -133,6 +133,9 @@
     },
     "min_section_any_mm2": {
      "type": "number"
+    },
+    "cable_by_group": {
+     "type": "object"
     }
    },
    "required": [

@@ -75,8 +75,20 @@ class FeederSizingModule(Module):
                      f"{w['factor_word']} {compact(f['harmonic_factor'])} ({w['applied'][f['harmonic_applied_to']]})" for f in r.feeders if f["third_harmonic_pct"] > 0]
         return {"FEEDER_TABLE": "\n".join(head), "OVERLOAD_CHECKS": "\n".join(checks) or w["no_protection"],
                 "HARMONICS": "\n".join(harmonics) or w["no_harmonics"], "UNSIZED": ", ".join((*r.unsized, *(cid for cid, _ in r.failed))) or w["none"], "COUNT": str(len(r.feeders)),
-                "MATERIAL": w["material"][r.feeders[0]["material"]], "INSULATION": r.feeders[0]["insulation"],
+                **self._cables(r.feeders, w),
                 "NORM_TABLES": "; ".join(f"{s['title']} ({s['status']})" for s in r.sources)}
+
+    @staticmethod
+    def _cables(feeders, w):
+        """Material and insulation: one for all, or each combination with the circuits that take it (CHG-038)."""
+        combos = {}
+        for f in feeders:
+            combos.setdefault((f["material"], f["insulation"]), []).append(f["circuit"])
+        if len(combos) <= 1:
+            material, insulation = next(iter(combos), (None, w["none"]))
+            return {"MATERIAL": w["material"].get(material, w["none"]), "INSULATION": insulation}
+        text = "; ".join(f"{w['material'][m]} {i} ({', '.join(ids)})" for (m, i), ids in combos.items())
+        return {"MATERIAL": text, "INSULATION": w["by_group"]}
 
     def serialize(self, p, r):
         return dict(feeders=[dict(f) for f in r.feeders], unsized=list(r.unsized), norm=list(r.sources))

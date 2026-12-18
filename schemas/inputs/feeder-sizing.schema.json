@@ -19,8 +19,14 @@
      "grouped_circuits": {
       "type": "number"
      },
+     "insulation": {
+      "type": "string"
+     },
      "length_m": {
       "type": "number"
+     },
+     "material": {
+      "type": "string"
      },
      "method": {
       "type": "string"

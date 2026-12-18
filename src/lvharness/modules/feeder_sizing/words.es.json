@@ -4,5 +4,5 @@
   "section": "Sección [mm²]", "pe": "PE [mm²]", "neutral": "N [mm²]", "bound": "Definida por", "complies": "cumple", "fails": "no cumple",
   "no_protection": "Ningún circuito declara su protección: la coordinación se verifica en la memoria de protecciones.",
   "bounds": {"ampacity": "capacidad de corriente", "voltage drop": "caída de tensión", "minimum": "sección mínima"},
-  "material": {"copper": "cobre", "aluminium": "aluminio"}
-}
+  "material": {"copper": "cobre", "aluminium": "aluminio"},
+ "by_group": "según el grupo de cada circuito, indicado en el material"}
