@@ -1,0 +1,15 @@
+{
+  "id": "technical-specification",
+  "version": "1.0.0",
+  "title": "Technical specification (BT-ET-01)",
+  "question": "Do the editable chapters of the specification (scope, standards, tests) describe this design, and does the specification the project wrote agree with it?",
+  "entry_point": "lvharness.modules.technical_specification.module:TechnicalSpecificationModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["05_Pliego", "BT-ET-01_Especificacion_Tecnica"],
+    "en": ["05_Specification", "LV-TS-01_Technical_Specification"]
+  },
+  "requires": ["supply.system", "loads.boards", "feeders.sections"],
+  "optional": ["protection.devices", "design.conditions"],
+  "publishes": ["specification.chapters", "specification.checks"]
+}

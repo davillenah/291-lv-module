@@ -33,7 +33,8 @@
     "socket-outlets",
     "board-incomers",
     "generator-fault-level",
-    "board-documents"
+    "board-documents",
+    "technical-specification"
   ],
   "publish": {},
   "synthetic_data": true

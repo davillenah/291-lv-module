@@ -11,7 +11,7 @@ from lvharness.core.simulation import simulate
 
 EXAMPLES = Path(__file__).resolve().parents[2] / "examples"
 MODULES = {"design-basis", "load-schedule", "transformer-sizing", "feeder-sizing", "voltage-drop", "short-circuit",
-           "protection-selectivity", "earthing-arrangement", "raceway-fill", "standby-supply", "motor-circuits", "reactive-compensation", "board-thermal", "electrification", "transformer-fault-level", "fault-thermal", "project-summary", "cable-list", "equipment-list", "special-locations", "socket-outlets", "board-incomers", "generator-fault-level", "board-documents"}
+           "protection-selectivity", "earthing-arrangement", "raceway-fill", "standby-supply", "motor-circuits", "reactive-compensation", "board-thermal", "electrification", "transformer-fault-level", "fault-thermal", "project-summary", "cable-list", "equipment-list", "special-locations", "socket-outlets", "board-incomers", "generator-fault-level", "board-documents", "technical-specification"}
 EXPECTED = {name: MODULES for name in ("commercial-building", "commercial-building-tt", "commercial-building-it")}  # example: modules calculated
 
 

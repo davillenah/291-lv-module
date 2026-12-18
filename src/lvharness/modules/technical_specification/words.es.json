@@ -1,0 +1,53 @@
+{
+  "dash": "–",
+  "none": "ninguno",
+  "item": "Punto",
+  "declared": "Dice el pliego",
+  "design": "Instala el diseño",
+  "state": "Estado",
+  "items": {
+    "raceway": "Canalización",
+    "cable_material": "Material del conductor",
+    "cable_insulation": "Aislación del conductor"
+  },
+  "states": {
+    "ok": "concuerda",
+    "fails": "no concuerda",
+    "unused": "no se usa"
+  },
+  "words": {
+    "copper": "cobre",
+    "aluminium": "aluminio"
+  },
+  "installations": {
+    "conduit": "cañerías (métodos A1, A2, B1 y B2)",
+    "surface": "sobre pared o bandeja no perforada (método C)",
+    "tray": "bandeja perforada o escalera (métodos E y F)",
+    "buried": "enterrada, directa o en conducto (métodos D1 y D2)",
+    "spaced_in_air": "al aire, separada (método G)",
+    "other": "otro método"
+  },
+  "no_declared": "El proyecto no declaró un pliego escrito: no hay puntos para verificar.",
+  "supply": "Alimentación en baja tensión de {un} V entre fases y {uph} V entre fase y neutro, {hz} Hz, {phases}, esquema de conexión a tierra {earthing}.",
+  "phases": {
+    "1": "monofásica",
+    "3": "trifásica"
+  },
+  "cable": "Conductores de {material}, aislación {insulation}, tensión asignada {voltage}, secciones de {smallest} mm² a {largest} mm².",
+  "devices": "Protecciones: {count} dispositivos, según la memoria de protecciones y selectividad.",
+  "no_devices": "Protecciones: según la memoria de protecciones y selectividad.",
+  "tests": {
+    "visual": "Inspección visual de la instalación, los tableros y las canalizaciones antes de energizar.",
+    "continuity": "Continuidad de los conductores de protección y de las conexiones equipotenciales.",
+    "insulation": "Resistencia de aislamiento de cada circuito entre conductores activos y respecto de tierra.",
+    "polarity": "Polaridad: los dispositivos unipolares de maniobra y protección interrumpen el conductor de línea.",
+    "phase_sequence": "Secuencia de fases en los tableros y en los circuitos trifásicos.",
+    "fault_loop": "Impedancia del lazo de falla en el extremo de los circuitos, frente a la desconexión automática.",
+    "earth_electrode": "Resistencia de la puesta a tierra de las masas.",
+    "insulation_monitor": "Funcionamiento del controlador permanente de aislamiento y verificación ante el primer defecto.",
+    "rcd": "Disparo de cada interruptor diferencial: corriente y tiempo de actuación.",
+    "functional": "Ensayos funcionales de tableros, enclavamientos y comandos."
+  },
+  "conditions": "Temperatura ambiente de diseño {ambient} °C y del terreno {soil} °C, según las bases de diseño.",
+  "no_conditions": "Condiciones ambientales según las bases de diseño."
+}
