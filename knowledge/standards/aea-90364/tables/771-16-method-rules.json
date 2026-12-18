@@ -315,6 +315,19 @@
      0.00403
     ]
    ]
+  },
+  {
+   "name": "grouping_spacing",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "diameters_without_reduction",
+     2.0
+    ]
+   ]
   }
  ],
  "formulas": [],
@@ -322,6 +335,7 @@
   "Table by method: the placeholder {n} in a column name is replaced by the number of loaded conductors. Methods not listed use the row named default.",
   "Aluminium resistance table source: IEC 60228.",
   "The page was not recorded by the source project: find it from the clause in the standard.",
-  "route_segment_methods.air_item: the item of Table 771.16.IV a segment kind groups by when it is not the one of its method (a ladder tray is item 5, a perforated tray item 4; CHG-039)."
+  "route_segment_methods.air_item: the item of Table 771.16.IV a segment kind groups by when it is not the one of its method (a ladder tray is item 5, a perforated tray item 4; CHG-039).",
+  "grouping_spacing: note of Table 771.16.IV, no reduction factor applies when the spacing between cables in air is greater than two diameters (CHG-043)."
  ]
 }

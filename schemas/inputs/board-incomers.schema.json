@@ -46,6 +46,9 @@
      "spacing": {
       "type": "string"
      },
+     "spacing_diameters": {
+      "type": "number"
+     },
      "sun_exposed": {
       "type": "boolean"
      },

@@ -110,6 +110,13 @@ def beyond_single_layer_table(norm, method, circuits, air_item=None):
     return row[0] in SINGLE_LAYER_ITEMS and circuits > row[3][-1]
 
 
+def spaced_apart(norm, method, spacing_diameters):
+    """Cables in air laid more than two diameters apart take no grouping factor (note of Table 771.16.IV, CHG-043)."""
+    if method in BURIED or not spacing_diameters:
+        return False
+    return spacing_diameters > norm.value(RULES, "grouping_spacing", "diameters_without_reduction")
+
+
 def grouping_factor(norm, method, circuits, three_phase, spacing=None, air_item=None):
     """Reduction factor for ``circuits`` circuits grouped on one route. Another number than the tabulated is rejected."""
     if circuits <= 1 or method == "G":

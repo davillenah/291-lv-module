@@ -88,9 +88,10 @@ def _ampacity_model(norm, feeder, circuit, insulation, material, conditions):
     """``{section: (Iz, base ampacity, factors, method)}`` of the most unfavourable segment; sections every segment has a table for."""
     loaded, per = c.loaded_conductors(circuit["phases"]), []
     for seg in _segments(norm, feeder, conditions):
+        apart = c.spaced_apart(norm, seg["method"], feeder.spacing_diameters)  # one circuit for grouping (CHG-043)
         table = c.ampacity_by_section(norm, seg["method"], insulation, material, loaded, feeder.d2_column or None)
         factors = c.correction_factors(norm, seg["method"], insulation, feeder.conductor_class, seg["ambient_c"], seg["soil_c"], seg["rho"],
-                                       seg["circuits"], circuit["phases"] == 3, feeder.spacing or None, seg.get("air_item"))
+                                       1 if apart else seg["circuits"], circuit["phases"] == 3, feeder.spacing or None, seg.get("air_item"))
         factors |= c.parallel_and_sun_factors(norm, feeder.parallel, feeder.parallel_layout, feeder.sun_exposed)
         per.append((table, factors, seg["method"]))
     sections = set.intersection(*(set(table) for table, _, _ in per))
