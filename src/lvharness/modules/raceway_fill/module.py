@@ -31,6 +31,7 @@ class RacewayFillModule(Module):
 
     def compute(self, p, requirements):
         known = {f["circuit"] for f in requirements["feeders.sections"]}
+        known |= set(requirements.get("feeders.unsized") or ())  # a feeder no section satisfies blocks in feeder-sizing; the rest of the study goes on with the declared cable (CHG-024)
         unknown = sorted({c.circuit for r in p.routes for c in r.cables} - known)
         if unknown:
             raise ParameterError(f"raceway-fill: the feeder sizing has no circuit {', '.join(unknown)}")

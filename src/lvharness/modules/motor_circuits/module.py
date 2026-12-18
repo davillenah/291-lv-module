@@ -35,7 +35,9 @@ class MotorCircuitsModule(Module):
     def compute(self, p, requirements):
         loads = {c["id"]: c for c in requirements["loads.circuits"]}
         feeders = {f["circuit"]: f for f in requirements["feeders.sections"]}
-        unknown = [m.circuit for m in p.motors if m.circuit not in loads or m.circuit not in feeders]
+        skipped = set(requirements.get("feeders.unsized") or ())  # a feeder no section satisfies blocks in feeder-sizing; the rest of the study goes on without it (CHG-024)
+        motors = [m for m in p.motors if m.circuit not in skipped]
+        unknown = [m.circuit for m in motors if m.circuit not in loads or m.circuit not in feeders]
         if unknown:
             raise ParameterError(f"motor-circuits: no load or feeder for the circuit {', '.join(unknown)}")
         norm = NormTables.load()
@@ -45,7 +47,7 @@ class MotorCircuitsModule(Module):
         gdc = {r["name"]: r["value"] for r in norm.rows(DROP, "starting_gdc_two_columns")}
         sections = norm.mapping(DROP, "starting_gdc_sections_mm2")
         rows = tuple(self._row(m, loads[m.circuit], feeders[m.circuit], requirements["supply.system"], motor, multiples, ranges, gdc, sections)
-                     for m in p.motors)
+                     for m in motors)
         return Results(rows, motor["max_starting_drop_pct"], (norm.source(BACKUP), norm.source(DROP)))
 
     @staticmethod

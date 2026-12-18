@@ -38,7 +38,9 @@ class ProtectionSelectivityModule(Module):
         ends = {c["circuit"]: c for c in requirements["short_circuit.circuits"]}
         ik_max = requirements["short_circuit.origin"]["ik_max_a"]
         norm = NormTables.load()
-        unknown = [d.circuit for d in p.devices if d.circuit and d.circuit not in feeders]
+        skipped = set(requirements.get("feeders.unsized") or ())  # a feeder no section satisfies blocks in feeder-sizing; the rest of the study goes on without it (CHG-024)
+        devices = [d for d in p.devices if d.circuit not in skipped]
+        unknown = [d.circuit for d in devices if d.circuit and d.circuit not in feeders]
         if unknown:
             raise ParameterError(f"protection-selectivity: the feeder sizing has no circuit {', '.join(unknown)}")
         multiples = {r["curve"]: r for r in norm.rows(FACTORS, "magnetic_trip_multiples_of_in")}
@@ -47,7 +49,7 @@ class ProtectionSelectivityModule(Module):
         rules = (requirements.get("design.criteria") or {}).get("rcd_by_kind") or {}
         chain = dict(ratio=norm.value(FACTORS, RESIDUAL, "min_sensitivity_ratio"), s_ms=norm.value(FACTORS, RESIDUAL, "s_type_non_actuating_ms"))
         rows = tuple(self._rcd_chain(self._residual(self._device(d, by_id, feeders, ends, ik_max, multiples, norm, ratio), d, by_id, feeders, rules),
-                                     d, by_id, chain) for d in p.devices)
+                                     d, by_id, chain) for d in devices)
         return Results(rows, ratio, (norm.source(FACTORS),), chain)
 
     @staticmethod
