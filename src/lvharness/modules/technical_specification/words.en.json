@@ -1,0 +1,53 @@
+{
+  "dash": "–",
+  "none": "none",
+  "item": "Item",
+  "declared": "The specification states",
+  "design": "The design installs",
+  "state": "State",
+  "items": {
+    "raceway": "Raceway",
+    "cable_material": "Conductor material",
+    "cable_insulation": "Conductor insulation"
+  },
+  "states": {
+    "ok": "agrees",
+    "fails": "disagrees",
+    "unused": "not used"
+  },
+  "words": {
+    "copper": "copper",
+    "aluminium": "aluminium"
+  },
+  "installations": {
+    "conduit": "conduits (methods A1, A2, B1 and B2)",
+    "surface": "on a wall or a non-perforated tray (method C)",
+    "tray": "perforated tray or ladder (methods E and F)",
+    "buried": "buried, direct or in duct (methods D1 and D2)",
+    "spaced_in_air": "in free air, spaced (method G)",
+    "other": "another method"
+  },
+  "no_declared": "The project declared no written specification: there is nothing to check.",
+  "supply": "Low-voltage supply of {un} V between phases and {uph} V between phase and neutral, {hz} Hz, {phases}, earthing system {earthing}.",
+  "phases": {
+    "1": "single-phase",
+    "3": "three-phase"
+  },
+  "cable": "Conductors of {material}, {insulation} insulation, rated voltage {voltage}, sections from {smallest} mm² to {largest} mm².",
+  "devices": "Protection: {count} devices, as the protection and selectivity report sets them.",
+  "no_devices": "Protection: as the protection and selectivity report sets it.",
+  "tests": {
+    "visual": "Visual inspection of the installation, the boards and the raceways before energising.",
+    "continuity": "Continuity of the protective conductors and of the equipotential bonding.",
+    "insulation": "Insulation resistance of every circuit between live conductors and to earth.",
+    "polarity": "Polarity: single-pole switching and protective devices break the line conductor.",
+    "phase_sequence": "Phase sequence at the boards and on the three-phase circuits.",
+    "fault_loop": "Fault loop impedance at the end of the circuits, against automatic disconnection.",
+    "earth_electrode": "Resistance of the earth electrode of the exposed conductive parts.",
+    "insulation_monitor": "Operation of the insulation monitoring device and check on the first fault.",
+    "rcd": "Tripping of every residual-current device: operating current and time.",
+    "functional": "Functional tests of boards, interlocks and controls."
+  },
+  "conditions": "Design ambient temperature {ambient} °C and soil temperature {soil} °C, as the design basis sets them.",
+  "no_conditions": "Ambient conditions as the design basis sets them."
+}

@@ -1,0 +1,48 @@
+{
+ "title": "Inputs of technical-specification",
+ "type": "object",
+ "properties": {
+  "cable_rated_voltage": {
+   "type": "string"
+  },
+  "declared": {
+   "type": "object",
+   "properties": {
+    "cable_insulation": {
+     "type": "string"
+    },
+    "cable_material": {
+     "type": "string"
+    },
+    "raceways": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "cable_insulation",
+    "cable_material",
+    "raceways"
+   ],
+   "additionalProperties": false
+  },
+  "project": {
+   "type": "string"
+  },
+  "standards": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "cable_rated_voltage",
+  "declared",
+  "project",
+  "standards"
+ ],
+ "additionalProperties": false
+}
