@@ -10,7 +10,8 @@
    "let_through_i2t_a2s": 400000,
    "upstream": "",
    "rcd_ma": 300,
-   "board": "TG"
+   "board": "TG",
+   "rcd_type": "A"
   },
   {
    "id": "Q-TG-1",
@@ -21,7 +22,8 @@
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
    "upstream": "Q-MAIN",
-   "rcd_ma": 30
+   "rcd_ma": 30,
+   "rcd_type": "A"
   },
   {
    "id": "Q-TG-2",
@@ -32,7 +34,8 @@
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
    "upstream": "Q-MAIN",
-   "rcd_ma": 30
+   "rcd_ma": 30,
+   "rcd_type": "A"
   },
   {
    "id": "Q-TG-3",
@@ -54,7 +57,8 @@
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
    "upstream": "Q-MAIN",
-   "rcd_ma": 30
+   "rcd_ma": 30,
+   "rcd_type": "B"
   },
   {
    "id": "Q-TS1",
@@ -69,6 +73,17 @@
    "rcd_ma": 0
   },
   {
+   "id": "ID-TS1",
+   "circuit": "",
+   "type": "rccb",
+   "in_a": 63,
+   "icu_ka": 30,
+   "let_through_i2t_a2s": 0,
+   "upstream": "Q-TS1",
+   "rcd_ma": 30,
+   "rcd_type": "A"
+  },
+  {
    "id": "Q-TS1-1",
    "circuit": "TS1-1",
    "type": "mcb",
@@ -76,8 +91,8 @@
    "in_a": 16,
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
-   "upstream": "Q-TS1",
-   "rcd_ma": 30
+   "upstream": "ID-TS1",
+   "rcd_ma": 0
   },
   {
    "id": "Q-TS1-2",
@@ -88,7 +103,8 @@
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
    "upstream": "Q-TS1",
-   "rcd_ma": 30
+   "rcd_ma": 30,
+   "rcd_type": "A"
   },
   {
    "id": "Q-TS1-3",
@@ -99,7 +115,8 @@
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
    "upstream": "Q-TS1",
-   "rcd_ma": 30
+   "rcd_ma": 30,
+   "rcd_type": "A"
   },
   {
    "id": "Q-TG-5",
@@ -110,7 +127,8 @@
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
    "upstream": "Q-MAIN",
-   "rcd_ma": 30
+   "rcd_ma": 30,
+   "rcd_type": "A"
   },
   {
    "id": "Q-TS1-4",
@@ -120,8 +138,8 @@
    "in_a": 20,
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
-   "upstream": "Q-TS1",
-   "rcd_ma": 30
+   "upstream": "ID-TS1",
+   "rcd_ma": 0
   },
   {
    "id": "Q-TS1-5",
@@ -132,7 +150,8 @@
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
    "upstream": "Q-TS1",
-   "rcd_ma": 30
+   "rcd_ma": 30,
+   "rcd_type": "A"
   }
  ]
 }

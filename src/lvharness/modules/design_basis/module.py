@@ -45,6 +45,8 @@ class DesignBasisModule(Module):
             "VD_MOTORS": compact(k.vd_motors_pct), "CONDUCTOR_MATERIAL": w["material"][k.conductor_material],
             "INSULATION": k.insulation, "MIN_SECTION_LIGHTING": compact(k.min_section_lighting_mm2),
             "MIN_SECTION_SOCKETS": compact(k.min_section_sockets_mm2), "RCD_SENSITIVITY": compact(k.rcd_sensitivity_ma),
+            "RCD_BY_KIND": "; ".join(f"{w['kinds'].get(kind, kind)} {compact(r['sensitivity_ma'])} mA {w['type']} {r['type']}"
+                                     for kind, r in (k.rcd_by_kind or {}).items()) or w["no_rcd_rules"],
             "BOARD_SPARE": compact(k.board_spare_pct), "RACEWAY_FILL": compact(k.raceway_fill_max_pct)}
 
     def serialize(self, p, results):

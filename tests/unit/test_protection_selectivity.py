@@ -44,7 +44,7 @@ class DomainTest(unittest.TestCase):
 
 class ParametersTest(unittest.TestCase):
     def test_the_example_is_valid(self):
-        self.assertEqual(len(parameters.parse(RAW).devices), 12)  # with the main device of the sectional board (CHG-036)
+        self.assertEqual(len(parameters.parse(RAW).devices), 13)  # with the main device of the sectional board (CHG-036) and its RCCB (CHG-027)
 
     def test_a_fuse_needs_its_trip_current(self):
         with self.assertRaisesRegex(ParameterError, "trip_current_a"):

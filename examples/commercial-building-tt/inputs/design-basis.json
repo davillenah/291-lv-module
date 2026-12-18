@@ -30,6 +30,8 @@
   "min_section_sockets_mm2": 2.5,
   "rcd_sensitivity_ma": 30,
   "board_spare_pct": 20,
-  "raceway_fill_max_pct": 40
+  "raceway_fill_max_pct": 40,
+  "rcd_by_kind": {"lighting": {"sensitivity_ma": 30, "type": "AC"}, "sockets": {"sensitivity_ma": 30, "type": "A"},
+                  "power": {"sensitivity_ma": 30, "type": "A"}, "motor": {"sensitivity_ma": 300, "type": "B"}}
  }
 }
