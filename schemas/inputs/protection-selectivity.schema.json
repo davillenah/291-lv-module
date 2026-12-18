@@ -28,6 +28,9 @@
      "let_through_i2t_a2s": {
       "type": "number"
      },
+     "rcd_delay": {
+      "type": "string"
+     },
      "rcd_ma": {
       "type": "number"
      },

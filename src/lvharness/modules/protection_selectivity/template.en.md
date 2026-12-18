@@ -12,6 +12,7 @@ The design currents, current capacities and sections come from the feeder sizing
 - Overload: Ib ≤ In ≤ Iz and I2 = k2 · In ≤ 1.45 · Iz.
 - Magnetic trip: the minimum current at the end of the circuit is not less than the upper multiple of the curve times In.
 - Thermal stress: k² · S² ≥ I²t, with the let-through energy of the device.
+- Residual current selectivity: a residual-current device above another is at least @@RCD_RATIO@@ times less sensitive and waits longer before it trips (type S, with the minimum non-actuating time of @@RCD_S_MS@@ ms, or an adjustable delay), so that only the one nearest the fault trips.
 - Selectivity: In upstream / In downstream not less than @@RATIO@@ (thermal part); the magnetic part is selective up to the current the upstream device must not trip below, and is total if that current reaches the maximum short-circuit current.
 
 # Calculation

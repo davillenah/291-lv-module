@@ -14,6 +14,7 @@ from lvharness.shared import conductors
 
 FACTORS = "short-circuit-calculation-factors"
 CONVENTIONS = "overcurrent_conventions"
+RESIDUAL = "residual_current_selectivity"
 
 
 def words():
@@ -25,6 +26,7 @@ class Results:
     devices: tuple
     ratio_min: float
     sources: tuple
+    rcd_chain: dict = None  # minimum sensitivity ratio and non-actuating time of type S (CHG-037)
 
 
 class ProtectionSelectivityModule(Module):
@@ -43,9 +45,10 @@ class ProtectionSelectivityModule(Module):
         by_id = {d.id: d for d in p.devices}
         ratio = norm.value(FACTORS, "thermal_selectivity_ratio", "min_upstream_to_downstream_in")
         rules = (requirements.get("design.criteria") or {}).get("rcd_by_kind") or {}
-        rows = tuple(self._residual(self._device(d, by_id, feeders, ends, ik_max, multiples, norm, ratio), d, by_id, feeders, rules)
-                     for d in p.devices)
-        return Results(rows, ratio, (norm.source(FACTORS),))
+        chain = dict(ratio=norm.value(FACTORS, RESIDUAL, "min_sensitivity_ratio"), s_ms=norm.value(FACTORS, RESIDUAL, "s_type_non_actuating_ms"))
+        rows = tuple(self._rcd_chain(self._residual(self._device(d, by_id, feeders, ends, ik_max, multiples, norm, ratio), d, by_id, feeders, rules),
+                                     d, by_id, chain) for d in p.devices)
+        return Results(rows, ratio, (norm.source(FACTORS),), chain)
 
     @staticmethod
     def _residual(row, d, by_id, feeders, rules):
@@ -63,6 +66,22 @@ class ProtectionSelectivityModule(Module):
         return row
 
     @staticmethod
+    def _rcd_chain(row, d, by_id, chain):
+        """A residual-current device against the first one above it: only the one nearest the fault may trip (CHG-037)."""
+        if not d.rcd_ma:
+            return row
+        up = by_id.get(d.upstream)
+        while up and not up.rcd_ma:
+            up = by_id.get(up.upstream)
+        if up is None:
+            return row
+        delay = lambda x: domain.rcd_delay_ms(x.rcd_delay, chain["s_ms"])  # noqa: E731
+        found = domain.rcd_discrimination(up.rcd_ma, delay(up), d.rcd_ma, delay(d), chain["ratio"])
+        row["rcd_selectivity"] = dict(upstream=up.id, upstream_ma=up.rcd_ma, upstream_delay=up.rcd_delay, **found)
+        row["complies"] = row["complies"] and found["ok"]
+        return row
+
+    @staticmethod
     def _overcurrent_above(d, by_id):
         """The first device above with an overcurrent release (a residual-current device alone is passed over)."""
         up = by_id.get(d.upstream)
@@ -76,7 +95,7 @@ class ProtectionSelectivityModule(Module):
             return cls._rccb(d, by_id, ik_max)
         k2 = norm.value(FACTORS, CONVENTIONS, "k2_" + d.type)
         row = dict(id=d.id, circuit=d.circuit, type=d.type, curve=d.curve, in_a=d.in_a, icu_ka=d.icu_ka, rcd_ma=d.rcd_ma, rcd_type=d.rcd_type,
-                   upstream=d.upstream, board=d.board, i2_a=domain.conventional_current_a(d.in_a, k2),
+                   rcd_delay=d.rcd_delay, upstream=d.upstream, board=d.board, i2_a=domain.conventional_current_a(d.in_a, k2),
                    breaking_ok=domain.breaking_ok(d.icu_ka, ik_max))
         curve = multiples.get(d.curve)
         row["trip_current_a"] = d.trip_current_a or (curve["must_trip_at_or_below"] * d.in_a if curve else 0.0)
@@ -99,7 +118,7 @@ class ProtectionSelectivityModule(Module):
         below = [x.in_a for x in by_id.values() if x.upstream == d.id]
         above = cls._overcurrent_above(d, by_id)
         row = dict(id=d.id, circuit=d.circuit, type=d.type, curve=d.curve, in_a=d.in_a, icu_ka=d.icu_ka, rcd_ma=d.rcd_ma, rcd_type=d.rcd_type,
-                   upstream=d.upstream, board=d.board, i2_a=0.0, breaking_ok=domain.breaking_ok(d.icu_ka, ik_max), trip_current_a=0.0,
+                   rcd_delay=d.rcd_delay, upstream=d.upstream, board=d.board, i2_a=0.0, breaking_ok=domain.breaking_ok(d.icu_ka, ik_max), trip_current_a=0.0,
                    rating_ok=domain.rccb_rating_ok(d.in_a, below, above.in_a if above else None))
         row["complies"] = row["breaking_ok"] and row["rating_ok"]
         return row
@@ -109,19 +128,20 @@ class ProtectionSelectivityModule(Module):
 
     def markers(self, p, r):
         w = words()
-        head = [f"| {w['device']} | {w['circuit']} | {w['type']} | In [A] | Icu [kA] | {w['breaking']} | {w['overload']} | {w['magnetic']} | {w['thermal']} | {w['selectivity']} | {w['residual']} |",
-                "|---|---|---|---|---|---|---|---|---|---|---|"]
+        head = [f"| {w['device']} | {w['circuit']} | {w['type']} | In [A] | Icu [kA] | {w['breaking']} | {w['overload']} | {w['magnetic']} | {w['thermal']} | {w['selectivity']} | {w['residual']} | {w['rcd_selectivity']} |",
+                "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for d in r.devices:
             head.append(f"| {d['id']} | {d['circuit'] or w['dash']} | {_label(d)} | {compact(d['in_a'])} | {compact(d['icu_ka'])} | "
                         f"{_mark(w, d['breaking_ok'])} | {_overload(w, d)} | "
                         f"{_mark(w, d['magnetic_ok']) if 'magnetic_ok' in d else w['dash']} | "
-                        f"{_mark(w, d['thermal_ok']) if 'thermal_ok' in d else w['dash']} | {_selectivity(w, d)} | {_residual(w, d)} |")
+                        f"{_mark(w, d['thermal_ok']) if 'thermal_ok' in d else w['dash']} | {_selectivity(w, d)} | {_residual(w, d)} | {_rcd_chain(w, d)} |")
         failing = [d["id"] for d in r.devices if not d["complies"]]
         return {"DEVICE_TABLE": "\n".join(head), "FAILING": ", ".join(failing) or w["none"], "RATIO": compact(r.ratio_min),
+                "RCD_RATIO": compact(r.rcd_chain["ratio"]), "RCD_S_MS": compact(r.rcd_chain["s_ms"]),
                 "NORM_TABLES": "; ".join(f"{s['title']} ({s['status']})" for s in r.sources)}
 
     def serialize(self, p, r):
-        return dict(devices=[dict(d) for d in r.devices], thermal_ratio_min=r.ratio_min, norm=list(r.sources))
+        return dict(devices=[dict(d) for d in r.devices], thermal_ratio_min=r.ratio_min, rcd_chain=dict(r.rcd_chain), norm=list(r.sources))
 
     def blockers(self, p, r):
         return [f"{d['id']}: protection check not satisfied" for d in r.devices if not d["complies"]]
@@ -148,6 +168,20 @@ def _residual(w, d):
     s = d["residual"]
     found = f"{s['device']} {compact(s['sensitivity_ma'])} mA {s['type'] or '?'}" if s["device"] else w["none"]
     return f"{found} / {compact(s['required_ma'])} mA {s['required_type']}: {_mark(w, s['ok'])}"
+
+
+def delay_text(w, delay):
+    """``instantáneo``, ``S`` or ``300 ms``."""
+    return w["instantaneous"] if delay == "" else ("S" if delay == "S" else f"{compact(delay)} ms")
+
+
+def _rcd_chain(w, d):
+    """The residual-current device against the first one above it: sensitivity ratio and delay."""
+    if "rcd_selectivity" not in d:
+        return w["dash"]
+    s = d["rcd_selectivity"]
+    return (f"{s['upstream']} {compact(s['upstream_ma'])} mA {delay_text(w, s['upstream_delay'])} / "
+            f"{compact(d['rcd_ma'])} mA {delay_text(w, d['rcd_delay'])}: {_mark(w, s['ok'])}")
 
 
 def _mark(w, ok):

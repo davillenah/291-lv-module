@@ -50,3 +50,19 @@ def rccb_rating_ok(in_a, below_in_a, upstream_in_a):
     """A residual-current device without overcurrent release is not overloaded: the breakers it feeds add up to no more
     than its rating, or the overcurrent device above it is not larger than it."""
     return sum(below_in_a) <= in_a or (upstream_in_a is not None and upstream_in_a <= in_a)
+
+
+def rcd_delay_ms(delay, s_type_ms):
+    """The time a residual-current device waits before it trips: none when instantaneous, the minimum non-actuating
+    time of the standard for type S, or the adjustable delay the project declares."""
+    if delay == "":
+        return 0.0
+    return s_type_ms if delay == "S" else float(delay)
+
+
+def rcd_discrimination(up_ma, up_delay_ms, down_ma, down_delay_ms, min_ratio):
+    """Two residual-current devices in series discriminate when the upper one is at least ``min_ratio`` times less
+    sensitive and waits longer than the lower one (CHG-037)."""
+    ratio_ok = up_ma >= min_ratio * down_ma
+    delay_ok = up_delay_ms > down_delay_ms
+    return dict(ratio_ok=ratio_ok, delay_ok=delay_ok, ok=ratio_ok and delay_ok)

@@ -10,6 +10,7 @@
  "curve": "curva {curve}",
  "residual": "diferencial {ma} mA",
  "rcd_type": "tipo {type}",
+ "rcd_delay": "retardo {delay}",
  "no_residual": "sin diferencial",
  "materials": {"copper": "Cu", "aluminium": "Al"},
  "method": "método {method}",

@@ -150,7 +150,9 @@ class BoardDocumentsModule(Module):
     def _residual(d, w):
         """``diferencial 30 mA tipo A`` of a device, its own or the one above that covers the circuit."""
         text = w["residual"].format(ma=compact(d["rcd_ma"]))
-        return text + (" " + w["rcd_type"].format(type=d["rcd_type"]) if d.get("rcd_type") else "")
+        text += " " + w["rcd_type"].format(type=d["rcd_type"]) if d.get("rcd_type") else ""
+        delay = d.get("rcd_delay", "")
+        return text + (" " + w["rcd_delay"].format(delay="S" if delay == "S" else f"{compact(delay)} ms") if delay != "" else "")
 
     @staticmethod
     def _cable(f, phases, cores, p, w):

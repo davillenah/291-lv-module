@@ -238,6 +238,23 @@
      1.6
     ]
    ]
+  },
+  {
+   "name": "residual_current_selectivity",
+   "columns": [
+    "name",
+    "value"
+   ],
+   "rows": [
+    [
+     "min_sensitivity_ratio",
+     3.0
+    ],
+    [
+     "s_type_non_actuating_ms",
+     130.0
+    ]
+   ]
   }
  ],
  "formulas": [],

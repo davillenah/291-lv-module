@@ -23,6 +23,7 @@ class Device:
     upstream: str
     rcd_type: str = ""  # AC, A, F or B; empty: not declared
     board: str = ""  # the board this device protects as a whole (its main device), for a device with no circuit (CHG-036)
+    rcd_delay: object = ""  # "" instantaneous, "S" (selective type) or an adjustable delay in ms (CHG-037)
 
 
 @dataclass(frozen=True)
@@ -42,7 +43,22 @@ def _device(reader):
         raise ParameterError(f"{reader._where('trip_current_a')}: a fuse needs the current that blows it in the required time")
     return Device(reader.text("id"), reader.text("circuit", ""), kind, curve, reader.number("in_a", minimum=0.1),
                   reader.number("icu_ka", minimum=0.1), reader.number("let_through_i2t_a2s", minimum=0),
-                  reader.number("rcd_ma", minimum=0, default=0), trip, reader.text("upstream", ""), _rcd_type(reader, kind), _board(reader))
+                  reader.number("rcd_ma", minimum=0, default=0), trip, reader.text("upstream", ""), _rcd_type(reader, kind), _board(reader),
+                  _rcd_delay(reader))
+
+
+def _rcd_delay(reader):
+    """The time delay of a residual-current device: instantaneous (left out), "S", or an adjustable delay in ms."""
+    raw = reader.raw("rcd_delay", "")
+    if raw in ("", "S"):
+        delay = raw
+    elif isinstance(raw, (int, float)) and not isinstance(raw, bool) and 0 <= raw <= 10000:
+        delay = float(raw)
+    else:
+        raise ParameterError(f"{reader._where('rcd_delay')}: leave it out (instantaneous), write \"S\" or a delay in ms")
+    if delay != "" and not reader.number("rcd_ma", minimum=0, default=0):
+        raise ParameterError(f"{reader._where('rcd_delay')}: only a residual-current device has a residual-current delay")
+    return delay
 
 
 def _rcd_type(reader, kind):

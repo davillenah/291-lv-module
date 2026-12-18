@@ -11,7 +11,8 @@
    "upstream": "",
    "rcd_ma": 300,
    "board": "TG",
-   "rcd_type": "A"
+   "rcd_type": "A",
+   "rcd_delay": "S"
   },
   {
    "id": "Q-TG-1",

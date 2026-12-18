@@ -12,6 +12,7 @@ Las corrientes de proyecto, las capacidades de corriente y las secciones provien
 - Sobrecarga: Ib ≤ In ≤ Iz e I2 = k2 · In ≤ 1,45 · Iz.
 - Disparo magnético: la corriente mínima al final del circuito no es menor que el múltiplo superior de la curva por In.
 - Solicitación térmica: k² · S² ≥ I²t, con la energía pasante del dispositivo.
+- Selectividad diferencial: un diferencial aguas arriba de otro tiene una corriente diferencial asignada al menos @@RCD_RATIO@@ veces mayor y espera más antes de disparar (tipo S, con el tiempo mínimo de no actuación de @@RCD_S_MS@@ ms, o un retardo regulable), de modo que solo dispara el más cercano a la falla.
 - Selectividad: In aguas arriba / In aguas abajo no menor que @@RATIO@@ (parte térmica); la parte magnética es selectiva hasta la corriente que el dispositivo aguas arriba no debe disparar, y es total si esa corriente alcanza el máximo de cortocircuito.
 
 # Desarrollo del cálculo
