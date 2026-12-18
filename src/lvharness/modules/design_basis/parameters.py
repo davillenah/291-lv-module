@@ -9,6 +9,8 @@ EARTHING_SYSTEMS = ("TT", "TN-S", "TN-C-S", "TN-C", "IT")
 MATERIALS = ("copper", "aluminium")
 INSULATIONS = ("XLPE", "PVC")
 PHASES = (1, 3)
+LOAD_KINDS = ("lighting", "sockets", "power", "motor", "hvac", "other")  # the kinds of the load schedule
+RCD_TYPES = ("AC", "A", "F", "B")  # each one detects what the ones before it do, and more
 VOLTAGE_TOLERANCE = 0.02  # a phase and a line voltage that disagree by more than this are a typing error
 MAX_TEXT = 200
 
@@ -43,6 +45,8 @@ class Criteria:
     rcd_sensitivity_ma: float
     board_spare_pct: float
     raceway_fill_max_pct: float
+    # residual-current device per load kind: {kind: {"sensitivity_ma", "type"}}; a kind left out is not checked (CHG-027)
+    rcd_by_kind: dict = None
 
 
 @dataclass(frozen=True)
@@ -94,7 +98,20 @@ def criteria(root):
     return Criteria(percent("vd_sectional_pct"), percent("vd_lighting_sockets_pct"), percent("vd_motors_pct"),
                     _choice(reader, "conductor_material", MATERIALS), _choice(reader, "insulation", INSULATIONS),
                     reader.number("min_section_lighting_mm2", minimum=0.001), reader.number("min_section_sockets_mm2", minimum=0.001),
-                    reader.number("rcd_sensitivity_ma", minimum=0.001), percent("board_spare_pct"), percent("raceway_fill_max_pct"))
+                    reader.number("rcd_sensitivity_ma", minimum=0.001), percent("board_spare_pct"), percent("raceway_fill_max_pct"),
+                    _rcd_by_kind(reader))
+
+
+def _rcd_by_kind(reader):
+    """The residual-current device each kind of load needs: sensitivity and type (for example 300 mA type B on drives)."""
+    raw = reader.raw("rcd_by_kind", {})
+    if not isinstance(raw, dict) or set(raw) - set(LOAD_KINDS):
+        raise ParameterError(f"{reader._where('rcd_by_kind')}: an object whose keys are load kinds ({', '.join(LOAD_KINDS)})")
+    rules = {}
+    for kind, item in raw.items():
+        rule = ParameterReader(item, reader._where(f"rcd_by_kind.{kind}"))
+        rules[kind] = {"sensitivity_ma": rule.number("sensitivity_ma", minimum=1), "type": _choice(rule, "type", RCD_TYPES)}
+    return rules
 
 
 def identity(root):

@@ -81,6 +81,7 @@ class BoardDocumentsModule(Module):
         accumulated = None if drop is None else drop["drop_pct"] + (busbar_drop or 0.0)
         voltage = data["system"]["nominal_voltage_v"] if c["phases"] == 3 else data["system"]["phase_voltage_v"]
         return dict(id=c["id"], description=c["description"], demand_kva=c["demand_kva"], device=data["device"].get(c["id"]),
+                    residual=domain.covering_rcd(data["device"].get(c["id"]), data["devices"]),
                     voltage_v=voltage, phases=c["phases"], ib_a=c["ib_a"], power_factor=c["power_factor"], feeder=dict(f) if f else None,
                     cores=data["cores"].get(c["id"], 1), accumulated_pct=accumulated)
 
@@ -142,8 +143,14 @@ class BoardDocumentsModule(Module):
         """``Interruptor termomagnético 160 A, 36 kA, diferencial 300 mA`` in one line."""
         parts = [w["devices"].get(d["type"], d["type"]), f"{compact(d['in_a'])} A"]
         parts += [w["curve"].format(curve=d["curve"])] if d.get("curve") in w["curves"] else []
-        parts += [f"{compact(d['icu_ka'])} kA"] + ([w["residual"].format(ma=compact(d["rcd_ma"]))] if d.get("rcd_ma") else [])
+        parts += [f"{compact(d['icu_ka'])} kA"] + ([BoardDocumentsModule._residual(d, w)] if d.get("rcd_ma") else [])
         return ", ".join(parts)
+
+    @staticmethod
+    def _residual(d, w):
+        """``diferencial 30 mA tipo A`` of a device, its own or the one above that covers the circuit."""
+        text = w["residual"].format(ma=compact(d["rcd_ma"]))
+        return text + (" " + w["rcd_type"].format(type=d["rcd_type"]) if d.get("rcd_type") else "")
 
     @staticmethod
     def _cable(f, phases, cores, p, w):
@@ -163,7 +170,7 @@ class BoardDocumentsModule(Module):
                 "CIRCUIT_PROTECTION_RATING": f"{compact(d['in_a'])} A" if d else MISSING,
                 "CIRCUIT_PROTECTION_CURVE": w["curve"].format(curve=d["curve"]) if d and d.get("curve") in w["curves"] else MISSING,
                 "CIRCUIT_BREAKING_CAPACITY": f"{compact(d['icu_ka'])} kA" if d else MISSING,
-                "CIRCUIT_DIFFERENTIAL_PROTECTION": (w["residual"].format(ma=compact(d["rcd_ma"])) if d.get("rcd_ma") else w["no_residual"]) if d else MISSING,
+                "CIRCUIT_DIFFERENTIAL_PROTECTION": self._residual(row["residual"], w) if row["residual"] else (w["no_residual"] if d else MISSING),
                 "CIRCUIT_NOMINAL_VOLTAGE": f"{compact(row['voltage_v'])} V", "CIRCUIT_SUPPLY_TYPE": w["supply"][str(row["phases"])],
                 "CIRCUIT_IB": f"{number(row['ib_a'], 1)} A", "CIRCUIT_POWER_FACTOR": number(row["power_factor"]),
                 "CIRCUIT_SECTION_AND_PE": f"{spec} mm²" if f else MISSING,

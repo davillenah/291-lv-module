@@ -33,3 +33,20 @@ def selectivity(in_up, in_down, curve_up_no_trip, ratio_min, ik_max_a):
     """
     limit = curve_up_no_trip * in_up
     return {"ratio": in_up / in_down, "thermal_ok": in_up / in_down >= ratio_min, "limit_a": limit, "total": limit >= ik_max_a}
+
+
+RCD_ORDER = ("AC", "A", "F", "B")  # each type detects what the ones before it do, and more
+
+
+def residual_ok(sensitivity_ma, rcd_type, rule):
+    """A residual-current device meets the rule of its load kind when it is at least as sensitive and of a type that
+    detects at least the same currents (CHG-027). An undeclared type does not meet a rule."""
+    if not sensitivity_ma:
+        return False
+    return sensitivity_ma <= rule["sensitivity_ma"] and rcd_type in RCD_ORDER and RCD_ORDER.index(rcd_type) >= RCD_ORDER.index(rule["type"])
+
+
+def rccb_rating_ok(in_a, below_in_a, upstream_in_a):
+    """A residual-current device without overcurrent release is not overloaded: the breakers it feeds add up to no more
+    than its rating, or the overcurrent device above it is not larger than it."""
+    return sum(below_in_a) <= in_a or (upstream_in_a is not None and upstream_in_a <= in_a)

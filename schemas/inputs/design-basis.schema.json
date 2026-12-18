@@ -43,6 +43,82 @@
     "raceway_fill_max_pct": {
      "type": "number"
     },
+    "rcd_by_kind": {
+     "type": "object",
+     "properties": {
+      "lighting": {
+       "type": "object",
+       "properties": {
+        "sensitivity_ma": {
+         "type": "number"
+        },
+        "type": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "sensitivity_ma",
+        "type"
+       ],
+       "additionalProperties": false
+      },
+      "motor": {
+       "type": "object",
+       "properties": {
+        "sensitivity_ma": {
+         "type": "number"
+        },
+        "type": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "sensitivity_ma",
+        "type"
+       ],
+       "additionalProperties": false
+      },
+      "power": {
+       "type": "object",
+       "properties": {
+        "sensitivity_ma": {
+         "type": "number"
+        },
+        "type": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "sensitivity_ma",
+        "type"
+       ],
+       "additionalProperties": false
+      },
+      "sockets": {
+       "type": "object",
+       "properties": {
+        "sensitivity_ma": {
+         "type": "number"
+        },
+        "type": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "sensitivity_ma",
+        "type"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "lighting",
+      "motor",
+      "power",
+      "sockets"
+     ],
+     "additionalProperties": false
+    },
     "rcd_sensitivity_ma": {
      "type": "number"
     },
@@ -63,6 +139,7 @@
     "min_section_lighting_mm2",
     "min_section_sockets_mm2",
     "raceway_fill_max_pct",
+    "rcd_by_kind",
     "rcd_sensitivity_ma",
     "vd_lighting_sockets_pct",
     "vd_motors_pct",

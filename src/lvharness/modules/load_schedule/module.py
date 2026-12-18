@@ -57,6 +57,7 @@ class LoadScheduleModule(Module):
             if three:
                 split = domain.assign_phases([(r["id"], r["demand_kva"], r["phases"], r["phase"]) for r in rows])
                 totals = [sum(v[i] for v in split.values()) for i in range(3)]
+                self._publish_phases(rows, split)
                 entry.update(phase_kva=totals, unbalance_pct=domain.unbalance_pct(totals),
                              balanced=domain.unbalance_pct(totals) <= limit)
             boards.append(entry)
@@ -64,6 +65,14 @@ class LoadScheduleModule(Module):
         total = p.main_simultaneity * sum(b["demand_kva"] for b in boards)
         return Results(tuple(boards), tuple(circuits), total, domain.required_kva(total, criteria["board_spare_pct"]),
                        limit, norm.source(LIMIT_TABLE))
+
+    @staticmethod
+    def _publish_phases(rows, split):
+        """A single-phase circuit left without a phase takes the one the balance gave it (CHG-027)."""
+        for row in rows:
+            row["phase_set_by"] = "project" if row["phase"] or row["phases"] == 3 else "balance"
+            if row["phase_set_by"] == "balance" and any(split[row["id"]]):
+                row["phase"] = domain.LETTERS[max(range(3), key=lambda i: split[row["id"]][i])]
 
     def outputs(self, p, r):
         return [Output("loads.circuits", [dict(c) for c in r.circuits], "-", "input"),

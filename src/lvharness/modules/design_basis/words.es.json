@@ -1,4 +1,7 @@
 {
   "dash": "–",
-  "material": {"copper": "cobre", "aluminium": "aluminio"}
+  "material": {"copper": "cobre", "aluminium": "aluminio"},
+  "kinds": {"lighting": "iluminación", "sockets": "tomacorrientes", "power": "fuerza", "motor": "motores", "hvac": "climatización", "other": "otros"},
+  "type": "tipo",
+  "no_rcd_rules": "sin reglas por clase de carga (no se verifica el tipo de diferencial)"
 }

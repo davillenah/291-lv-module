@@ -42,13 +42,40 @@ class ProtectionSelectivityModule(Module):
         multiples = {r["curve"]: r for r in norm.rows(FACTORS, "magnetic_trip_multiples_of_in")}
         by_id = {d.id: d for d in p.devices}
         ratio = norm.value(FACTORS, "thermal_selectivity_ratio", "min_upstream_to_downstream_in")
-        rows = tuple(self._device(d, by_id, feeders, ends, ik_max, multiples, norm, ratio) for d in p.devices)
+        rules = (requirements.get("design.criteria") or {}).get("rcd_by_kind") or {}
+        rows = tuple(self._residual(self._device(d, by_id, feeders, ends, ik_max, multiples, norm, ratio), d, by_id, feeders, rules)
+                     for d in p.devices)
         return Results(rows, ratio, (norm.source(FACTORS),))
 
     @staticmethod
-    def _device(d, by_id, feeders, ends, ik_max, multiples, norm, ratio):
+    def _residual(row, d, by_id, feeders, rules):
+        """The residual-current device that covers the circuit (its own or the first above it) against the rule of its load kind."""
+        rule = rules.get(feeders[d.circuit].get("kind")) if d.circuit and rules else None
+        if rule is None:
+            return row
+        cover = d
+        while cover and not cover.rcd_ma:
+            cover = by_id.get(cover.upstream)
+        found = dict(device=cover.id, sensitivity_ma=cover.rcd_ma, type=cover.rcd_type) if cover else dict(device="", sensitivity_ma=0, type="")
+        row["residual"] = dict(**found, required_ma=rule["sensitivity_ma"], required_type=rule["type"],
+                               ok=domain.residual_ok(found["sensitivity_ma"], found["type"], rule))
+        row["complies"] = row["complies"] and row["residual"]["ok"]
+        return row
+
+    @staticmethod
+    def _overcurrent_above(d, by_id):
+        """The first device above with an overcurrent release (a residual-current device alone is passed over)."""
+        up = by_id.get(d.upstream)
+        while up and up.type == "rccb":
+            up = by_id.get(up.upstream)
+        return up
+
+    @classmethod
+    def _device(cls, d, by_id, feeders, ends, ik_max, multiples, norm, ratio):
+        if d.type == "rccb":
+            return cls._rccb(d, by_id, ik_max)
         k2 = norm.value(FACTORS, CONVENTIONS, "k2_" + d.type)
-        row = dict(id=d.id, circuit=d.circuit, type=d.type, curve=d.curve, in_a=d.in_a, icu_ka=d.icu_ka, rcd_ma=d.rcd_ma,
+        row = dict(id=d.id, circuit=d.circuit, type=d.type, curve=d.curve, in_a=d.in_a, icu_ka=d.icu_ka, rcd_ma=d.rcd_ma, rcd_type=d.rcd_type,
                    upstream=d.upstream, board=d.board, i2_a=domain.conventional_current_a(d.in_a, k2),
                    breaking_ok=domain.breaking_ok(d.icu_ka, ik_max))
         curve = multiples.get(d.curve)
@@ -59,11 +86,22 @@ class ProtectionSelectivityModule(Module):
             k = conductors.adiabatic_k(norm, f["insulation"], f["material"], f["section_mm2"])
             row["thermal_ok"] = domain.thermal_ok(f["section_mm2"] * f["parallel"], k, d.let_through_i2t_a2s)
             row["magnetic_ok"] = bool(curve) and domain.magnetic_trip_ok(ends[d.circuit]["ik_min_end_a"], d.in_a, curve["must_trip_at_or_below"])
-        if d.upstream:
-            up = by_id[d.upstream]
+        up = cls._overcurrent_above(d, by_id)
+        if up:
             up_curve = multiples.get(up.curve)
             row["selectivity"] = domain.selectivity(up.in_a, d.in_a, up_curve["must_not_trip_below"] if up_curve else 1.0, ratio, ik_max)
         row["complies"] = _complies(row)
+        return row
+
+    @classmethod
+    def _rccb(cls, d, by_id, ik_max):
+        """A residual-current device feeding several breakers: its rating against what it feeds, and its fault withstand."""
+        below = [x.in_a for x in by_id.values() if x.upstream == d.id]
+        above = cls._overcurrent_above(d, by_id)
+        row = dict(id=d.id, circuit=d.circuit, type=d.type, curve=d.curve, in_a=d.in_a, icu_ka=d.icu_ka, rcd_ma=d.rcd_ma, rcd_type=d.rcd_type,
+                   upstream=d.upstream, board=d.board, i2_a=0.0, breaking_ok=domain.breaking_ok(d.icu_ka, ik_max), trip_current_a=0.0,
+                   rating_ok=domain.rccb_rating_ok(d.in_a, below, above.in_a if above else None))
+        row["complies"] = row["breaking_ok"] and row["rating_ok"]
         return row
 
     def outputs(self, p, r):
@@ -71,13 +109,13 @@ class ProtectionSelectivityModule(Module):
 
     def markers(self, p, r):
         w = words()
-        head = [f"| {w['device']} | {w['circuit']} | {w['type']} | In [A] | Icu [kA] | {w['breaking']} | {w['overload']} | {w['magnetic']} | {w['thermal']} | {w['selectivity']} |",
-                "|---|---|---|---|---|---|---|---|---|---|"]
+        head = [f"| {w['device']} | {w['circuit']} | {w['type']} | In [A] | Icu [kA] | {w['breaking']} | {w['overload']} | {w['magnetic']} | {w['thermal']} | {w['selectivity']} | {w['residual']} |",
+                "|---|---|---|---|---|---|---|---|---|---|---|"]
         for d in r.devices:
             head.append(f"| {d['id']} | {d['circuit'] or w['dash']} | {_label(d)} | {compact(d['in_a'])} | {compact(d['icu_ka'])} | "
-                        f"{_mark(w, d['breaking_ok'])} | {_mark(w, all(d['overload'].values())) if 'overload' in d else w['dash']} | "
+                        f"{_mark(w, d['breaking_ok'])} | {_overload(w, d)} | "
                         f"{_mark(w, d['magnetic_ok']) if 'magnetic_ok' in d else w['dash']} | "
-                        f"{_mark(w, d['thermal_ok']) if 'thermal_ok' in d else w['dash']} | {_selectivity(w, d)} |")
+                        f"{_mark(w, d['thermal_ok']) if 'thermal_ok' in d else w['dash']} | {_selectivity(w, d)} | {_residual(w, d)} |")
         failing = [d["id"] for d in r.devices if not d["complies"]]
         return {"DEVICE_TABLE": "\n".join(head), "FAILING": ", ".join(failing) or w["none"], "RATIO": compact(r.ratio_min),
                 "NORM_TABLES": "; ".join(f"{s['title']} ({s['status']})" for s in r.sources)}
@@ -94,6 +132,22 @@ def _complies(row):
     if "selectivity" in row:
         checks.append(row["selectivity"]["thermal_ok"])
     return all(checks)
+
+
+def _overload(w, d):
+    """Overload of a breaker; for a residual-current device alone, its rating against what it feeds."""
+    if "rating_ok" in d:
+        return _mark(w, d["rating_ok"])
+    return _mark(w, all(d["overload"].values())) if "overload" in d else w["dash"]
+
+
+def _residual(w, d):
+    """The residual-current device covering the circuit against the rule of its load kind."""
+    if "residual" not in d:
+        return w["dash"]
+    s = d["residual"]
+    found = f"{s['device']} {compact(s['sensitivity_ma'])} mA {s['type'] or '?'}" if s["device"] else w["none"]
+    return f"{found} / {compact(s['required_ma'])} mA {s['required_type']}: {_mark(w, s['ok'])}"
 
 
 def _mark(w, ok):

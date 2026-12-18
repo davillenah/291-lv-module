@@ -40,3 +40,15 @@ def main_device(board, devices, origin):
 def installed_kva(circuits):
     """Installed apparent power of a board: every circuit at its rated power, before utilisation and simultaneity."""
     return sum(c["power_w"] / c["power_factor"] for c in circuits) / 1000.0
+
+
+def covering_rcd(device, devices):
+    """The residual-current device that covers a circuit: its own device, or the first one above it with a sensitivity."""
+    by_id = {d["id"]: d for d in devices}
+    current, seen = device, set()
+    while current and current["id"] not in seen:
+        if current.get("rcd_ma"):
+            return current
+        seen.add(current["id"])
+        current = by_id.get(current.get("upstream"))
+    return None

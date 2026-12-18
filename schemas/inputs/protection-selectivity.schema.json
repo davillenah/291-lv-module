@@ -31,6 +31,9 @@
      "rcd_ma": {
       "type": "number"
      },
+     "rcd_type": {
+      "type": "string"
+     },
      "type": {
       "type": "string"
      },
@@ -41,7 +44,6 @@
     "additionalProperties": false,
     "required": [
      "circuit",
-     "curve",
      "icu_ka",
      "id",
      "in_a",
