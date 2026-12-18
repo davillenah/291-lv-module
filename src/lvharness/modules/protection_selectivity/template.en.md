@@ -23,6 +23,10 @@ The design currents, current capacities and sections come from the feeder sizing
 
 Devices that fail some check: @@FAILING@@.
 
+Short-circuit protection of each incomer at its origin: the incomer's own device or, when the origin is a plug-in unit without protection, the main device of the board it leaves from. The least fault current at the far end must trip it and the cable must withstand the energy it lets through.
+
+@@ORIGIN_TABLE@@
+
 # Conclusions
 
 A device that does not comply prevents the documents from being issued until another rated current, curve or breaking capacity is adopted. The norm values remain pending review.

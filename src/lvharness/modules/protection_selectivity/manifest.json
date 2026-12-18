@@ -10,6 +10,6 @@
     "en": ["03_Short_Circuit_and_Protection", "LV-MC-06_Protection_and_Selectivity"]
   },
   "requires": ["feeders.sections", "short_circuit.origin", "short_circuit.circuits"],
-  "optional": ["design.criteria", "feeders.unsized"],
+  "optional": ["design.criteria", "feeders.unsized", "incomers.sections", "short_circuit.boards"],
   "publishes": ["protection.devices"]
 }

@@ -1,2 +1,3 @@
 {"dash": "–", "none": "none", "device": "Device", "circuit": "Circuit", "type": "Type", "breaking": "Breaking capacity", "overload": "Overload",
- "magnetic": "Magnetic trip", "thermal": "Thermal stress", "selectivity": "Selectivity", "yes": "complies", "no": "does not comply", "total": "total", "partial": "partial", "residual": "Residual current required", "rcd_selectivity": "Residual current selectivity", "instantaneous": "instantaneous"}
+ "magnetic": "Magnetic trip", "thermal": "Thermal stress", "selectivity": "Selectivity", "yes": "complies", "no": "does not comply", "total": "total", "partial": "partial", "residual": "Residual current required", "rcd_selectivity": "Residual current selectivity", "instantaneous": "instantaneous",
+ "no_incomers": "The study has no board incomers.", "incomer": "Incomer", "from": "Leaves from", "trip": "Trip", "source": "source", "unverified": "no device declared: not verified"}
