@@ -1,3 +1,10 @@
+---
+title: "Electrical Calculation Report – Board @@PANEL_TAG@@"
+subtitle: "@@PROJECT_IDENTIFICATION@@"
+documento: "@@CALCULATION_DOCUMENT_CODE@@"
+revision: "@@DOCUMENT_REVISION@@"
+fecha: "@@DOCUMENT_DATE@@"
+---
 <!-- ELECTRICAL CALCULATION REPORT OF ONE BOARD (MC) -->
 
 # Purpose
@@ -896,9 +903,11 @@ The following table gives the results of the electrical sizing of the outgoing c
 
 The voltage drop shown is the value accumulated from the origin of the installation to the supply point of every load.
 
-| **Circuit** | **Destination / Description** | **Power (kVA)** | **Protection** | **Electrical Data** | **Conductors** | **Installation** | **Acc. Voltage Drop (%)** |
-| :---: | :--- | :---: | :--- | :--- | :--- | :--- | :---: |
-| @@CIRCUIT_ROW_LOOP_START@@ @@CIRCUIT_ID@@ | @@CIRCUIT_LOAD_DESC@@ | @@CIRCUIT_APPARENT_POWER_KVA@@ | @@CIRCUIT_PROTECTION_DEVICE@@; @@CIRCUIT_PROTECTION_RATING@@; @@CIRCUIT_PROTECTION_CURVE@@; @@CIRCUIT_BREAKING_CAPACITY@@; @@CIRCUIT_DIFFERENTIAL_PROTECTION@@ | @@CIRCUIT_NOMINAL_VOLTAGE@@; @@CIRCUIT_SUPPLY_TYPE@@; @@CIRCUIT_IB@@; PF @@CIRCUIT_POWER_FACTOR@@ | @@CIRCUIT_SECTION_AND_PE@@; @@CIRCUIT_CONDUCTOR_MATERIAL@@; @@CIRCUIT_INSULATION_TYPE@@; @@CIRCUIT_CABLE_RATED_VOLTAGE@@ | @@CIRCUIT_INSTALLATION_METHOD@@; @@CIRCUIT_LENGTH@@ | **@@CIRCUIT_ACCUMULATED_VD_PERCENT@@** @@CIRCUIT_ROW_LOOP_END@@ |
+| **Circuit** | **Destination / Description** | **Power (kVA)** | **Protection** | **Conductors** | **Installation** | **Acc. Voltage Drop (%)** |
+| :---: | :--- | :---: | :--- | :--- | :---: | :---: |
+| @@CIRCUIT_ROW_LOOP_START@@ @@CIRCUIT_ID@@ | @@CIRCUIT_LOAD_DESC@@ | @@CIRCUIT_APPARENT_POWER_KVA@@ | @@CIRCUIT_PROTECTION_SUMMARY@@ | @@CIRCUIT_CABLE_ID@@: `@@CIRCUIT_SECTION_AND_PE@@`; @@CIRCUIT_CONDUCTOR_MATERIAL@@; @@CIRCUIT_INSULATION_TYPE@@ insulation; @@CIRCUIT_CABLE_RATED_VOLTAGE@@ | @@CIRCUIT_INSTALLATION_SUMMARY@@ | **@@CIRCUIT_ACCUMULATED_VD_PERCENT@@** @@CIRCUIT_ROW_LOOP_END@@ |
+
+Abbreviations of the table: designation of the circuit and of the cable that feeds it, as in the single-line diagram; MCB miniature circuit breaker (IEC 60898-1) and MCCB moulded-case circuit breaker (IEC 60947-2), with curve, rated current and breaking capacity; residual-current protection with its sensitivity and type (IEC 61008-1 / IEC 62423); under Installation, installation method of IEC 60364-5-52 and length of the circuit.
 
 ### Conductor Nomenclature
 

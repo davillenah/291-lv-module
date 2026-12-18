@@ -16,6 +16,8 @@ class Board:
     single_line: str
     additional: str
     observations: tuple
+    calculation_code: str = ""  # document code of the calculation report; empty: the file name
+    summary_code: str = ""  # document code of the summary; empty: the file name
 
 
 @dataclass(frozen=True)
@@ -24,6 +26,8 @@ class Parameters:
     standards: tuple
     cable_rated_voltage: str
     boards: tuple
+    revision: str = ""  # revision and state of the issue, as the client writes it
+    issue_date: str = ""
 
 
 def _texts(reader, key, minimum=0):
@@ -38,7 +42,8 @@ def _texts(reader, key, minimum=0):
 
 def _board(reader):
     return Board(reader.text("id"), reader.text("busbar"), reader.integer("incomer_cores", minimum=1, maximum=7),
-                 reader.text("single_line"), reader.text("additional", ""), _texts(reader, "observations"))
+                 reader.text("single_line", ""), reader.text("additional", ""), _texts(reader, "observations"),
+                 reader.text("calculation_code", ""), reader.text("summary_code", ""))
 
 
 def parse(raw):
@@ -49,4 +54,5 @@ def parse(raw):
     boards = tuple(_board(ParameterReader(item, f"board-documents.boards[{i}]")) for i, item in enumerate(items))
     if len({b.id for b in boards}) != len(boards):
         raise ParameterError("board-documents.boards: a board appears twice")
-    return Parameters(reader.text("project"), _texts(reader, "standards", 1), reader.text("cable_rated_voltage"), boards)
+    return Parameters(reader.text("project"), _texts(reader, "standards", 1), reader.text("cable_rated_voltage"), boards,
+                      reader.text("revision", ""), reader.text("issue_date", ""))

@@ -17,7 +17,9 @@
    "additional": "",
    "observations": [
     "Valores de barras a confirmar con el fabricante del tablero."
-   ]
+   ],
+   "calculation_code": "EX-MC-001-TG",
+   "summary_code": "EX-SP-001-TG"
   },
   {
    "id": "TS1",
@@ -27,5 +29,7 @@
    "additional": "",
    "observations": []
   }
- ]
+ ],
+ "revision": "A",
+ "issue_date": "2026-12-18"
 }

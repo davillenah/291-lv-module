@@ -117,7 +117,7 @@ class BoardDocumentsModule(Module):
         incomer, main = f["incomer"], f["main"]
         neutral = bool(incomer and incomer["neutral_mm2"])
         values = {
-            "PANEL_TAG": f["id"], "PROJECT_IDENTIFICATION": p.project, "UPSTREAM_PANEL_ID": f["fed_from"] or (w["origin"] if incomer else MISSING),
+            "PANEL_TAG": f["id"], "PROJECT_IDENTIFICATION": p.project, **self._heading(p, board_spec, w), "UPSTREAM_PANEL_ID": f["fed_from"] or (w["origin"] if incomer else MISSING),
             "PANEL_NOMINAL_VOLTAGE": f"{compact(f['voltage_v'])}/{compact(f['phase_voltage_v'])} V", "PANEL_FREQUENCY": f"{compact(f['frequency_hz'])} Hz",
             "PANEL_SYSTEM_TYPE": w["system"][str(f["phases"])] + (w["with_neutral"] if neutral or f["phases"] == 1 else "") + " + PE",
             "EARTHING_SYSTEM": f["earthing"], "PANEL_TOTAL_INSTALLED_POWER": number(f["installed_kva"]),
@@ -132,11 +132,18 @@ class BoardDocumentsModule(Module):
             "BUSBAR_SYSTEM_SPECIFICATION": board_spec.busbar, "CIRCUIT_COUNT": str(f["circuits"]),
             "PANEL_TECHNICAL_OBSERVATIONS": "\n".join(f"{n}. {o}" for n, o in enumerate(board_spec.observations, 1)) or w["no_observations"],
             "PANEL_CALCULATION_REFERENCE": w["files"]["calculation"].format(board=f["id"]).removesuffix(".md"),
-            "PANEL_SINGLE_LINE_DIAGRAM_REFERENCE": board_spec.single_line, "PROTECTION_CALCULATION_REFERENCE": w["protection_reference"],
+            "PANEL_SINGLE_LINE_DIAGRAM_REFERENCE": board_spec.single_line or MISSING, "PROTECTION_CALCULATION_REFERENCE": w["protection_reference"],
             "ADDITIONAL_ENGINEERING_REFERENCE": board_spec.additional or MISSING,
             "STANDARD_LOOP": [{"REGULATORY_STANDARD": s} for s in p.standards],
             "CIRCUIT_ROW_LOOP": [self._circuit(row, p, w) for row in board["rows"]]}
         return values
+
+    @staticmethod
+    def _heading(p, board, w):
+        """The document block at the top of both documents: codes, revision and date (the codes default to the file names)."""
+        files = {k: w["files"][k].format(board=board.id).removesuffix(".md") for k in ("calculation", "summary")}
+        return {"CALCULATION_DOCUMENT_CODE": board.calculation_code or files["calculation"], "SUMMARY_DOCUMENT_CODE": board.summary_code or files["summary"],
+                "DOCUMENT_REVISION": p.revision or "–", "DOCUMENT_DATE": p.issue_date or "–"}
 
     @staticmethod
     def _device(d, w):
@@ -180,7 +187,18 @@ class BoardDocumentsModule(Module):
                 "CIRCUIT_INSULATION_TYPE": f["insulation"] if f else MISSING, "CIRCUIT_CABLE_RATED_VOLTAGE": p.cable_rated_voltage,
                 "CIRCUIT_INSTALLATION_METHOD": w["method"].format(method=f["method"]) if f else MISSING,
                 "CIRCUIT_LENGTH": f"{compact(f['length_m'])} m" if f else MISSING,
-                "CIRCUIT_ACCUMULATED_VD_PERCENT": number(row["accumulated_pct"]) if row["accumulated_pct"] is not None else MISSING}
+                "CIRCUIT_ACCUMULATED_VD_PERCENT": number(row["accumulated_pct"]) if row["accumulated_pct"] is not None else MISSING,
+                "CIRCUIT_CABLE_ID": row["id"], "CIRCUIT_PROTECTION_SUMMARY": self._short_protection(d, row["residual"], w),
+                "CIRCUIT_INSTALLATION_SUMMARY": f"{f['method']}: {compact(f['length_m'])} m" if f else MISSING}
+
+    @staticmethod
+    def _short_protection(d, residual, w):
+        """``MCB C 16 A 6 kA; diferencial 30 mA tipo A``: the compact form of the table of the calculation report."""
+        if not d:
+            return MISSING
+        text = " ".join(x for x in (d["type"].upper() if d["type"] != "fusible_gg" else "gG", d.get("curve") if d.get("curve") in w["curves"] else "",
+                                       f"{compact(d['in_a'])} A", f"{compact(d['icu_ka'])} kA") if x)
+        return text + (f"; {BoardDocumentsModule._residual(residual, w)}" if residual else "")
 
     def serialize(self, p, r):
         return dict(boards=[dict(b) for b in r.boards], gaps=[list(g) for g in r.gaps])

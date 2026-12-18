@@ -1,3 +1,10 @@
+---
+title: "Síntesis de Proyecto Eléctrico – Tablero @@PANEL_TAG@@"
+subtitle: "@@PROJECT_IDENTIFICATION@@"
+documento: "@@SUMMARY_DOCUMENT_CODE@@"
+revision: "@@DOCUMENT_REVISION@@"
+fecha: "@@DOCUMENT_DATE@@"
+---
 <!-- SÍNTESIS DE PROYECTO ELÉCTRICO INDIVIDUAL POR TABLERO (SP) -->
 
 # Objeto y Alcance
@@ -65,12 +72,3 @@ La caída de tensión indicada corresponde al valor acumulado desde el origen de
 # Observaciones Técnicas
 
 @@PANEL_TECHNICAL_OBSERVATIONS@@
-
-# Referencias de Ingeniería
-
-| **Documento** | **Referencia** |
-| :--- | :--- |
-| Memoria de Cálculo Eléctrico del Tablero | @@PANEL_CALCULATION_REFERENCE@@ |
-| Diagrama Unifilar | @@PANEL_SINGLE_LINE_DIAGRAM_REFERENCE@@ |
-| Documentación de Protecciones | @@PROTECTION_CALCULATION_REFERENCE@@ |
-| Documentación Técnica Complementaria | @@ADDITIONAL_ENGINEERING_REFERENCE@@ |
