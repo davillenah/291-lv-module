@@ -55,7 +55,7 @@ class BoardIncomersModule(Module):
 
     def outputs(self, p, r):
         keys = ("circuit", "ib_a", "length_m", "method", "section_mm2", "pe_mm2", "neutral_mm2", "iz_a", "material", "insulation", "parallel", "r_ohm_km",
-                "x_ohm_km", "fed_from", "drop_pct")
+                "x_ohm_km", "fed_from", "drop_pct", "board", "phases", "pe_separate", "route")
         return [Output("incomers.sections", [{k: f[k] for k in keys} for f in r.incomers], "-", "calculated")]
 
     def markers(self, p, r):

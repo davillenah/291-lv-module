@@ -1,3 +1,4 @@
 {"dash": "–", "circuit": "Circuit", "board": "Board", "cable": "Cable", "length": "Length [m]", "protection": "Protection", "drop": "Drop",
  "material": "Material", "insulation": "Insulation", "section": "Section [mm²]", "total_length": "Length to supply per conductor [m]",
- "materials": {"copper": "copper", "aluminium": "aluminium"}}
+ "materials": {"copper": "copper", "aluminium": "aluminium"},
+ "origin": "From", "destination": "To", "route": "Route", "incomer": "incomer", "source": "source", "segments": {"tray_perforated": "perforated tray", "tray_ladder": "ladder tray", "tray_solid": "solid tray", "conduit_air": "conduit", "chamber": "chamber", "buried_direct": "buried", "buried_duct": "buried duct", "road_crossing": "road crossing"}}
