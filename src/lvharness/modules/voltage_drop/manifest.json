@@ -10,5 +10,7 @@
     "en": ["02_Conductors", "LV-MC-04_Voltage_Drop"]
   },
   "requires": ["supply.system", "design.criteria", "loads.circuits", "feeders.sections"],
-  "publishes": ["voltage_drop.circuits", "voltage_drop.worst_pct"]
+  "optional": ["incomers.sections", "loads.boards"],
+  "publishes": ["voltage_drop.circuits", "voltage_drop.worst_pct", "voltage_drop.boards"],
+  "may_omit": ["voltage_drop.boards"]
 }

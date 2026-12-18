@@ -20,7 +20,7 @@ from lvharness.core.council import (ACCEPTED, MET, NOT_HELD, NOT_MET, PROPOSED, 
 from lvharness.core.errors import CouncilError
 from lvharness.core.hidden import INTERNAL, ensure_internal
 from lvharness.core.language import DEFAULT, LANGUAGES
-from lvharness.core.pipeline import DRAFT, EXCHANGE_FILE, ISSUABLE, REPORT_FILE, STATUS_FILE, Pipeline
+from lvharness.core.pipeline import DOCUMENTS_FOLDER, DRAFT, EXCHANGE_FILE, ISSUABLE, REPORT_FILE, STATUS_FILE, Pipeline
 from lvharness.core.storage import read_json, read_text, write_json, write_text
 
 SIMULATIONS_VARIABLE = "LVHARNESS_SIMULATIONS"
@@ -165,6 +165,10 @@ def _deliver(target, build, manifests, language):
         destination = target / folder
         destination.mkdir(exist_ok=True)
         shutil.copyfile(build / manifest.id / REPORT_FILE, destination / f"{name}.md")
+        documents = build / manifest.id / DOCUMENTS_FOLDER
+        if documents.is_dir():
+            for document in sorted(documents.iterdir()):
+                shutil.copyfile(document, destination / document.name)
         assets = build / manifest.id / "assets"
         if assets.is_dir() and any(assets.iterdir()):
             shutil.copytree(assets, destination / "assets", dirs_exist_ok=True)

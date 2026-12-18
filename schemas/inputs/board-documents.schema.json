@@ -1,0 +1,63 @@
+{
+ "title": "Inputs of board-documents",
+ "type": "object",
+ "properties": {
+  "boards": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "additional": {
+      "type": "string"
+     },
+     "busbar": {
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "incomer_cores": {
+      "type": "number"
+     },
+     "observations": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "single_line": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "additional",
+     "busbar",
+     "id",
+     "incomer_cores",
+     "observations",
+     "single_line"
+    ]
+   }
+  },
+  "cable_rated_voltage": {
+   "type": "string"
+  },
+  "project": {
+   "type": "string"
+  },
+  "standards": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "boards",
+  "cable_rated_voltage",
+  "project",
+  "standards"
+ ],
+ "additionalProperties": false
+}

@@ -2,6 +2,7 @@
  "incomers": [
   {
    "circuit": "TG",
+   "fed_from": "",
    "section_type": "main_line",
    "length_m": 15,
    "method": "E",
@@ -17,6 +18,7 @@
   },
   {
    "circuit": "TS1",
+   "fed_from": "TG",
    "section_type": "sectional",
    "length_m": 35,
    "method": "C",

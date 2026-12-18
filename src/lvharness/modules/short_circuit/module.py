@@ -27,6 +27,7 @@ class Results:
     factors: dict
     x_r_source: str
     sources: tuple
+    boards: tuple = ()  # fault level at the busbar of every board, when the incomers are known (CHG-034)
 
 
 class ShortCircuitModule(Module):
@@ -47,7 +48,37 @@ class ShortCircuitModule(Module):
         circuits = tuple(self._circuit(f, norm, un, c_max, c_min, t_min, x_r, requirements["supply.short_circuit_ka"], p.minimum_level_ka)
                          for f in requirements["feeders.sections"])
         factors = dict(c_max=c_max, c_min=c_min, min_temperature_c=t_min, x_r=x_r, tolerance_pct=p.tolerance_pct)
-        return Results(origin, circuits, factors, "project" if p.network_x_r else "norm", (norm.source(FACTORS), norm.source(LOOP)))
+        boards = self._boards(requirements.get("incomers.sections", ()), norm, un, (c_max, c_min, t_min, x_r),
+                              (requirements["supply.short_circuit_ka"], p.minimum_level_ka))
+        return Results(origin, circuits, factors, "project" if p.network_x_r else "norm", (norm.source(FACTORS), norm.source(LOOP)), boards)
+
+    @staticmethod
+    def _cable(f, norm, t_min):
+        """Resistance at service and at the minimum-fault temperature, and reactance, of one cable [ohm]."""
+        key = "alpha_copper" if f["material"] == "copper" else "alpha_aluminium"
+        alpha = norm.value(RULES, "conductor_resistance", key)
+        service = norm.value(RULES, "conductor_temperature_c", f["insulation"].lower())
+        r20 = f["r_ohm_km"] / (1.0 + alpha * (service - 20.0))
+        rc_max, xc = domain.cable_impedance(r20, f["x_ohm_km"], f["length_m"], f["parallel"])
+        rc_min, _ = domain.cable_impedance(domain.hot_resistance_ohm_km(r20, alpha, t_min), f["x_ohm_km"], f["length_m"], f["parallel"])
+        return rc_max, rc_min, xc
+
+    def _boards(self, incomers, norm, un, factors, levels_ka):
+        """Fault currents at the busbar of every board: the network and every incomer from the origin to the board."""
+        c_max, c_min, t_min, x_r = factors
+        by_board = {f["circuit"]: f for f in incomers}
+        rn_max, xn_max = domain.network_impedance(un, c_max, levels_ka[0] * 1000.0, x_r)
+        rn_min, xn_min = domain.network_impedance(un, c_min, levels_ka[1] * 1000.0, x_r)
+        rows = []
+        for board, f in by_board.items():
+            r_max, r_min, x, current = rn_max, rn_min, 0.0, f
+            while current:
+                rc_max, rc_min, xc = self._cable(current, norm, t_min)
+                r_max, r_min, x = r_max + rc_max, r_min + rc_min, x + xc
+                current = by_board.get(current.get("fed_from", ""))
+            rows.append(dict(board=board, fed_from=f.get("fed_from", ""), ik_max_a=domain.ik_a(un, c_max, r_max, xn_max + x),
+                             ik_min_a=domain.ik_a(un, c_min, r_min, xn_min + x)))
+        return tuple(rows)
 
     @staticmethod
     def _origin(p, requirements, norm, un, c_max, x_r):
@@ -63,12 +94,7 @@ class ShortCircuitModule(Module):
 
     @staticmethod
     def _circuit(f, norm, un, c_max, c_min, t_min, x_r, ik_max_ka, ik_min_ka):
-        key = "alpha_copper" if f["material"] == "copper" else "alpha_aluminium"
-        alpha = norm.value(RULES, "conductor_resistance", key)
-        service = norm.value(RULES, "conductor_temperature_c", f["insulation"].lower())
-        r20 = f["r_ohm_km"] / (1.0 + alpha * (service - 20.0))
-        rc_max, xc = domain.cable_impedance(r20, f["x_ohm_km"], f["length_m"], f["parallel"])
-        rc_min, _ = domain.cable_impedance(domain.hot_resistance_ohm_km(r20, alpha, t_min), f["x_ohm_km"], f["length_m"], f["parallel"])
+        rc_max, rc_min, xc = ShortCircuitModule._cable(f, norm, t_min)
         rn_max, xn_max = domain.network_impedance(un, c_max, ik_max_ka * 1000.0, x_r)
         rn_min, xn_min = domain.network_impedance(un, c_min, ik_min_ka * 1000.0, x_r)
         return dict(circuit=f["circuit"], section_mm2=f["section_mm2"], length_m=f["length_m"],
@@ -77,7 +103,8 @@ class ShortCircuitModule(Module):
 
     def outputs(self, p, r):
         return [Output("short_circuit.origin", dict(r.origin), "-", "calculated"),
-                Output("short_circuit.circuits", [dict(c) for c in r.circuits], "-", "calculated")]
+                Output("short_circuit.circuits", [dict(c) for c in r.circuits], "-", "calculated")] + \
+            ([Output("short_circuit.boards", [dict(b) for b in r.boards], "-", "calculated")] if r.boards else [])
 
     def markers(self, p, r):
         w = words()
@@ -97,7 +124,8 @@ class ShortCircuitModule(Module):
                 "NORM_TABLES": "; ".join(f"{s['title']} ({s['status']})" for s in r.sources)}
 
     def serialize(self, p, r):
-        return dict(origin=dict(r.origin), circuits=[dict(c) for c in r.circuits], factors=dict(r.factors), norm=list(r.sources))
+        boards = {"boards": [dict(b) for b in r.boards]} if r.boards else {}
+        return dict(origin=dict(r.origin), circuits=[dict(c) for c in r.circuits], factors=dict(r.factors), norm=list(r.sources), **boards)
 
     def warnings(self, p, r):
         return [] if r.origin["motors_negligible"] or not p.motors else ["the contribution of the motors is not negligible"]

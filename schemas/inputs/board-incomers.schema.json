@@ -16,6 +16,9 @@
      "d2_column": {
       "type": "string"
      },
+     "fed_from": {
+      "type": "string"
+     },
      "fed_together": {
       "type": "number"
      },
@@ -52,6 +55,7 @@
      "circuit",
      "conductor_class",
      "d2_column",
+     "fed_from",
      "fed_together",
      "grouped_circuits",
      "length_m",

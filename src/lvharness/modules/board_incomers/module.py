@@ -38,16 +38,18 @@ class BoardIncomersModule(Module):
         norm = NormTables.load()
         rows = []
         try:
-            for f, share in zip(p.incomers, p.shares):
+            for f, share, source in zip(p.incomers, p.shares, p.fed_from or ("",) * len(p.incomers)):
                 b = boards[f.circuit]
                 row = dict(id=b["id"], board=b["id"], kind="power", phases=3, ib_a=b["current_a"] / share, power_factor=b["power_factor"])
-                rows.append(feeder.size(norm, f, row, requirements["design.criteria"], requirements["design.conditions"], requirements["supply.system"]))
+                sized = feeder.size(norm, f, row, requirements["design.criteria"], requirements["design.conditions"], requirements["supply.system"])
+                rows.append({**sized, "fed_from": source})
         except (NormDataError, ValueError) as error:
             raise ParameterError(f"board-incomers: {error}") from error
         return Results(tuple(rows), tuple(norm.source(t) for t in SOURCES))
 
     def outputs(self, p, r):
-        keys = ("circuit", "ib_a", "length_m", "method", "section_mm2", "pe_mm2", "neutral_mm2", "iz_a", "material", "insulation", "parallel", "r_ohm_km", "x_ohm_km")
+        keys = ("circuit", "ib_a", "length_m", "method", "section_mm2", "pe_mm2", "neutral_mm2", "iz_a", "material", "insulation", "parallel", "r_ohm_km",
+                "x_ohm_km", "fed_from")
         return [Output("incomers.sections", [{k: f[k] for k in keys} for f in r.incomers], "-", "calculated")]
 
     def markers(self, p, r):

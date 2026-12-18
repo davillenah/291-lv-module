@@ -1,0 +1,24 @@
+{
+ "board": "Board", "name": "Name", "circuits": "Circuits", "calculation": "Calculation report", "summary": "Summary",
+ "files": {"calculation": "LV-MC-20_{board}_Calculation_Report.md", "summary": "LV-SP-02_{board}_Summary.md"},
+ "origin": "Origin of the installation",
+ "system": {"1": "Single-phase, L", "3": "Three-phase, 3L"},
+ "with_neutral": " + N",
+ "supply": {"1": "Single-phase", "3": "Three-phase"},
+ "devices": {"mcb": "Miniature circuit breaker", "mccb": "Moulded-case circuit breaker", "fusible_gg": "gG fuse"},
+ "curves": ["B", "C", "D", "K", "Z"],
+ "curve": "curve {curve}",
+ "residual": "residual current {ma} mA",
+ "no_residual": "no residual-current device",
+ "materials": {"copper": "Cu", "aluminium": "Al"},
+ "method": "method {method}",
+ "protection_reference": "LV-MC-06 Protection and Selectivity",
+ "no_observations": "No observations.",
+ "no_gaps": "The data received complete the documents of every board.",
+ "gaps": {
+  "incomer": "Board {board}: its incomer was not published (board-incomers module); the incomer and the source board are left blank.",
+  "fault": "Board {board}: the fault level at its busbar was not published (short-circuit with board-incomers); it is left blank.",
+  "busbar_drop": "Board {board}: the voltage drop at its busbar was not published (voltage-drop with board-incomers); the accumulated drop of its circuits counts the circuit only.",
+  "main": "Board {board}: the protection data has no device of the board itself; the main protection is left blank."
+ }
+}

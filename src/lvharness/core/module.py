@@ -5,6 +5,16 @@ The pipeline drives every module through the same steps (Template Method); a mod
 implements them. Domain code must not read or write files.
 """
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Document:
+    """One more document a module writes beside its report: from ``template-<template>.<language>.md`` of the module,
+    with its own markers, saved as ``file_name`` (for example one per board)."""
+    template: str
+    file_name: str
+    markers: dict
 
 
 class Module(ABC):
@@ -33,6 +43,10 @@ class Module(ABC):
     @abstractmethod
     def serialize(self, parameters, results):
         """JSON-serialisable calculation record."""
+
+    def documents(self, parameters, results):
+        """Optional documents written beside the report, each from its own template (a list of ``Document``)."""
+        return []
 
     def figures(self, parameters, results, directory):
         """Optionally write figures into ``directory`` and return their paths."""

@@ -31,3 +31,10 @@ A module may ship `installation.<language>.json`: for a dimension of the install
 clauses of each value, marked in the template as `@@CLAUSE_<NAME>@@`. `undeclared` names the option of a project that
 does not describe its installation; `fallback` the generic option used, and reported as open, for any other value.
 Clauses given in the project inputs replace them.
+
+## Loops and extra documents
+A line holding `@@<NAME>_LOOP_START@@ ... @@<NAME>_LOOP_END@@` is written once per row of the marker value
+`<NAME>_LOOP` (a list of mappings whose keys are the markers of the line); no rows removes the line. A module that
+writes more than its report (one document per board, ...) returns `core.module.Document` objects from `documents()`:
+each is rendered from `template-<name>.<language>.md` of the module and saved under `documents/` of its build, and a
+simulation or a publish puts them beside the report. See `modules/board_documents`.

@@ -10,5 +10,7 @@
     "en": ["03_Short_Circuit_and_Protection", "LV-MC-05_Short_Circuit"]
   },
   "requires": ["supply.system", "supply.short_circuit_ka", "supply.short_circuit_origin", "feeders.sections"],
-  "publishes": ["short_circuit.origin", "short_circuit.circuits"]
+  "optional": ["incomers.sections"],
+  "publishes": ["short_circuit.origin", "short_circuit.circuits", "short_circuit.boards"],
+  "may_omit": ["short_circuit.boards"]
 }

@@ -32,7 +32,8 @@
     "special-locations",
     "socket-outlets",
     "board-incomers",
-    "generator-fault-level"
+    "generator-fault-level",
+    "board-documents"
   ],
   "publish": {},
   "synthetic_data": true

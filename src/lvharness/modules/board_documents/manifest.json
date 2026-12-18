@@ -1,0 +1,15 @@
+{
+  "id": "board-documents",
+  "version": "1.0.0",
+  "title": "Board documents (BT-MC-20, BT-SP-02)",
+  "question": "What does every board carry, and with which incomer, protections and conductors, in one document per board?",
+  "entry_point": "lvharness.modules.board_documents.module:BoardDocumentsModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["04_Tableros", "BT-MC-20_Documentos_por_Tablero"],
+    "en": ["04_Boards", "LV-MC-20_Board_Documents"]
+  },
+  "requires": ["supply.system", "loads.boards", "loads.circuits", "feeders.sections", "protection.devices", "voltage_drop.circuits"],
+  "optional": ["incomers.sections", "short_circuit.boards", "voltage_drop.boards", "cables.schedule"],
+  "publishes": ["documents.boards"]
+}
