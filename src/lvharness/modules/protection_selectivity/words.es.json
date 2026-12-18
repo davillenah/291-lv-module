@@ -1,2 +1,3 @@
 {"dash": "–", "none": "ninguno", "device": "Dispositivo", "circuit": "Circuito", "type": "Tipo", "breaking": "Poder de corte", "overload": "Sobrecarga",
- "magnetic": "Disparo magnético", "thermal": "Solicitación térmica", "selectivity": "Selectividad", "yes": "cumple", "no": "no cumple", "total": "total", "partial": "parcial", "residual": "Diferencial requerido", "rcd_selectivity": "Selectividad diferencial", "instantaneous": "instantáneo"}
+ "magnetic": "Disparo magnético", "thermal": "Solicitación térmica", "selectivity": "Selectividad", "yes": "cumple", "no": "no cumple", "total": "total", "partial": "parcial", "residual": "Diferencial requerido", "rcd_selectivity": "Selectividad diferencial", "instantaneous": "instantáneo",
+ "no_incomers": "No hay acometidas de tableros en el estudio.", "incomer": "Acometida", "from": "Sale de", "trip": "Disparo", "source": "fuente", "unverified": "sin dispositivo declarado: no verificada"}

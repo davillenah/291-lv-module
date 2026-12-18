@@ -27,6 +27,7 @@ class Results:
     ratio_min: float
     sources: tuple
     rcd_chain: dict = None  # minimum sensitivity ratio and non-actuating time of type S (CHG-037)
+    origins: tuple = ()  # each board incomer against the device that protects it at its origin (CHG-041)
 
 
 class ProtectionSelectivityModule(Module):
@@ -34,15 +35,18 @@ class ProtectionSelectivityModule(Module):
         return parameters.parse(raw)
 
     def compute(self, p, requirements):
-        feeders = {f["circuit"]: f for f in requirements["feeders.sections"]}
-        ends = {c["circuit"]: c for c in requirements["short_circuit.circuits"]}
+        incomers = {f["circuit"]: f for f in requirements.get("incomers.sections") or ()}
+        feeders = {**{f["circuit"]: f for f in requirements["feeders.sections"]}, **incomers}  # a device may sit at the origin of an incomer
+        board_faults = {b["board"]: b for b in requirements.get("short_circuit.boards") or ()}
+        ends = {**{cid: {"ik_min_end_a": board_faults[f["board"]]["ik_min_a"]} for cid, f in incomers.items() if f["board"] in board_faults},
+                **{c["circuit"]: c for c in requirements["short_circuit.circuits"]}}
         ik_max = requirements["short_circuit.origin"]["ik_max_a"]
         norm = NormTables.load()
         skipped = set(requirements.get("feeders.unsized") or ())  # a feeder no section satisfies blocks in feeder-sizing; the rest of the study goes on without it (CHG-024)
         devices = [d for d in p.devices if d.circuit not in skipped]
         unknown = [d.circuit for d in devices if d.circuit and d.circuit not in feeders]
         if unknown:
-            raise ParameterError(f"protection-selectivity: the feeder sizing has no circuit {', '.join(unknown)}")
+            raise ParameterError(f"protection-selectivity: the feeder sizing (and the board incomers) has no circuit {', '.join(unknown)}")
         multiples = {r["curve"]: r for r in norm.rows(FACTORS, "magnetic_trip_multiples_of_in")}
         by_id = {d.id: d for d in p.devices}
         ratio = norm.value(FACTORS, "thermal_selectivity_ratio", "min_upstream_to_downstream_in")
@@ -50,7 +54,27 @@ class ProtectionSelectivityModule(Module):
         chain = dict(ratio=norm.value(FACTORS, RESIDUAL, "min_sensitivity_ratio"), s_ms=norm.value(FACTORS, RESIDUAL, "s_type_non_actuating_ms"))
         rows = tuple(self._rcd_chain(self._residual(self._device(d, by_id, feeders, ends, ik_max, multiples, norm, ratio), d, by_id, feeders, rules),
                                      d, by_id, chain) for d in devices)
-        return Results(rows, ratio, (norm.source(FACTORS),), chain)
+        origins = tuple(self._origin(f, devices, ends, multiples, norm) for f in incomers.values())
+        return Results(rows, ratio, (norm.source(FACTORS),), chain, origins)
+
+    @staticmethod
+    def _origin(f, devices, ends, multiples, norm):
+        """The device at the origin of a board incomer: its own (a device whose circuit is the incomer), else the main device of the
+        board it comes from; a plug-in unit without protection leaves the cable to that one. The cable is protected when the least
+        fault at its far end trips the device and the cable withstands the energy it lets through (771.19, CHG-041)."""
+        own = next((d for d in devices if d.circuit == f["circuit"]), None)
+        device = own or next((d for d in devices if f.get("fed_from") and d.board == f["fed_from"] and d.type != "rccb"), None)
+        row = dict(circuit=f["circuit"], board=f["board"], fed_from=f.get("fed_from") or "", device=device.id if device else "", own=bool(own))
+        if device is None or f["circuit"] not in ends:
+            return {**row, "verified": False, "ok": False}
+        curve = multiples.get(device.curve)
+        trip = device.trip_current_a or (curve["must_trip_at_or_below"] * device.in_a if curve else 0.0)
+        k = conductors.adiabatic_k(norm, f["insulation"], f["material"], f["section_mm2"])
+        row.update(verified=True, ik_min_end_a=ends[f["circuit"]]["ik_min_end_a"], trip_current_a=trip,
+                   magnetic_ok=bool(trip) and ends[f["circuit"]]["ik_min_end_a"] >= trip,
+                   thermal_ok=domain.thermal_ok(f["section_mm2"] * f["parallel"], k, device.let_through_i2t_a2s))
+        row["ok"] = row["magnetic_ok"] and row["thermal_ok"]
+        return row
 
     @staticmethod
     def _residual(row, d, by_id, feeders, rules):
@@ -106,7 +130,9 @@ class ProtectionSelectivityModule(Module):
             row["overload"] = domain.overload(f["ib_a"], d.in_a, f["iz_a"], k2, norm.value(FACTORS, CONVENTIONS, "max_i2_over_iz"))
             k = conductors.adiabatic_k(norm, f["insulation"], f["material"], f["section_mm2"])
             row["thermal_ok"] = domain.thermal_ok(f["section_mm2"] * f["parallel"], k, d.let_through_i2t_a2s)
-            row["magnetic_ok"] = bool(curve) and domain.magnetic_trip_ok(ends[d.circuit]["ik_min_end_a"], d.in_a, curve["must_trip_at_or_below"])
+            # a fuse has no curve: it declares the current that blows it in the required time (CHG-041)
+            if d.circuit in ends:
+                row["magnetic_ok"] = bool(row["trip_current_a"]) and ends[d.circuit]["ik_min_end_a"] >= row["trip_current_a"]
         up = cls._overcurrent_above(d, by_id)
         if up:
             up_curve = multiples.get(up.curve)
@@ -139,14 +165,20 @@ class ProtectionSelectivityModule(Module):
                         f"{_mark(w, d['thermal_ok']) if 'thermal_ok' in d else w['dash']} | {_selectivity(w, d)} | {_residual(w, d)} | {_rcd_chain(w, d)} |")
         failing = [d["id"] for d in r.devices if not d["complies"]]
         return {"DEVICE_TABLE": "\n".join(head), "FAILING": ", ".join(failing) or w["none"], "RATIO": compact(r.ratio_min),
-                "RCD_RATIO": compact(r.rcd_chain["ratio"]), "RCD_S_MS": compact(r.rcd_chain["s_ms"]),
+                "RCD_RATIO": compact(r.rcd_chain["ratio"]), "RCD_S_MS": compact(r.rcd_chain["s_ms"]), "ORIGIN_TABLE": _origins(w, r.origins),
                 "NORM_TABLES": "; ".join(f"{s['title']} ({s['status']})" for s in r.sources)}
 
     def serialize(self, p, r):
-        return dict(devices=[dict(d) for d in r.devices], thermal_ratio_min=r.ratio_min, rcd_chain=dict(r.rcd_chain), norm=list(r.sources))
+        return dict(devices=[dict(d) for d in r.devices], thermal_ratio_min=r.ratio_min, rcd_chain=dict(r.rcd_chain), norm=list(r.sources),
+                    origins=[dict(o) for o in r.origins])
 
     def blockers(self, p, r):
-        return [f"{d['id']}: protection check not satisfied" for d in r.devices if not d["complies"]]
+        return ([f"{d['id']}: protection check not satisfied" for d in r.devices if not d["complies"]]
+                + [f"{o['circuit']}: the incomer cable is not protected at its origin by {o['device']}" for o in r.origins if o["verified"] and not o["ok"]])
+
+    def warnings(self, p, r):
+        return [f"{o['circuit']}: no device at the origin of the incomer is declared, its short-circuit protection is not verified"
+                for o in r.origins if not o["verified"]]
 
 
 def _complies(row):
@@ -154,6 +186,20 @@ def _complies(row):
     if "selectivity" in row:
         checks.append(row["selectivity"]["thermal_ok"])
     return all(checks)
+
+
+def _origins(w, origins):
+    """The table of the incomers against the device at their origin, or a line when there is none."""
+    if not origins:
+        return w["no_incomers"]
+    rows = [f"| {w['incomer']} | {w['from']} | {w['device']} | Ik min [kA] | {w['trip']} [kA] | {w['magnetic']} | {w['thermal']} |", "|---|---|---|---|---|---|---|"]
+    for o in origins:
+        if not o["verified"]:
+            rows.append(f"| {o['circuit']} | {o['fed_from'] or w['source']} | {o['device'] or w['none']} | {w['dash']} | {w['dash']} | {w['unverified']} | {w['dash']} |")
+            continue
+        rows.append(f"| {o['circuit']} | {o['fed_from'] or w['source']} | {o['device']} | {compact(round(o['ik_min_end_a'] / 1000, 2))} | "
+                    f"{compact(round(o['trip_current_a'] / 1000, 2))} | {_mark(w, o['magnetic_ok'])} | {_mark(w, o['thermal_ok'])} |")
+    return "\n".join(rows)
 
 
 def _overload(w, d):

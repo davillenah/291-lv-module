@@ -23,6 +23,10 @@ Las corrientes de proyecto, las capacidades de corriente y las secciones provien
 
 Dispositivos que no cumplen alguna verificación: @@FAILING@@.
 
+Protección contra cortocircuito de cada acometida en su origen: el dispositivo propio de la acometida o, si en el origen hay una derivación sin protección, el general del tablero del que sale. La mínima corriente de falla en el extremo debe hacerlo disparar y el cable debe soportar la energía que deja pasar.
+
+@@ORIGIN_TABLE@@
+
 # Conclusiones
 
 Un dispositivo que no cumple impide emitir los documentos hasta que se adopte otra corriente asignada, otra curva u otro poder de corte. Los valores normativos permanecen pendientes de revisión.
