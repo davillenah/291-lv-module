@@ -1,0 +1,3 @@
+{"dash": "–", "none": "ninguno", "source": "Fuente", "kind": "Tipo", "boards": "Tableros asignados", "capacity": "Capacidad [A]",
+ "existing": "Carga existente Ib [A]", "use": "Uso", "ib_check": "Ib ≤ capacidad", "in_check": "ΣIn ≤ capacidad", "yes": "cumple", "no": "no cumple",
+ "unknown": "sin datos", "kinds": {"busway": "blindobarra", "board": "tablero existente", "transformer": "transformador", "other": "otra"}}

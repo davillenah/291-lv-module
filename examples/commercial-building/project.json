@@ -34,7 +34,8 @@
     "board-incomers",
     "generator-fault-level",
     "board-documents",
-    "technical-specification"
+    "technical-specification",
+    "source-allocation"
   ],
   "publish": {},
   "synthetic_data": true
