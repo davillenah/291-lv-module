@@ -48,6 +48,7 @@ class Criteria:
     raceway_fill_max_pct: float
     # residual-current device per load kind: {kind: {"sensitivity_ma", "type"}}; a kind left out is not checked (CHG-027)
     rcd_by_kind: dict = None
+    min_section_any_mm2: float = 0.0  # least section of every circuit the project sets (CHG-044); 0: none
 
 
 @dataclass(frozen=True)
@@ -111,7 +112,7 @@ def criteria(root):
                     _choice(reader, "conductor_material", MATERIALS), _choice(reader, "insulation", INSULATIONS),
                     reader.number("min_section_lighting_mm2", minimum=0.001), reader.number("min_section_sockets_mm2", minimum=0.001),
                     reader.number("rcd_sensitivity_ma", minimum=0.001), percent("board_spare_pct"), percent("raceway_fill_max_pct"),
-                    _rcd_by_kind(reader))
+                    _rcd_by_kind(reader), reader.number("min_section_any_mm2", minimum=0, default=0))
 
 
 def _rcd_by_kind(reader):

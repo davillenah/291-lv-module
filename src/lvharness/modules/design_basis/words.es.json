@@ -4,5 +4,6 @@
   "kinds": {"lighting": "iluminación", "sockets": "tomacorrientes", "power": "fuerza", "motor": "motores", "hvac": "climatización", "other": "otros"},
   "type": "tipo",
   "no_rcd_rules": "sin reglas por clase de carga (no se verifica el tipo de diferencial)",
-  "assumed": "supuesto, a confirmar por el suministrador"
+  "assumed": "supuesto, a confirmar por el suministrador",
+  "no_min_any": "no se fija (rigen la norma y los mínimos anteriores)"
 }

@@ -130,6 +130,9 @@
     },
     "vd_sectional_pct": {
      "type": "number"
+    },
+    "min_section_any_mm2": {
+     "type": "number"
     }
    },
    "required": [
