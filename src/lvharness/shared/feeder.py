@@ -78,8 +78,8 @@ def _segments(norm, feeder, conditions):
     if not feeder.route:
         return [dict(method=feeder.method, ambient_c=conditions["ambient_temp_c"], soil_c=conditions["soil_temp_c"],
                      rho=conditions["soil_resistivity_km_w"], circuits=feeder.grouped_circuits)]
-    methods = {r["segment_type"]: r["multicore_method"] for r in norm.rows(c.RULES, "route_segment_methods")}
-    return [dict(method=methods[seg.kind], ambient_c=seg.ambient_c if seg.ambient_c is not None else conditions["ambient_temp_c"],
+    rows = {r["segment_type"]: r for r in norm.rows(c.RULES, "route_segment_methods")}
+    return [dict(method=rows[seg.kind]["multicore_method"], air_item=rows[seg.kind].get("air_item"), ambient_c=seg.ambient_c if seg.ambient_c is not None else conditions["ambient_temp_c"],
                  soil_c=seg.soil_c if seg.soil_c is not None else conditions["soil_temp_c"],
                  rho=seg.rho_kmw if seg.rho_kmw is not None else conditions["soil_resistivity_km_w"], circuits=seg.circuits) for seg in feeder.route]
 
@@ -90,7 +90,7 @@ def _ampacity_model(norm, feeder, circuit, insulation, material, conditions):
     for seg in _segments(norm, feeder, conditions):
         table = c.ampacity_by_section(norm, seg["method"], insulation, material, loaded, feeder.d2_column or None)
         factors = c.correction_factors(norm, seg["method"], insulation, feeder.conductor_class, seg["ambient_c"], seg["soil_c"], seg["rho"],
-                                       seg["circuits"], circuit["phases"] == 3, feeder.spacing or None)
+                                       seg["circuits"], circuit["phases"] == 3, feeder.spacing or None, seg.get("air_item"))
         factors |= c.parallel_and_sun_factors(norm, feeder.parallel, feeder.parallel_layout, feeder.sun_exposed)
         per.append((table, factors, seg["method"]))
     sections = set.intersection(*(set(table) for table, _, _ in per))

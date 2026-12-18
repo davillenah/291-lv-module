@@ -8,7 +8,7 @@ from lvharness.shared.conductors import FILLED, PARALLEL_LAYOUTS
 SECTION_TYPES = ("main_line", "sectional", "final_lighting", "socket_outlets", "lighting_with_sockets", "special_use",
                  "specific_use", "specific_use_elv", "return_effect")
 MAX_SEGMENTS = 20
-SEGMENT_KINDS = ("tray_perforated", "tray_solid", "conduit_air", "chamber", "buried_direct", "buried_duct", "road_crossing")  # the method of each comes from the norm
+SEGMENT_KINDS = ("tray_perforated", "tray_ladder", "tray_solid", "conduit_air", "chamber", "buried_direct", "buried_duct", "road_crossing")  # the method of each comes from the norm
 PROTECTION_TYPES = ("mcb", "mccb", "fusible_gg")
 CLASSES = (2, 5)
 
