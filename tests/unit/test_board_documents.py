@@ -40,6 +40,8 @@ class NomenclatureTest(unittest.TestCase):
         self.assertEqual(domain.main_device("B2", devices, False)["id"], "Q1")
         self.assertEqual(domain.main_device("B1", devices, True)["id"], "Q0")
         self.assertIsNone(domain.main_device("B3", devices, False))
+        declared = devices + [{"id": "Q3", "circuit": "", "board": "B3", "upstream": "Q0"}]
+        self.assertEqual(domain.main_device("B3", declared, False)["id"], "Q3")
 
 
 class ExampleTest(unittest.TestCase):
@@ -52,6 +54,7 @@ class ExampleTest(unittest.TestCase):
             text = (pipeline.build / "board-documents" / "documents" / "BT-SP-02_TS1_Sintesis.md").read_text(encoding="utf-8")
             self.assertNotIn("@@", text)
             self.assertIn("| Tablero de origen | TG |", text)
+            self.assertIn("| Protección general | Interruptor en caja moldeada, 80 A, 36 kA |", text)
             values = {r.module_id: r.envelope.values() for r in reports}
             faults = {b["board"]: b for b in values["short-circuit"]["short_circuit.boards"]}
             drops = {b["board"]: b for b in values["voltage-drop"]["voltage_drop.boards"]}

@@ -20,6 +20,7 @@ class Device:
     rcd_ma: float  # 0: no residual-current device
     trip_current_a: float  # 0: derived from the curve
     upstream: str
+    board: str = ""  # the board this device protects as a whole (its main device), for a device with no circuit (CHG-036)
 
 
 @dataclass(frozen=True)
@@ -39,7 +40,14 @@ def _device(reader):
         raise ParameterError(f"{reader._where('trip_current_a')}: a fuse needs the current that blows it in the required time")
     return Device(reader.text("id"), reader.text("circuit", ""), kind, curve, reader.number("in_a", minimum=0.1),
                   reader.number("icu_ka", minimum=0.1), reader.number("let_through_i2t_a2s", minimum=0),
-                  reader.number("rcd_ma", minimum=0, default=0), trip, reader.text("upstream", ""))
+                  reader.number("rcd_ma", minimum=0, default=0), trip, reader.text("upstream", ""), _board(reader))
+
+
+def _board(reader):
+    board = reader.text("board", "")
+    if board and reader.text("circuit", ""):
+        raise ParameterError(f"{reader._where('board')}: only a device with no circuit is the main device of a board")
+    return board
 
 
 def parse(raw):

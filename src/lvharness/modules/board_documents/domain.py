@@ -28,7 +28,7 @@ def cable_spec(phases, section_mm2, neutral_mm2, pe_mm2, cores=1, parallel=1):
 def main_device(board, devices, origin):
     """The device that protects the whole board: the one of its incomer, or for the board at the origin the device
     with no circuit and nothing above it. None when the data has neither."""
-    own = [d for d in devices if d.get("circuit") == board]
+    own = [d for d in devices if d.get("board") == board] or [d for d in devices if d.get("circuit") == board]
     if own:
         return own[0]
     if origin:

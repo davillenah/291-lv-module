@@ -49,7 +49,7 @@ class ProtectionSelectivityModule(Module):
     def _device(d, by_id, feeders, ends, ik_max, multiples, norm, ratio):
         k2 = norm.value(FACTORS, CONVENTIONS, "k2_" + d.type)
         row = dict(id=d.id, circuit=d.circuit, type=d.type, curve=d.curve, in_a=d.in_a, icu_ka=d.icu_ka, rcd_ma=d.rcd_ma,
-                   upstream=d.upstream, i2_a=domain.conventional_current_a(d.in_a, k2),
+                   upstream=d.upstream, board=d.board, i2_a=domain.conventional_current_a(d.in_a, k2),
                    breaking_ok=domain.breaking_ok(d.icu_ka, ik_max))
         curve = multiples.get(d.curve)
         row["trip_current_a"] = d.trip_current_a or (curve["must_trip_at_or_below"] * d.in_a if curve else 0.0)

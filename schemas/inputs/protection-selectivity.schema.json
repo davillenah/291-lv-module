@@ -7,6 +7,9 @@
    "items": {
     "type": "object",
     "properties": {
+     "board": {
+      "type": "string"
+     },
      "circuit": {
       "type": "string"
      },
