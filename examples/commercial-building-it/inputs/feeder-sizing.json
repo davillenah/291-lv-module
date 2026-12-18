@@ -12,7 +12,8 @@
    "spacing": "",
    "d2_column": "",
    "third_harmonic_pct": 0,
-   "route": []
+   "route": [],
+   "sun_exposed": false
   },
   {
    "circuit": "TG-2",

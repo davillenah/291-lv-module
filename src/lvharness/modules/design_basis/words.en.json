@@ -3,5 +3,6 @@
   "material": {"copper": "copper", "aluminium": "aluminium"},
   "kinds": {"lighting": "lighting", "sockets": "sockets", "power": "power", "motor": "motors", "hvac": "HVAC", "other": "other"},
   "type": "type",
-  "no_rcd_rules": "no rules per load kind (the device type is not checked)"
+  "no_rcd_rules": "no rules per load kind (the device type is not checked)",
+  "assumed": "assumed, to be confirmed by the supplier"
 }

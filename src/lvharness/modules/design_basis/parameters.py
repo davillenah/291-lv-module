@@ -24,6 +24,7 @@ class Supply:
     earthing_system: str
     short_circuit_ka: float
     short_circuit_origin: str
+    short_circuit_assumed: bool = False  # the level is not known yet: the study uses the assumed one and cannot issue (CHG-023)
 
 
 @dataclass(frozen=True)
@@ -71,15 +72,26 @@ def _origin(reader, key):
     return value
 
 
+def _level(shortcut):
+    """``(level, assumed)``: the declared level, or, while the supplier has not given it (``level_ka: null``), the
+    ``assumed_level_ka`` the designer adopts so that the study can go on."""
+    if shortcut.raw("level_ka", None) is not None:
+        return shortcut.number("level_ka", minimum=0.001), False
+    if shortcut.raw("assumed_level_ka", None) is None:
+        raise ParameterError(f"{shortcut._where('level_ka')}: unknown level: give assumed_level_ka until the supplier declares it")
+    return shortcut.number("assumed_level_ka", minimum=0.001), True
+
+
 def supply(root):
     reader = root.section("supply")
     shortcut = reader.section("short_circuit")
     phases = reader.integer("phases")
     if phases not in PHASES:
         raise ParameterError(f"design-basis.supply.phases: use one of {', '.join(map(str, PHASES))}")
+    level, assumed = _level(shortcut)
     found = Supply(reader.number("nominal_voltage_v", minimum=1), reader.number("phase_voltage_v", minimum=1),
                    reader.number("frequency_hz", minimum=1), phases, _choice(reader, "earthing_system", EARTHING_SYSTEMS),
-                   shortcut.number("level_ka", minimum=0.001), _origin(shortcut, "origin"))
+                   level, _origin(shortcut, "origin"), assumed)
     if domain.phase_voltage_mismatch(found.nominal_voltage_v, found.phase_voltage_v, phases) > VOLTAGE_TOLERANCE:
         raise ParameterError("design-basis.supply: the phase voltage does not agree with the three-phase line voltage")
     return found

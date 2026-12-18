@@ -34,7 +34,7 @@ class CableListModule(Module):
 
     def compute(self, p, requirements):
         drops = {d["circuit"]: d for d in requirements["voltage_drop.circuits"]}
-        devices = {d["circuit"]: d for d in requirements["protection.devices"] if d["circuit"]}
+        devices = {d["circuit"]: d for d in requirements.get("protection.devices") or () if d["circuit"]}
         factor = 1.0 + p.allowance_pct / 100.0
         rows = []
         for f in requirements["feeders.sections"]:

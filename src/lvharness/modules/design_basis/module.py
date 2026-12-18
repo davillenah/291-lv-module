@@ -31,6 +31,11 @@ class DesignBasisModule(Module):
                 Output("design.conditions", asdict(results.conditions), "-", "input"),
                 Output("design.criteria", asdict(results.criteria), "-", "input")]
 
+    def blockers(self, p, results):
+        if results.supply.short_circuit_assumed:
+            return ["the short-circuit level at the origin is assumed: the supplier must declare it before issuing"]
+        return []
+
     def markers(self, p, results):
         w = words()
         s, c, k, who = results.supply, results.conditions, results.criteria, results.identity
@@ -38,7 +43,7 @@ class DesignBasisModule(Module):
             "CLIENT": who.get("client", w["dash"]), "SITE": who.get("site", w["dash"]), "LOCALITY": who.get("locality", w["dash"]),
             "NOMINAL_VOLTAGE": compact(s.nominal_voltage_v), "PHASE_VOLTAGE": compact(s.phase_voltage_v),
             "FREQUENCY": compact(s.frequency_hz), "PHASES": str(s.phases), "EARTHING_SYSTEM": s.earthing_system,
-            "SHORT_CIRCUIT": compact(s.short_circuit_ka), "SHORT_CIRCUIT_ORIGIN": s.short_circuit_origin,
+            "SHORT_CIRCUIT": compact(s.short_circuit_ka) + (f" ({w['assumed']})" if s.short_circuit_assumed else ""), "SHORT_CIRCUIT_ORIGIN": s.short_circuit_origin,
             "AMBIENT_TEMP": compact(c.ambient_temp_c), "SOIL_TEMP": compact(c.soil_temp_c),
             "SOIL_RESISTIVITY": compact(c.soil_resistivity_km_w),
             "VD_SECTIONAL": compact(k.vd_sectional_pct), "VD_LIGHTING_SOCKETS": compact(k.vd_lighting_sockets_pct),

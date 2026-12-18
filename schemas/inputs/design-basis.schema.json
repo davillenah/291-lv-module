@@ -188,9 +188,10 @@
     "short_circuit": {
      "type": "object",
      "properties": {
-      "level_ka": {
+      "assumed_level_ka": {
        "type": "number"
       },
+      "level_ka": {},
       "origin": {
        "type": "string"
       }

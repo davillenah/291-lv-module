@@ -9,6 +9,7 @@
     "es": ["02_Conductores", "BT-LC-01_Lista_de_Cables"],
     "en": ["02_Conductors", "LV-LC-01_Cable_Schedule"]
   },
-  "requires": ["feeders.sections", "voltage_drop.circuits", "protection.devices"],
+  "requires": ["feeders.sections", "voltage_drop.circuits"],
+  "optional": ["protection.devices"],
   "publishes": ["cables.schedule"]
 }

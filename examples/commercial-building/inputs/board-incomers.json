@@ -14,7 +14,8 @@
    "d2_column": "",
    "third_harmonic_pct": 0,
    "route": [],
-   "fed_together": 1
+   "fed_together": 1,
+   "sun_exposed": false
   },
   {
    "circuit": "TS1",
