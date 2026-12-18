@@ -9,6 +9,7 @@ from lvharness.core.formatting import compact
 from lvharness.core.module import Module
 from lvharness.core.storage import read_json
 from lvharness.modules.cable_list import parameters
+from lvharness.shared import designation
 
 
 def words():
@@ -16,9 +17,14 @@ def words():
 
 
 def conductors(feeder):
-    """Cores of a circuit: phases, neutral if it carries one, and the protective conductor."""
-    phases = 3 if feeder["phases"] == 3 else 1
-    return phases + (1 if feeder["neutral_mm2"] else 0) + 1
+    """Cores of the cable of a circuit: phases, neutral if it carries one, and the protective conductor unless it is separate."""
+    return designation.cores(feeder["phases"], feeder["neutral_mm2"], feeder.get("pe_separate", False))
+
+
+def cable_name(row):
+    """The designation of the cable, the same function as the documents of each board (CHG-045)."""
+    neutral = row["neutral_mm2"] if row["phases"] == 3 else row["section_mm2"]
+    return designation.cable_spec(row["phases"], row["section_mm2"], neutral, row["pe_mm2"], row["cores"], row["parallel"])
 
 
 @dataclass(frozen=True)
@@ -42,7 +48,8 @@ class CableListModule(Module):
                 raise ParameterError(f"cable-list: the voltage-drop report has no circuit {f['circuit']}")
             device = devices.get(f["circuit"])
             rows.append(dict(circuit=f["circuit"], board=f["board"], material=f["material"], insulation=f["insulation"], cores=conductors(f),
-                             section_mm2=f["section_mm2"], pe_mm2=f["pe_mm2"], neutral_mm2=f["neutral_mm2"], parallel=f["parallel"],
+                             section_mm2=f["section_mm2"], pe_mm2=f["pe_mm2"], neutral_mm2=f["neutral_mm2"], parallel=f["parallel"], phases=f["phases"],
+                             pe_separate=f.get("pe_separate", False),
                              length_m=f["length_m"], purchase_m=f["length_m"] * factor * f["parallel"] * conductors(f),
                              protection=(f"{device['type']} {device['curve']} {compact(device['in_a'])} A" if device else ""),
                              drop_pct=drops[f["circuit"]]["drop_pct"], ib_a=f["ib_a"]))
@@ -50,6 +57,9 @@ class CableListModule(Module):
         for r in rows:
             key = (r["material"], r["insulation"], r["section_mm2"])
             totals[key] = totals.get(key, 0.0) + r["purchase_m"] / r["cores"]
+            if r["pe_separate"] and r["pe_mm2"]:  # the separate protective conductor is a single-core cable of its own
+                pe = (r["material"], r["insulation"], r["pe_mm2"])
+                totals[pe] = totals.get(pe, 0.0) + r["purchase_m"] / r["cores"]
         order = sorted(totals, key=lambda k: (k[0], k[1], k[2]))
         return Results(tuple(rows), tuple(dict(material=k[0], insulation=k[1], section_mm2=k[2], length_m=totals[k]) for k in order), p.allowance_pct)
 
@@ -60,8 +70,8 @@ class CableListModule(Module):
         w = words()
         head = [f"| {w['circuit']} | {w['board']} | {w['cable']} | {w['length']} | {w['protection']} | Ib [A] | {w['drop']} |", "|---|---|---|---|---|---|---|"]
         for x in r.rows:
-            cable = f"{x['parallel']}× " if x["parallel"] > 1 else ""
-            cable += f"{x['cores']} × {compact(x['section_mm2'])} mm² {w['materials'][x['material']]} {x['insulation']}"
+            name = cable_name(x)
+            cable = f"{name.replace('.', ',') if language.decimal_comma() else name} mm² {w['materials'][x['material']]} {x['insulation']}"
             head.append(f"| {x['circuit']} | {x['board']} | {cable} | {compact(x['length_m'])} | {x['protection'] or w['dash']} | "
                         f"{compact(round(x['ib_a'], 1))} | {compact(round(x['drop_pct'], 2))} % |")
         totals = [f"| {w['material']} | {w['insulation']} | {w['section']} | {w['total_length']} |", "|---|---|---|---|"]

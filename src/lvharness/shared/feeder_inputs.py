@@ -41,6 +41,7 @@ class Feeder:
     route: tuple = ()
     parallel_layout: str = ""  # only with cables in parallel: how they are laid (771.12.3.13.1)
     sun_exposed: bool = False
+    pe_separate: bool = False  # the protective conductor runs as a separate single-core cable (CHG-045)
     spacing_diameters: float = 0.0  # clear spacing between the cables in air, in cable diameters (CHG-043); 0: touching
 
 
@@ -84,11 +85,12 @@ def read_feeder(reader):
         raise ParameterError(f"{reader._where('conductor_class')}: use one of {', '.join(map(str, CLASSES))}")
     parallel = reader.integer("parallel", minimum=1)
     layout = _choice(reader, "parallel_layout", PARALLEL_LAYOUTS) if parallel > 1 else ""
-    sun = reader.raw("sun_exposed", False)
-    if not isinstance(sun, bool):
-        raise ParameterError(f"{reader._where('sun_exposed')}: use true or false")
+    sun, pe_separate = (reader.raw(k, False) for k in ("sun_exposed", "pe_separate"))
+    for key, value in (("sun_exposed", sun), ("pe_separate", pe_separate)):
+        if not isinstance(value, bool):
+            raise ParameterError(f"{reader._where(key)}: use true or false")
     return Feeder(reader.text("circuit"), _choice(reader, "section_type", SECTION_TYPES), 0.0 if route else reader.number("length_m", minimum=0.1), method,
                   reader.integer("grouped_circuits", minimum=1), parallel, conductor_class, neutral,
                   protection, kind, reader.text("spacing", ""), reader.text("d2_column", ""),
-                  reader.number("third_harmonic_pct", minimum=0, maximum=100, default=0), route, layout, sun,
+                  reader.number("third_harmonic_pct", minimum=0, maximum=100, default=0), route, layout, sun, pe_separate,
                   reader.number("spacing_diameters", minimum=0, maximum=100, default=0))

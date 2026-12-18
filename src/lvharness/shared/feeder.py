@@ -65,7 +65,7 @@ def _size(norm, feeder, circuit, criteria, conditions, system):
     result = dict(circuit=feeder.circuit, section_type=feeder.section_type, board=circuit["board"], kind=circuit["kind"],
                   phases=circuit["phases"], ib_a=circuit["ib_a"], length_m=length, method=method,
                   section_mm2=section, iz_a=iz, base_ampacity_a=base, factors=factors, minimum_mm2=floor,
-                  minimum_set_by=setter, bound_by=bound, parallel=feeder.parallel, material=material, insulation=insulation,
+                  minimum_set_by=setter, bound_by=bound, parallel=feeder.parallel, material=material, insulation=insulation, pe_separate=feeder.pe_separate,
                   pe_mm2=c.protective_section_mm2(norm, section, series),
                   **_neutral_and_harmonics(norm, feeder, circuit, section, series, harmonics),
                   r_ohm_km=c.resistance_ohm_km(norm, material, insulation, section), x_ohm_km=x,
