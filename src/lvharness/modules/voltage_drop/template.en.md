@@ -8,7 +8,7 @@ The design currents, lengths and sections come from the load schedule and the fe
 
 # General calculation methodology
 
-The voltage drop is dU = k · Ib · L · (R · cos φ + X · sin φ), with k = √3 on three-phase circuits (referred to the line voltage) and k = 2 on single-phase ones (referred to the phase voltage). The resistance is taken at the service temperature of the insulation. The whole current is taken at the end of the circuit, which is conservative for distributed lighting.
+The voltage drop is dU = k · Ib · L · (R · cos φ + X · sin φ), with k = √3 on three-phase circuits (referred to the line voltage) and k = 2 on single-phase ones (referred to the phase voltage). The resistance is taken at the service temperature of the insulation. The whole current is taken at the end of the circuit, which is conservative for distributed lighting. A final circuit is checked with the drop accumulated from the origin: its own plus the drop accumulated at the busbar of its board by the incomers that feed it; a sectional line is checked on its own against its limit.
 
 # Calculation
 

@@ -25,3 +25,21 @@ def limit_pct(kind, section_type, criteria):
     if section_type in ("main_line", "sectional"):
         return criteria["vd_sectional_pct"]
     return criteria["vd_lighting_sockets_pct"]
+
+
+def busbar_drops(incomers, power_factors, system):
+    """Drop of the incomer of every board and accumulated from the origin to its busbar, in percent:
+    ``{board: (own_pct, accumulated_pct, fed_from)}``. The incomers chain through ``fed_from`` (empty: the origin)."""
+    own = {}
+    for f in incomers:
+        drop = drop_v(f["ib_a"], f["length_m"], f["r_ohm_km"], f["x_ohm_km"], power_factors.get(f["circuit"], 1.0), system["phases"], f["parallel"])
+        own[f["circuit"]] = drop_pct(drop, system["phases"], system["nominal_voltage_v"], system["phase_voltage_v"])
+    sources = {f["circuit"]: f.get("fed_from", "") for f in incomers}
+    result = {}
+    for board, pct in own.items():
+        total, current, seen = 0.0, board, set()
+        while current and current in own and current not in seen:
+            seen.add(current)
+            total, current = total + own[current], sources.get(current, "")
+        result[board] = (pct, total, sources[board])
+    return result

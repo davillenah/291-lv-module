@@ -37,6 +37,10 @@ def _size(norm, feeder, circuit, criteria, conditions, system):
     required = max(harmonics["design_a"], feeder.protection_in_a)
     floor, setter = minimum_section(norm, feeder, circuit["kind"], criteria)
     limit = voltage.limit_pct(circuit["kind"], feeder.section_type, criteria)
+    # a final circuit shares its limit with the drop already accumulated at the busbar of its board (CHG-035)
+    upstream = 0.0 if feeder.section_type in ("main_line", "sectional") else circuit.get("upstream_drop_pct", 0.0)
+    if upstream >= limit:
+        raise ValueError(f"{feeder.circuit}: the busbar of its board already drops {upstream:.2f} % of the {limit:g} % limit")
     x = c.reactance_ohm_km(norm)
 
     def carries(section):
@@ -45,7 +49,7 @@ def _size(norm, feeder, circuit, criteria, conditions, system):
     def keeps_drop(section):
         r = c.resistance_ohm_km(norm, material, insulation, section)
         drop = voltage.drop_v(circuit["ib_a"], length, r, x, circuit["power_factor"], circuit["phases"], feeder.parallel)
-        return voltage.drop_pct(drop, circuit["phases"], system["nominal_voltage_v"], system["phase_voltage_v"]) <= limit
+        return voltage.drop_pct(drop, circuit["phases"], system["nominal_voltage_v"], system["phase_voltage_v"]) <= limit - upstream
 
     usable = [s for s in sorted(model) if _has_resistance(norm, material, insulation, s)]
     firsts = {"ampacity": _first(usable, carries), "voltage drop": _first(usable, keeps_drop), "minimum": _first(usable, lambda s: s >= floor)}
@@ -63,7 +67,7 @@ def _size(norm, feeder, circuit, criteria, conditions, system):
                   pe_mm2=c.protective_section_mm2(norm, section, series),
                   **_neutral_and_harmonics(norm, feeder, circuit, section, series, harmonics),
                   r_ohm_km=c.resistance_ohm_km(norm, material, insulation, section), x_ohm_km=x,
-                  protection_in_a=feeder.protection_in_a, drop_limit_pct=limit)
+                  protection_in_a=feeder.protection_in_a, drop_limit_pct=limit, upstream_drop_pct=upstream)
     if feeder.protection_in_a:
         result["overload"] = _overload(norm, feeder, circuit["ib_a"], iz)
     return result
