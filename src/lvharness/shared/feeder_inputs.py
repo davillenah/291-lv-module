@@ -41,6 +41,7 @@ class Feeder:
     route: tuple = ()
     parallel_layout: str = ""  # only with cables in parallel: how they are laid (771.12.3.13.1)
     sun_exposed: bool = False
+    spacing_diameters: float = 0.0  # clear spacing between the cables in air, in cable diameters (CHG-043); 0: touching
 
 
 def _choice(reader, key, options, default=None):
@@ -89,4 +90,5 @@ def read_feeder(reader):
     return Feeder(reader.text("circuit"), _choice(reader, "section_type", SECTION_TYPES), 0.0 if route else reader.number("length_m", minimum=0.1), method,
                   reader.integer("grouped_circuits", minimum=1), parallel, conductor_class, neutral,
                   protection, kind, reader.text("spacing", ""), reader.text("d2_column", ""),
-                  reader.number("third_harmonic_pct", minimum=0, maximum=100, default=0), route, layout, sun)
+                  reader.number("third_harmonic_pct", minimum=0, maximum=100, default=0), route, layout, sun,
+                  reader.number("spacing_diameters", minimum=0, maximum=100, default=0))

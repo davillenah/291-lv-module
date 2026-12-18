@@ -98,6 +98,8 @@ def _crowded(norm, feeders):
     for f in feeders:
         legs = [(seg.kind, seg.circuits) for seg in f.route] if f.route else [(None, f.grouped_circuits)]
         rows = {r["segment_type"]: r for r in norm.rows(c.RULES, "route_segment_methods")} if f.route else {}
+        if c.spaced_apart(norm, f.method or "E", f.spacing_diameters):
+            continue
         if any(c.beyond_single_layer_table(norm, rows[kind]["multicore_method"] if kind else f.method, n, rows[kind].get("air_item") if kind else None)
                for kind, n in legs):
             found.append(f.circuit)

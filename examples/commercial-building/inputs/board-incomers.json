@@ -15,7 +15,8 @@
    "third_harmonic_pct": 0,
    "route": [],
    "fed_together": 1,
-   "sun_exposed": false
+   "sun_exposed": false,
+   "spacing_diameters": 0
   },
   {
    "circuit": "TS1",
