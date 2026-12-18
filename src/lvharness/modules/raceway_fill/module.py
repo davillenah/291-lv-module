@@ -32,9 +32,10 @@ class RacewayFillModule(Module):
     def compute(self, p, requirements):
         known = {f["circuit"] for f in requirements["feeders.sections"]}
         known |= set(requirements.get("feeders.unsized") or ())  # a feeder no section satisfies blocks in feeder-sizing; the rest of the study goes on with the declared cable (CHG-024)
+        known |= {f["circuit"] for f in requirements.get("incomers.sections") or ()}  # the incomers of the boards share the raceways (CHG-048)
         unknown = sorted({c.circuit for r in p.routes for c in r.cables} - known)
         if unknown:
-            raise ParameterError(f"raceway-fill: the feeder sizing has no circuit {', '.join(unknown)}")
+            raise ParameterError(f"raceway-fill: the feeder sizing (and the board incomers) has no circuit {', '.join(unknown)}")
         norm = NormTables.load()
         rules = {row["id"]: row for row in norm.rows(RULES, "rules")}
         fill_rule = rules["raceways.fill-max-conduits-no-tabulated"]["parameters"]["occupancy_max_pct"]

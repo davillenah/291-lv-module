@@ -10,6 +10,6 @@
     "en": ["02_Conductors", "LV-MC-08_Raceway_Fill"]
   },
   "requires": ["design.criteria", "feeders.sections"],
-  "optional": ["feeders.unsized"],
+  "optional": ["feeders.unsized", "incomers.sections"],
   "publishes": ["raceways.fill"]
 }
