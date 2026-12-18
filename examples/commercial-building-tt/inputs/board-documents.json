@@ -1,0 +1,31 @@
+{
+ "project": "Edificio comercial de ejemplo (datos ficticios)",
+ "standards": [
+  "AEA 90364-7-771: Reglamentación para la ejecución de instalaciones eléctricas en inmuebles",
+  "IEC 60364-5-52: Selección e instalación de canalizaciones",
+  "IEC 60909-0: Corrientes de cortocircuito en sistemas trifásicos de corriente alterna",
+  "IEC 60947-2: Interruptores automáticos de baja tensión",
+  "IEC 61439-1: Conjuntos de aparamenta de baja tensión"
+ ],
+ "cable_rated_voltage": "0,6/1 kV",
+ "boards": [
+  {
+   "id": "TG",
+   "busbar": "Barras de cobre 250 A, 25 kA 1 s (valor ficticio)",
+   "incomer_cores": 1,
+   "single_line": "DWG-SLD-TG-01",
+   "additional": "",
+   "observations": [
+    "Valores de barras a confirmar con el fabricante del tablero."
+   ]
+  },
+  {
+   "id": "TS1",
+   "busbar": "Barras de cobre 100 A, 10 kA 1 s (valor ficticio)",
+   "incomer_cores": 5,
+   "single_line": "DWG-SLD-TS1-01",
+   "additional": "",
+   "observations": []
+  }
+ ]
+}

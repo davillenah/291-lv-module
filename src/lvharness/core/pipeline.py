@@ -16,6 +16,7 @@ from lvharness.core.services import Services
 from lvharness.core.storage import read_json, read_text, write_json, write_text
 
 REPORT_FILE = "report.md"
+DOCUMENTS_FOLDER = "documents"  # extra documents of a module (one per board, ...), delivered beside its report
 RESULTS_FILE = "results.json"
 OUTPUTS_FILE = "outputs.json"
 EXCHANGE_FILE = "exchange.json"
@@ -251,6 +252,7 @@ class Pipeline:
         write_json(target / RESULTS_FILE, module.serialize(parameters, results))
         write_json(target / OUTPUTS_FILE, envelope.to_dict())
         self._write_assets(manifest, module, parameters, results, target / "assets")
+        invented += [m for m in self._write_documents(manifest, module, parameters, results, target / DOCUMENTS_FOLDER) if m not in invented]
         return RunReport(manifest.id, envelope, warnings=[*structure, *module.warnings(parameters, results)],
                          proposals=module.proposals(parameters, results),
                          blockers=[*invented, *self._open_matters(manifest, module, parameters, results, available),
@@ -276,6 +278,16 @@ class Pipeline:
             shutil.copytree(translated, directory, dirs_exist_ok=True)
         if self.draw_figures:
             module.figures(parameters, results, directory)
+
+    def _write_documents(self, manifest, module, parameters, results, directory):
+        """Render the extra documents of the module, each from its own template; returns what was invented in them."""
+        invented = []
+        for document in module.documents(parameters, results):
+            template = manifest.document_template(document.template, self.language, self.project.template_prefix)
+            text, marks = synthetic.mark(self.project, templating.render(read_text(template), document.markers), self.language)
+            write_text(directory / document.file_name, text)
+            invented += [m for m in marks if m not in invented]
+        return invented
 
     def _write_status(self, reports):
         """The set of documents is issuable only when no module reports an open matter."""

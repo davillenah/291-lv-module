@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_PROJECT = ROOT / "projects" / "reference-project"
 GOLDEN = ROOT / "tests" / "golden" / "files"
 GOLDEN_EN = ROOT / "tests" / "golden" / "files-en"
-MODULES = ("design-basis", "load-schedule", "transformer-sizing", "feeder-sizing", "voltage-drop", "short-circuit", "protection-selectivity", "earthing-arrangement", "raceway-fill", "standby-supply", "motor-circuits", "reactive-compensation", "board-thermal", "electrification", "transformer-fault-level", "fault-thermal", "project-summary", "cable-list", "equipment-list", "special-locations", "socket-outlets", "board-incomers", "generator-fault-level")  # modules of the reference project, in pipeline order
+MODULES = ("design-basis", "load-schedule", "transformer-sizing", "feeder-sizing", "voltage-drop", "short-circuit", "protection-selectivity", "earthing-arrangement", "raceway-fill", "standby-supply", "motor-circuits", "reactive-compensation", "board-thermal", "electrification", "transformer-fault-level", "fault-thermal", "project-summary", "cable-list", "equipment-list", "special-locations", "socket-outlets", "board-incomers", "generator-fault-level", "board-documents")  # modules of the reference project, in pipeline order
 
 
 def require_reference_project():

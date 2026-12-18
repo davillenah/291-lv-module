@@ -38,6 +38,15 @@ def _remove_stale(destination, manifest_path, current):
     manifest_path.write_text(json.dumps(sorted(current)), encoding="utf-8")
 
 
+def _documents(source, destination):
+    """The extra documents of a module (one per board, ...) go beside its report."""
+    written = []
+    for document in sorted(source.iterdir()) if source.is_dir() else ():
+        shutil.copyfile(document, destination / document.name)
+        written.append(destination / document.name)
+    return written
+
+
 def publish(project, module_id, build_directory, template, language=DEFAULT):
     """Copy report, record and figures to the paths listed under ``publish`` in project.json."""
     targets = project.publish.get(module_id)
@@ -52,6 +61,8 @@ def publish(project, module_id, build_directory, template, language=DEFAULT):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(build_directory / source_name, target)
             written.append(target)
+            if key == "report":
+                written += _documents(build_directory / "documents", target.parent)
     if "assets" in targets:
         destination = _target(project, targets["assets"], language)
         source = build_directory / "assets"

@@ -46,6 +46,16 @@ class Manifest:
             raise ManifestError(f"{self.id}: there is no {language!r} template")
         return path
 
+    def document_template(self, name, language, prefix=""):
+        """The template of an extra document of the module: ``template-<name>.<language>.md``, or the project's set."""
+        path = self.template.with_name(f"template-{name}.{language}.md")
+        chosen = path.with_name(prefix + path.name)
+        if prefix and chosen.is_file():
+            path = chosen
+        if not path.is_file():
+            raise ManifestError(f"{self.id}: there is no {language!r} template for the document {name!r}")
+        return path
+
     def create(self):
         """Instantiate the module class named ``package.module:Class``."""
         module_name, _, class_name = self.entry_point.partition(":")

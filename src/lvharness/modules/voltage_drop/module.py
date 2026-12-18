@@ -21,6 +21,7 @@ class Results:
     circuits: tuple
     worst_pct: float
     source: dict
+    boards: tuple = ()  # drop of every incomer and accumulated at every busbar, when the incomers are known (CHG-034)
 
 
 class VoltageDropModule(Module):
@@ -42,7 +43,25 @@ class VoltageDropModule(Module):
             if not row["complies"]:
                 row["needed_mm2"] = self._needed(f, pf, system, limit, norm)
             rows.append(row)
-        return Results(tuple(rows), max(r["drop_pct"] for r in rows), norm.source("771-19-voltage-drop-data"))
+        boards = self._boards(requirements.get("incomers.sections", ()), requirements.get("loads.boards", ()), system)
+        return Results(tuple(rows), max(r["drop_pct"] for r in rows), norm.source("771-19-voltage-drop-data"), boards)
+
+    @staticmethod
+    def _boards(incomers, boards, system):
+        """Drop of the incomer of every board and the drop accumulated from the origin to its busbar."""
+        factor = {b["id"]: b["power_factor"] for b in boards}
+        own = {}
+        for f in incomers:
+            drop = domain.drop_v(f["ib_a"], f["length_m"], f["r_ohm_km"], f["x_ohm_km"], factor.get(f["circuit"], 1.0), system["phases"], f["parallel"])
+            own[f["circuit"]] = domain.drop_pct(drop, system["phases"], system["nominal_voltage_v"], system["phase_voltage_v"])
+        sources = {f["circuit"]: f.get("fed_from", "") for f in incomers}
+        rows = []
+        for board, pct in own.items():
+            total, current = 0.0, board
+            while current:
+                total, current = total + own[current], sources.get(current, "")
+            rows.append(dict(board=board, fed_from=sources[board], drop_pct=pct, accumulated_pct=total))
+        return tuple(rows)
 
     @staticmethod
     def _needed(f, pf, system, limit, norm):
@@ -57,7 +76,8 @@ class VoltageDropModule(Module):
 
     def outputs(self, p, r):
         return [Output("voltage_drop.circuits", [dict(c) for c in r.circuits], "-", "calculated"),
-                Output("voltage_drop.worst_pct", r.worst_pct, "%", "calculated")]
+                Output("voltage_drop.worst_pct", r.worst_pct, "%", "calculated")] + \
+            ([Output("voltage_drop.boards", [dict(b) for b in r.boards], "-", "calculated")] if r.boards else [])
 
     def markers(self, p, r):
         w = words()
@@ -71,7 +91,8 @@ class VoltageDropModule(Module):
                 "NORM_TABLE": f"{r.source['title']} ({r.source['status']})"}
 
     def serialize(self, p, r):
-        return dict(circuits=[dict(c) for c in r.circuits], worst_pct=r.worst_pct, norm=r.source)
+        boards = {"boards": [dict(b) for b in r.boards]} if r.boards else {}
+        return dict(circuits=[dict(c) for c in r.circuits], worst_pct=r.worst_pct, norm=r.source, **boards)
 
     def blockers(self, p, r):
         return [f"{c['circuit']}: voltage drop {c['drop_pct']:.2f} % above {c['limit_pct']:g} %" for c in r.circuits if not c["complies"]]

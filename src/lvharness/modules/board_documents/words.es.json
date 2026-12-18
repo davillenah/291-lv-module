@@ -1,0 +1,24 @@
+{
+ "board": "Tablero", "name": "Nombre", "circuits": "Circuitos", "calculation": "Memoria de cálculo", "summary": "Síntesis",
+ "files": {"calculation": "BT-MC-20_{board}_Memoria_de_Calculo.md", "summary": "BT-SP-02_{board}_Sintesis.md"},
+ "origin": "Origen de la instalación",
+ "system": {"1": "Monofásico, F", "3": "Trifásico, 3F"},
+ "with_neutral": " + N",
+ "supply": {"1": "Monofásico", "3": "Trifásico"},
+ "devices": {"mcb": "Interruptor termomagnético", "mccb": "Interruptor en caja moldeada", "fusible_gg": "Fusible gG"},
+ "curves": ["B", "C", "D", "K", "Z"],
+ "curve": "curva {curve}",
+ "residual": "diferencial {ma} mA",
+ "no_residual": "sin diferencial",
+ "materials": {"copper": "Cu", "aluminium": "Al"},
+ "method": "método {method}",
+ "protection_reference": "BT-MC-06 Protecciones y Selectividad",
+ "no_observations": "Sin observaciones.",
+ "no_gaps": "Los datos recibidos completan los documentos de todos los tableros.",
+ "gaps": {
+  "incomer": "Tablero {board}: no se publicó su acometida (módulo board-incomers); quedan en blanco la acometida y el tablero de origen.",
+  "fault": "Tablero {board}: no se publicó el cortocircuito en barras (short-circuit con board-incomers); queda en blanco.",
+  "busbar_drop": "Tablero {board}: no se publicó la caída de tensión en barras (voltage-drop con board-incomers); la caída acumulada de sus circuitos cuenta solo el circuito.",
+  "main": "Tablero {board}: los datos de protecciones no tienen un aparato propio del tablero; la protección general queda en blanco."
+ }
+}
