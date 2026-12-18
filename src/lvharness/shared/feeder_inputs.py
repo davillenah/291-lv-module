@@ -10,6 +10,8 @@ SECTION_TYPES = ("main_line", "sectional", "final_lighting", "socket_outlets", "
 MAX_SEGMENTS = 20
 SEGMENT_KINDS = ("tray_perforated", "tray_ladder", "tray_solid", "conduit_air", "chamber", "buried_direct", "buried_duct", "road_crossing")  # the method of each comes from the norm
 PROTECTION_TYPES = ("mcb", "mccb", "fusible_gg")
+MATERIALS = ("copper", "aluminium")
+INSULATIONS = ("XLPE", "PVC")
 CLASSES = (2, 5)
 
 
@@ -42,7 +44,9 @@ class Feeder:
     parallel_layout: str = ""  # only with cables in parallel: how they are laid (771.12.3.13.1)
     sun_exposed: bool = False
     pe_separate: bool = False  # the protective conductor runs as a separate single-core cable (CHG-045)
-    spacing_diameters: float = 0.0  # clear spacing between the cables in air, in cable diameters (CHG-043); 0: touching
+    spacing_diameters: float = 0.0
+    material: str = ""  # conductor material of this feeder alone; empty: its group or the project one (CHG-038)
+    insulation: str = ""  # clear spacing between the cables in air, in cable diameters (CHG-043); 0: touching
 
 
 def _choice(reader, key, options, default=None):
@@ -93,4 +97,5 @@ def read_feeder(reader):
                   reader.integer("grouped_circuits", minimum=1), parallel, conductor_class, neutral,
                   protection, kind, reader.text("spacing", ""), reader.text("d2_column", ""),
                   reader.number("third_harmonic_pct", minimum=0, maximum=100, default=0), route, layout, sun, pe_separate,
-                  reader.number("spacing_diameters", minimum=0, maximum=100, default=0))
+                  reader.number("spacing_diameters", minimum=0, maximum=100, default=0),
+                  _choice(reader, "material", ("", *MATERIALS), ""), _choice(reader, "insulation", ("", *INSULATIONS), ""))

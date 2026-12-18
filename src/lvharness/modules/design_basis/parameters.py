@@ -48,6 +48,7 @@ class Criteria:
     raceway_fill_max_pct: float
     # residual-current device per load kind: {kind: {"sensitivity_ma", "type"}}; a kind left out is not checked (CHG-027)
     rcd_by_kind: dict = None
+    cable_by_group: dict = None  # material and insulation of a group of cables: the incomers or a kind of load (CHG-038)
     min_section_any_mm2: float = 0.0  # least section of every circuit the project sets (CHG-044); 0: none
 
 
@@ -112,7 +113,7 @@ def criteria(root):
                     _choice(reader, "conductor_material", MATERIALS), _choice(reader, "insulation", INSULATIONS),
                     reader.number("min_section_lighting_mm2", minimum=0.001), reader.number("min_section_sockets_mm2", minimum=0.001),
                     reader.number("rcd_sensitivity_ma", minimum=0.001), percent("board_spare_pct"), percent("raceway_fill_max_pct"),
-                    _rcd_by_kind(reader), reader.number("min_section_any_mm2", minimum=0, default=0))
+                    _rcd_by_kind(reader), _cable_by_group(reader), reader.number("min_section_any_mm2", minimum=0, default=0))
 
 
 def _rcd_by_kind(reader):
@@ -124,6 +125,20 @@ def _rcd_by_kind(reader):
     for kind, item in raw.items():
         rule = ParameterReader(item, reader._where(f"rcd_by_kind.{kind}"))
         rules[kind] = {"sensitivity_ma": rule.number("sensitivity_ma", minimum=1), "type": _choice(rule, "type", RCD_TYPES)}
+    return rules
+
+
+def _cable_by_group(reader):
+    """Material and insulation of the incomers or of a kind of load, where they differ from the project ones."""
+    raw = reader.raw("cable_by_group", {})
+    groups = ("incomer", *LOAD_KINDS)
+    if not isinstance(raw, dict) or set(raw) - set(groups):
+        raise ParameterError(f"{reader._where('cable_by_group')}: an object whose keys are {', '.join(groups)}")
+    rules = {}
+    for group, item in raw.items():
+        rule = ParameterReader(item, reader._where(f"cable_by_group.{group}"))
+        rules[group] = {k: _choice(rule, k, options) for k, options in (("conductor_material", MATERIALS), ("insulation", INSULATIONS))
+                        if rule.raw(k, None) is not None}
     return rules
 
 

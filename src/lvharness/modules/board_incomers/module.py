@@ -41,7 +41,8 @@ class BoardIncomersModule(Module):
             for f, share, source in zip(p.incomers, p.shares, p.fed_from or ("",) * len(p.incomers)):
                 b = boards[f.circuit]
                 row = dict(id=b["id"], board=b["id"], kind="power", phases=3, ib_a=b["current_a"] / share, power_factor=b["power_factor"])
-                sized = feeder.size(norm, f, row, requirements["design.criteria"], requirements["design.conditions"], requirements["supply.system"])
+                sized = feeder.size(norm, f, row, requirements["design.criteria"], requirements["design.conditions"], requirements["supply.system"],
+                                   "incomer")
                 rows.append({**sized, "fed_from": source, "drop_pct": self._drop(sized, row, requirements["supply.system"])})
         except (NormDataError, ValueError) as error:
             raise ParameterError(f"board-incomers: {error}") from error
