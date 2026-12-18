@@ -44,6 +44,7 @@ La presente memoria fija las bases de diseño de la instalación eléctrica de b
 | Aislación | @@INSULATION@@ |
 | Sección mínima en iluminación | @@MIN_SECTION_LIGHTING@@ mm² |
 | Sección mínima en tomacorrientes | @@MIN_SECTION_SOCKETS@@ mm² |
+| Sección mínima de proyecto en todo circuito | @@MIN_SECTION_ANY@@ |
 | Sensibilidad del diferencial | @@RCD_SENSITIVITY@@ mA |
 | Diferencial por clase de carga | @@RCD_BY_KIND@@ |
 | Reserva en tableros | @@BOARD_SPARE@@ % |

@@ -4,5 +4,6 @@
   "kinds": {"lighting": "lighting", "sockets": "sockets", "power": "power", "motor": "motors", "hvac": "HVAC", "other": "other"},
   "type": "type",
   "no_rcd_rules": "no rules per load kind (the device type is not checked)",
-  "assumed": "assumed, to be confirmed by the supplier"
+  "assumed": "assumed, to be confirmed by the supplier",
+  "no_min_any": "not set (the standard and the minimums above apply)"
 }

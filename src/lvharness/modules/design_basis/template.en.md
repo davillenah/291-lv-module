@@ -44,6 +44,7 @@ This memo sets the design basis of the low-voltage electrical installation: the 
 | Insulation | @@INSULATION@@ |
 | Minimum section in lighting | @@MIN_SECTION_LIGHTING@@ mm² |
 | Minimum section in sockets | @@MIN_SECTION_SOCKETS@@ mm² |
+| Project minimum section of every circuit | @@MIN_SECTION_ANY@@ |
 | Residual current device sensitivity | @@RCD_SENSITIVITY@@ mA |
 | Residual current device per load kind | @@RCD_BY_KIND@@ |
 | Spare capacity in boards | @@BOARD_SPARE@@ % |

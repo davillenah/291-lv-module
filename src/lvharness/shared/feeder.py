@@ -10,6 +10,8 @@ def minimum_section(norm, feeder, kind, criteria):
         candidates["project"] = criteria["min_section_lighting_mm2"]
     elif kind == "sockets":
         candidates["project"] = criteria["min_section_sockets_mm2"]
+    if criteria.get("min_section_any_mm2"):  # a least section for every circuit set by the project (CHG-044)
+        candidates["project"] = max(candidates.get("project", 0), criteria["min_section_any_mm2"])
     if criteria["conductor_material"] == "aluminium":
         candidates["aluminium"] = c.aluminium_minimum_mm2(norm)
     setter = max(candidates, key=candidates.get)
