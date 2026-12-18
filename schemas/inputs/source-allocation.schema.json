@@ -1,0 +1,61 @@
+{
+ "title": "Inputs of source-allocation",
+ "type": "object",
+ "properties": {
+  "allocation": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "board": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "board",
+     "source"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "capacity_a": {
+      "type": "number"
+     },
+     "existing_ib_a": {
+      "type": "number"
+     },
+     "existing_in_a": {
+      "type": "number"
+     },
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "capacity_a",
+     "existing_ib_a",
+     "existing_in_a",
+     "id",
+     "kind"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "allocation",
+  "sources"
+ ],
+ "additionalProperties": false
+}

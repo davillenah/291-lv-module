@@ -1,0 +1,15 @@
+{
+  "id": "source-allocation",
+  "version": "1.0.0",
+  "title": "Allocation of boards to sources (BT-MC-21)",
+  "question": "Does each supply source (busway, existing board, transformer) carry the boards allocated to it, with the load already connected?",
+  "entry_point": "lvharness.modules.source_allocation.module:SourceAllocationModule",
+  "template": "template.es.md",
+  "delivery": {
+    "es": ["01_Cargas_y_Suministro", "BT-MC-21_Asignacion_de_Fuentes"],
+    "en": ["01_Loads_and_Supply", "LV-MC-21_Source_Allocation"]
+  },
+  "requires": ["loads.boards"],
+  "optional": ["protection.devices"],
+  "publishes": ["sources.allocation"]
+}

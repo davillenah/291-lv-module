@@ -1,0 +1,3 @@
+{"dash": "–", "none": "none", "source": "Source", "kind": "Kind", "boards": "Boards allocated", "capacity": "Capacity [A]",
+ "existing": "Existing load Ib [A]", "use": "Use", "ib_check": "Ib ≤ capacity", "in_check": "ΣIn ≤ capacity", "yes": "complies", "no": "does not comply",
+ "unknown": "no data", "kinds": {"busway": "busway", "board": "existing board", "transformer": "transformer", "other": "other"}}

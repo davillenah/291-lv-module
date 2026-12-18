@@ -1,0 +1,8 @@
+{
+ "sources": [
+  {"id": "BUS-1", "kind": "busway", "capacity_a": 250, "existing_ib_a": 120, "existing_in_a": 160}
+ ],
+ "allocation": [
+  {"board": "TG", "source": "BUS-1"}
+ ]
+}
