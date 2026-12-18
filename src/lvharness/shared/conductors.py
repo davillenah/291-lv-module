@@ -98,7 +98,7 @@ def _grouped(norm, table, circuits, spacing):
 SINGLE_LAYER_ITEMS = ("2", "3", "4", "5")  # items of Table 771.16.IV laid in one layer
 
 
-def beyond_single_layer_table(norm, method, circuits):
+def beyond_single_layer_table(norm, method, circuits, air_item=None):
     """True when ``circuits`` exceed the last count tabulated for a single-layer arrangement: the factor holds, but the
     tray must take every cable in one layer, or be split."""
     if circuits <= 1 or method == "G":
@@ -106,11 +106,11 @@ def beyond_single_layer_table(norm, method, circuits):
     spec = _rule(norm, "grouping_by_method", method)
     if spec["buried_table"] or (spec["conduit_up_to_circuits"] and circuits <= spec["conduit_up_to_circuits"]):
         return False
-    row = next(r for r in norm.grid("771-16-IV-grouping-air", "grouping")["rows"] if r[0] == spec["air_item"])
+    row = next(r for r in norm.grid("771-16-IV-grouping-air", "grouping")["rows"] if r[0] == (air_item or spec["air_item"]))
     return row[0] in SINGLE_LAYER_ITEMS and circuits > row[3][-1]
 
 
-def grouping_factor(norm, method, circuits, three_phase, spacing=None):
+def grouping_factor(norm, method, circuits, three_phase, spacing=None, air_item=None):
     """Reduction factor for ``circuits`` circuits grouped on one route. Another number than the tabulated is rejected."""
     if circuits <= 1 or method == "G":
         return 1.0
@@ -124,7 +124,8 @@ def grouping_factor(norm, method, circuits, three_phase, spacing=None):
         if row is None:
             raise NormDataError(f"771.16.II.b: {label} circuits are not tabulated")
         return row[2]
-    row = next(r for r in norm.grid("771-16-IV-grouping-air", "grouping")["rows"] if r[0] == spec["air_item"])
+    # a segment kind may group by another item than its method: a ladder tray is item 5 (CHG-039)
+    row = next(r for r in norm.grid("771-16-IV-grouping-air", "grouping")["rows"] if r[0] == (air_item or spec["air_item"]))
     if circuits > row[3][-1] and row[0] in SINGLE_LAYER_ITEMS:
         return row[4][-1]  # note of Table 771.16.IV: past nine circuits in one layer no further reduction is required (CHG-024)
     if circuits not in row[3]:
@@ -136,11 +137,11 @@ def class_5_factor(norm):
     return norm.value(RULES, "class_5_factor", "factor")
 
 
-def correction_factors(norm, method, insulation, conductor_class, ambient_c, soil_c, resistivity, circuits, three_phase, spacing=None):
+def correction_factors(norm, method, insulation, conductor_class, ambient_c, soil_c, resistivity, circuits, three_phase, spacing=None, air_item=None):
     buried = method in BURIED
     return {"class": class_5_factor(norm) if conductor_class == 5 else 1.0,
             "temperature": 1.0 if buried else ambient_factor(norm, insulation, ambient_c),
-            "grouping": grouping_factor(norm, method, circuits, three_phase, spacing),
+            "grouping": grouping_factor(norm, method, circuits, three_phase, spacing, air_item),
             "soil": soil_temperature_factor(norm, insulation, soil_c) * resistivity_factor(norm, method, resistivity) if buried else 1.0}
 
 

@@ -97,8 +97,9 @@ def _crowded(norm, feeders):
     found = []
     for f in feeders:
         legs = [(seg.kind, seg.circuits) for seg in f.route] if f.route else [(None, f.grouped_circuits)]
-        methods = {r["segment_type"]: r["multicore_method"] for r in norm.rows(c.RULES, "route_segment_methods")} if f.route else {}
-        if any(c.beyond_single_layer_table(norm, methods.get(kind, f.method), n) for kind, n in legs):
+        rows = {r["segment_type"]: r for r in norm.rows(c.RULES, "route_segment_methods")} if f.route else {}
+        if any(c.beyond_single_layer_table(norm, rows[kind]["multicore_method"] if kind else f.method, n, rows[kind].get("air_item") if kind else None)
+               for kind, n in legs):
             found.append(f.circuit)
     return tuple(found)
 

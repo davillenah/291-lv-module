@@ -217,43 +217,57 @@
    "columns": [
     "segment_type",
     "multicore_method",
-    "single_core_method"
+    "single_core_method",
+    "air_item"
    ],
    "rows": [
     [
      "tray_perforated",
      "E",
-     "F"
+     "F",
+     null
+    ],
+    [
+     "tray_ladder",
+     "E",
+     "F",
+     "5"
     ],
     [
      "tray_solid",
      "C",
-     "C"
+     "C",
+     null
     ],
     [
      "conduit_air",
      "B2",
-     "B1"
+     "B1",
+     null
     ],
     [
      "chamber",
      "E",
-     "F"
+     "F",
+     null
     ],
     [
      "buried_direct",
      "D2",
-     "D2"
+     "D2",
+     null
     ],
     [
      "buried_duct",
      "D1",
-     "D1"
+     "D1",
+     null
     ],
     [
      "road_crossing",
      "D1",
-     "D1"
+     "D1",
+     null
     ]
    ]
   },
@@ -307,6 +321,7 @@
  "notes": [
   "Table by method: the placeholder {n} in a column name is replaced by the number of loaded conductors. Methods not listed use the row named default.",
   "Aluminium resistance table source: IEC 60228.",
-  "The page was not recorded by the source project: find it from the clause in the standard."
+  "The page was not recorded by the source project: find it from the clause in the standard.",
+  "route_segment_methods.air_item: the item of Table 771.16.IV a segment kind groups by when it is not the one of its method (a ladder tray is item 5, a perforated tray item 4; CHG-039)."
  ]
 }
