@@ -8,7 +8,7 @@ Las corrientes de proyecto, las longitudes y las secciones provienen de las memo
 
 # Metodología general de cálculo
 
-La caída de tensión es ΔU = k · Ib · L · (R · cos φ + X · sen φ), con k = √3 en circuitos trifásicos (referida a la tensión de línea) y k = 2 en monofásicos (referida a la tensión de fase). La resistencia se toma a la temperatura de servicio de la aislación. Toda la corriente se considera al final del circuito, lo que es conservador para la iluminación distribuida.
+La caída de tensión es ΔU = k · Ib · L · (R · cos φ + X · sen φ), con k = √3 en circuitos trifásicos (referida a la tensión de línea) y k = 2 en monofásicos (referida a la tensión de fase). La resistencia se toma a la temperatura de servicio de la aislación. Toda la corriente se considera al final del circuito, lo que es conservador para la iluminación distribuida. Un circuito terminal se verifica con la caída acumulada desde el origen: la de su circuito más la acumulada en las barras de su tablero por las acometidas que lo alimentan; una línea seccional se verifica sola contra su límite.
 
 # Desarrollo del cálculo
 

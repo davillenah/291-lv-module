@@ -10,6 +10,7 @@ from lvharness.core.module import Module
 from lvharness.core.storage import read_json
 from lvharness.knowledge.norm import NormTables
 from lvharness.modules.feeder_sizing import domain, parameters
+from lvharness.shared import voltage
 from lvharness.shared.conductors import NormDataError
 
 SOURCES = ("771-16-I-admissible-current", "771-16-III-admissible-current", "771-13-minimum-sections", "771-18-disconnection-times")
@@ -36,9 +37,12 @@ class FeederSizingModule(Module):
         if unknown:
             raise ParameterError(f"feeder-sizing: the load schedule has no circuit {', '.join(unknown)}")
         norm = NormTables.load()
+        busbar = voltage.busbar_drops(requirements.get("incomers.sections", ()),
+                                      {b["id"]: b["power_factor"] for b in requirements.get("loads.boards", ())}, requirements["supply.system"])
+        upstream = {cid: busbar[c["board"]][1] for cid, c in circuits.items() if c["board"] in busbar}
         try:
-            feeders = tuple(domain.size(norm, f, circuits[f.circuit], requirements["design.criteria"], requirements["design.conditions"], requirements["supply.system"])
-                            for f in p.feeders)
+            feeders = tuple(domain.size(norm, f, {**circuits[f.circuit], "upstream_drop_pct": upstream.get(f.circuit, 0.0)}, requirements["design.criteria"],
+                                        requirements["design.conditions"], requirements["supply.system"]) for f in p.feeders)
         except (NormDataError, ValueError) as error:
             raise ParameterError(f"feeder-sizing: {error}") from error
         unsized = tuple(sorted(set(circuits) - {f.circuit for f in p.feeders}))
