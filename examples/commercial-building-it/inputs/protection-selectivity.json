@@ -9,7 +9,8 @@
    "icu_ka": 36,
    "let_through_i2t_a2s": 400000,
    "upstream": "",
-   "rcd_ma": 300
+   "rcd_ma": 300,
+   "board": "TG"
   },
   {
    "id": "Q-TG-1",
@@ -56,6 +57,18 @@
    "rcd_ma": 30
   },
   {
+   "id": "Q-TS1",
+   "circuit": "",
+   "board": "TS1",
+   "type": "mccb",
+   "curve": "MCCB",
+   "in_a": 80,
+   "icu_ka": 36,
+   "let_through_i2t_a2s": 400000,
+   "upstream": "Q-MAIN",
+   "rcd_ma": 0
+  },
+  {
    "id": "Q-TS1-1",
    "circuit": "TS1-1",
    "type": "mcb",
@@ -63,7 +76,7 @@
    "in_a": 16,
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
-   "upstream": "Q-MAIN",
+   "upstream": "Q-TS1",
    "rcd_ma": 30
   },
   {
@@ -74,7 +87,7 @@
    "in_a": 32,
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
-   "upstream": "Q-MAIN",
+   "upstream": "Q-TS1",
    "rcd_ma": 30
   },
   {
@@ -85,7 +98,7 @@
    "in_a": 40,
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
-   "upstream": "Q-MAIN",
+   "upstream": "Q-TS1",
    "rcd_ma": 30
   },
   {
@@ -107,7 +120,7 @@
    "in_a": 20,
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
-   "upstream": "Q-MAIN",
+   "upstream": "Q-TS1",
    "rcd_ma": 30
   },
   {
@@ -118,7 +131,7 @@
    "in_a": 25,
    "icu_ka": 30,
    "let_through_i2t_a2s": 40000,
-   "upstream": "Q-MAIN",
+   "upstream": "Q-TS1",
    "rcd_ma": 30
   }
  ]
