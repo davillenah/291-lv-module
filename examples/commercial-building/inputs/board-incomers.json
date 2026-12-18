@@ -16,7 +16,8 @@
    "route": [],
    "fed_together": 1,
    "sun_exposed": false,
-   "spacing_diameters": 0
+   "spacing_diameters": 0,
+   "pe_separate": false
   },
   {
    "circuit": "TS1",

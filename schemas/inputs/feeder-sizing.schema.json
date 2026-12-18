@@ -31,6 +31,9 @@
      "parallel": {
       "type": "number"
      },
+     "pe_separate": {
+      "type": "boolean"
+     },
      "protection_in_a": {
       "type": "number"
      },

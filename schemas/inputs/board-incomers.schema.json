@@ -37,6 +37,9 @@
      "parallel": {
       "type": "number"
      },
+     "pe_separate": {
+      "type": "boolean"
+     },
      "route": {
       "type": "array"
      },

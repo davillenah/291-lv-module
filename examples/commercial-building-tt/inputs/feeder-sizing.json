@@ -14,7 +14,8 @@
    "third_harmonic_pct": 0,
    "route": [],
    "sun_exposed": false,
-   "spacing_diameters": 0
+   "spacing_diameters": 0,
+   "pe_separate": false
   },
   {
    "circuit": "TG-2",
