@@ -1,6 +1,6 @@
 # Introduction
 
-This schedule details, circuit by circuit, the cable adopted, its length, the protection that guards it and the voltage drop, and totals the conductors to supply by section.
+This schedule details, cable by cable (the incomers of the boards from their origin, then the circuits of each board), the cable adopted, its origin, destination and route, its length, the protection that guards it and the voltage drop, and totals the conductors to supply by section.
 
 # Design data
 
@@ -8,7 +8,7 @@ The sections come from the feeder sizing, the drops from the voltage-drop check 
 
 # General calculation methodology
 
-Nothing is calculated: what was sized is put in order. The length to supply of a circuit is its length, plus the allowance, times the number of conductors (phases, neutral and protective) and the parallel cables. The protective conductor and the neutral are counted with the phase section.
+Nothing is calculated: what was sized is put in order. The length to supply of a cable is its length, plus the allowance, times the parallel cables. Each cable is designated as in the documents of each board; the protective conductor runs inside the cable or, when the feeder says so, as a separate single-core cable, totalled with its own section.
 
 # Calculation
 

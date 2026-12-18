@@ -1,6 +1,6 @@
 # Introducción
 
-La presente lista detalla, circuito por circuito, el cable adoptado, su longitud, la protección que lo resguarda y la caída de tensión, y totaliza los conductores a proveer por sección.
+La presente lista detalla, cable por cable (las acometidas de los tableros desde su origen y luego los circuitos de cada tablero), el cable adoptado, su origen, destino y recorrido, su longitud, la protección que lo resguarda y la caída de tensión, y totaliza los conductores a proveer por sección.
 
 # Datos de diseño
 
@@ -8,7 +8,7 @@ Las secciones provienen del dimensionamiento de conductores, las caídas de la v
 
 # Metodología general de cálculo
 
-No se calcula: se ordena lo dimensionado. La longitud a proveer de un circuito es su longitud, más el margen indicado, por la cantidad de conductores (fases, neutro y protección) y por los cables en paralelo. El conductor de protección y el neutro se cuentan con la sección de fase.
+No se calcula: se ordena lo dimensionado. La longitud a proveer de un cable es su longitud, más el margen indicado, por los cables en paralelo. Cada cable se designa como en los documentos de cada tablero; el conductor de protección va dentro del cable o, cuando el alimentador lo declara, como un cable unipolar aparte, que se totaliza con su propia sección.
 
 # Desarrollo del cálculo
 

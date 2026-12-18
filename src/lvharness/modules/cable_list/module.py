@@ -21,6 +21,21 @@ def conductors(feeder):
     return designation.cores(feeder["phases"], feeder["neutral_mm2"], feeder.get("pe_separate", False))
 
 
+def _row(f, kind, origin, destination, drop_pct, device, factor):
+    """One cable of the list: what it is, where it runs from and to, its route and how much of it to buy."""
+    return dict(circuit=f["circuit"], kind=kind, origin=origin, destination=destination, board=f["board"], material=f["material"],
+                insulation=f["insulation"], cores=conductors(f), section_mm2=f["section_mm2"], pe_mm2=f["pe_mm2"], neutral_mm2=f["neutral_mm2"],
+                parallel=f["parallel"], phases=f["phases"], pe_separate=f.get("pe_separate", False), route=[dict(s) for s in f.get("route") or ()],
+                length_m=f["length_m"], purchase_m=f["length_m"] * factor * f["parallel"] * conductors(f),
+                protection=(f"{device['type']} {device.get('curve') or ''} {compact(device['in_a'])} A".replace("  ", " ") if device else ""),
+                drop_pct=drop_pct, ib_a=f["ib_a"])
+
+
+def route_text(row, w):
+    """``tray_ladder 40 m + conduit_air 5 m``, or the dash for a cable with one installation method."""
+    return " + ".join(f"{w['segments'].get(s['kind'], s['kind'])} {compact(s['length_m'])} m" for s in row["route"]) or w["dash"]
+
+
 def cable_name(row):
     """The designation of the cable, the same function as the documents of each board (CHG-045)."""
     neutral = row["neutral_mm2"] if row["phases"] == 3 else row["section_mm2"]
@@ -39,20 +54,18 @@ class CableListModule(Module):
         return parameters.parse(raw)
 
     def compute(self, p, requirements):
-        drops = {d["circuit"]: d for d in requirements["voltage_drop.circuits"]}
+        drops = {d["circuit"]: d["drop_pct"] for d in requirements["voltage_drop.circuits"]}
         devices = {d["circuit"]: d for d in requirements.get("protection.devices") or () if d["circuit"]}
         factor = 1.0 + p.allowance_pct / 100.0
+        loads = {c["id"]: c.get("description") or c["id"] for c in requirements.get("loads.circuits") or ()}
         rows = []
+        # the incomers of the boards first, from their source, then the circuits of each board (CHG-046)
+        for f in requirements.get("incomers.sections") or ():
+            rows.append(_row(f, "incomer", f.get("fed_from") or "", f["board"], f["drop_pct"], devices.get(f["circuit"]), factor))
         for f in requirements["feeders.sections"]:
             if f["circuit"] not in drops:
                 raise ParameterError(f"cable-list: the voltage-drop report has no circuit {f['circuit']}")
-            device = devices.get(f["circuit"])
-            rows.append(dict(circuit=f["circuit"], board=f["board"], material=f["material"], insulation=f["insulation"], cores=conductors(f),
-                             section_mm2=f["section_mm2"], pe_mm2=f["pe_mm2"], neutral_mm2=f["neutral_mm2"], parallel=f["parallel"], phases=f["phases"],
-                             pe_separate=f.get("pe_separate", False),
-                             length_m=f["length_m"], purchase_m=f["length_m"] * factor * f["parallel"] * conductors(f),
-                             protection=(f"{device['type']} {device['curve']} {compact(device['in_a'])} A" if device else ""),
-                             drop_pct=drops[f["circuit"]]["drop_pct"], ib_a=f["ib_a"]))
+            rows.append(_row(f, "circuit", f["board"], loads.get(f["circuit"], f["circuit"]), drops[f["circuit"]], devices.get(f["circuit"]), factor))
         totals = {}
         for r in rows:
             key = (r["material"], r["insulation"], r["section_mm2"])
@@ -68,12 +81,14 @@ class CableListModule(Module):
 
     def markers(self, p, r):
         w = words()
-        head = [f"| {w['circuit']} | {w['board']} | {w['cable']} | {w['length']} | {w['protection']} | Ib [A] | {w['drop']} |", "|---|---|---|---|---|---|---|"]
+        head = [f"| {w['circuit']} | {w['origin']} | {w['destination']} | {w['cable']} | {w['route']} | {w['length']} | {w['protection']} | Ib [A] | "
+                f"{w['drop']} |", "|---|---|---|---|---|---|---|---|---|"]
         for x in r.rows:
             name = cable_name(x)
             cable = f"{name.replace('.', ',') if language.decimal_comma() else name} mm² {w['materials'][x['material']]} {x['insulation']}"
-            head.append(f"| {x['circuit']} | {x['board']} | {cable} | {compact(x['length_m'])} | {x['protection'] or w['dash']} | "
-                        f"{compact(round(x['ib_a'], 1))} | {compact(round(x['drop_pct'], 2))} % |")
+            label = f"{x['circuit']} ({w['incomer']})" if x["kind"] == "incomer" else x["circuit"]
+            head.append(f"| {label} | {x['origin'] or w['source']} | {x['destination']} | {cable} | {route_text(x, w)} | {compact(x['length_m'])} | "
+                        f"{x['protection'] or w['dash']} | {compact(round(x['ib_a'], 1))} | {compact(round(x['drop_pct'], 2))} % |")
         totals = [f"| {w['material']} | {w['insulation']} | {w['section']} | {w['total_length']} |", "|---|---|---|---|"]
         for t in r.totals:
             totals.append(f"| {w['materials'][t['material']]} | {t['insulation']} | {compact(t['section_mm2'])} | {compact(round(t['length_m'], 1))} |")

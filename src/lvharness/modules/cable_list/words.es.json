@@ -1,3 +1,4 @@
 {"dash": "–", "circuit": "Circuito", "board": "Tablero", "cable": "Cable", "length": "Longitud [m]", "protection": "Protección", "drop": "Caída",
  "material": "Material", "insulation": "Aislación", "section": "Sección [mm²]", "total_length": "Longitud a proveer por conductor [m]",
- "materials": {"copper": "cobre", "aluminium": "aluminio"}}
+ "materials": {"copper": "cobre", "aluminium": "aluminio"},
+ "origin": "Origen", "destination": "Destino", "route": "Recorrido", "incomer": "acometida", "source": "fuente", "segments": {"tray_perforated": "bandeja perforada", "tray_ladder": "bandeja escalera", "tray_solid": "bandeja ciega", "conduit_air": "caño", "chamber": "cámara", "buried_direct": "enterrado", "buried_duct": "ducto enterrado", "road_crossing": "cruce de calle"}}
