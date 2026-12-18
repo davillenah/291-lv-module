@@ -94,6 +94,21 @@ def _grouped(norm, table, circuits, spacing):
     return row[grid["columns"].index(spacing)]
 
 
+SINGLE_LAYER_ITEMS = ("2", "3", "4", "5")  # items of Table 771.16.IV laid in one layer
+
+
+def beyond_single_layer_table(norm, method, circuits):
+    """True when ``circuits`` exceed the last count tabulated for a single-layer arrangement: the factor holds, but the
+    tray must take every cable in one layer, or be split."""
+    if circuits <= 1 or method == "G":
+        return False
+    spec = _rule(norm, "grouping_by_method", method)
+    if spec["buried_table"] or (spec["conduit_up_to_circuits"] and circuits <= spec["conduit_up_to_circuits"]):
+        return False
+    row = next(r for r in norm.grid("771-16-IV-grouping-air", "grouping")["rows"] if r[0] == spec["air_item"])
+    return row[0] in SINGLE_LAYER_ITEMS and circuits > row[3][-1]
+
+
 def grouping_factor(norm, method, circuits, three_phase, spacing=None):
     """Reduction factor for ``circuits`` circuits grouped on one route. Another number than the tabulated is rejected."""
     if circuits <= 1 or method == "G":
@@ -109,6 +124,8 @@ def grouping_factor(norm, method, circuits, three_phase, spacing=None):
             raise NormDataError(f"771.16.II.b: {label} circuits are not tabulated")
         return row[2]
     row = next(r for r in norm.grid("771-16-IV-grouping-air", "grouping")["rows"] if r[0] == spec["air_item"])
+    if circuits > row[3][-1] and row[0] in SINGLE_LAYER_ITEMS:
+        return row[4][-1]  # note of Table 771.16.IV: past nine circuits in one layer no further reduction is required (CHG-024)
     if circuits not in row[3]:
         raise NormDataError(f"771.16.IV: {circuits} circuits are not tabulated for item {spec['air_item']}")
     return row[4][row[3].index(circuits)]

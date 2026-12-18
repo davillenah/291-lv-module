@@ -37,7 +37,8 @@ class ShortCircuitModule(Module):
     def compute(self, p, requirements):
         un = requirements["supply.system"]["nominal_voltage_v"]
         norm = NormTables.load()
-        unknown = [m.circuit for m in p.motors if m.circuit not in {f["circuit"] for f in requirements["feeders.sections"]}]
+        skipped = set(requirements.get("feeders.unsized") or ())  # a feeder no section satisfies blocks in feeder-sizing; the rest of the study goes on without it (CHG-024)
+        unknown = [m.circuit for m in p.motors if m.circuit not in skipped and m.circuit not in {f["circuit"] for f in requirements["feeders.sections"]}]
         if unknown:
             raise ParameterError(f"short-circuit: the feeder sizing has no circuit {', '.join(unknown)}")
         c_max = norm.value(LOOP, "loop_factors", "c_source_max") if p.tolerance_pct == 6 else norm.value(FACTORS, "c_max_with_10_pct_tolerance", "c_max")

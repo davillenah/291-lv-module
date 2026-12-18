@@ -52,7 +52,7 @@ class ConductorsTest(unittest.TestCase):
         self.assertEqual(c.grouping_factor(NORM, "C", 3, True), 0.79)
         self.assertEqual(c.grouping_factor(NORM, "G", 5, True), 1.0)
         with self.assertRaises(c.NormDataError):
-            c.grouping_factor(NORM, "C", 10, True)
+            c.grouping_factor(NORM, "B2", 21, True)  # item 1 lists up to twenty circuits
         with self.assertRaises(c.NormDataError):
             c.grouping_factor(NORM, "D1", 2, True)  # buried grouping needs the spacing
 

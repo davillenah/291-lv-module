@@ -11,5 +11,5 @@
   },
   "requires": ["supply.system", "design.conditions", "design.criteria", "loads.circuits"],
   "optional": ["incomers.sections", "loads.boards"],
-  "publishes": ["feeders.sections"]
+  "publishes": ["feeders.sections", "feeders.unsized"]
 }
