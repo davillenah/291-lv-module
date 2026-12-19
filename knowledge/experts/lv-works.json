@@ -1,4 +1,38 @@
 {
  "description": "Knowledge of the lv-works-expert: generic external facts with sources. Never project data.",
- "entries": []
+ "entries": [
+  {
+   "id": "R-001",
+   "date": "2026-12-19",
+   "topic": "trays on roofs",
+   "question": "Which raceway suits feeders across a roof with outdoor units?",
+   "finding": "Lesson, not a default: ladder tray of at least 300 mm with cover on terraces, not conduit; hung under the platform; drops in conduit square to the connection point; one straight run per row of units with the fewest parts, never two parallel trays when one carries all.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-042, E-067, E-117, E-119, E-127, E-139, E-142)"
+   ]
+  },
+  {
+   "id": "R-002",
+   "date": "2026-12-19",
+   "topic": "existing trays",
+   "question": "How does a new tray pass an existing perforated tray of another discipline?",
+   "finding": "Lesson, not a default: never on top of it; beside it, the rows joined around the far end; access ladders and other disciplines' trays are obstacles whose whole box is the outline.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-140, E-142)"
+   ]
+  },
+  {
+   "id": "R-003",
+   "date": "2026-12-19",
+   "topic": "risers",
+   "question": "Where does the electrical riser go next to a refrigerant riser?",
+   "finding": "Lesson, not a default: against the refrigerant riser, on the side facing the units it feeds; the number of copper pipes of a refrigerant riser tells the number of systems.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-095, E-110, E-134, E-140)"
+   ]
+  }
+ ]
 }

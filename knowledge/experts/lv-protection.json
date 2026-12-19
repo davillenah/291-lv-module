@@ -1,4 +1,60 @@
 {
  "description": "Knowledge of the lv-protection-expert: generic external facts with sources. Never project data.",
- "entries": []
+ "entries": [
+  {
+   "id": "R-001",
+   "date": "2026-12-19",
+   "topic": "residual-current devices",
+   "question": "Which residual-current device and grouping suits inverter outdoor units and indoor units of a variable refrigerant flow system?",
+   "finding": "Lesson, not a default: outdoor inverter units took one type B 300 mA device per module; indoor units one type A 30 mA device per two circuits. Check the drive's leakage and the maker's instructions on each project.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-088)"
+   ]
+  },
+  {
+   "id": "R-002",
+   "date": "2026-12-19",
+   "topic": "phase pilot lamps",
+   "question": "How is a phase pilot lamp of a board protected?",
+   "finding": "Lesson, not a default: phase pilots were always fed through fuses, never through a miniature circuit breaker or a residual-current device.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-086)"
+   ]
+  },
+  {
+   "id": "R-003",
+   "date": "2026-12-19",
+   "topic": "local isolation",
+   "question": "What rating does the switch-disconnector at the foot of a machine take?",
+   "finding": "Lesson, not a default: every unit had a switch-disconnector at its foot, rated not below the breaker that feeds it (25, 32 or 40 A, 4P or 2P as the unit's supply).",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-105)"
+   ]
+  },
+  {
+   "id": "R-004",
+   "date": "2026-12-19",
+   "topic": "busway plug-in",
+   "question": "How is a fused plug-in unit of a busway rated when it feeds a board?",
+   "finding": "Lesson, not a default: the plug-in took a fused switch-disconnector with gG fuses of the rating of the board's main breaker, protecting the feeder at its origin; the minimum single-phase fault at the far end was checked to be at least 11 times the fuse rating.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-144)"
+   ]
+  },
+  {
+   "id": "R-005",
+   "date": "2026-12-19",
+   "topic": "rated current",
+   "question": "Which rated current is chosen for a breaker from the design current?",
+   "finding": "Lesson, not a default: the next standard rating above 1.25 times the design current Ib, then checked against the cable's admissible current.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-074)"
+   ]
+  }
+ ]
 }

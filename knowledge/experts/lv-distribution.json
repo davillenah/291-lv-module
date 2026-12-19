@@ -1,4 +1,60 @@
 {
  "description": "Knowledge of the lv-distribution-expert: generic external facts with sources. Never project data.",
- "entries": []
+ "entries": [
+  {
+   "id": "R-001",
+   "date": "2026-12-19",
+   "topic": "boards per platform",
+   "question": "How are boards distributed among roof platforms with units?",
+   "finding": "Lesson, not a default: group by system first and by platform after, one board per platform with units; a board never feeds another platform or level (never down to come up again); small loads go to the nearest board; a platform shared by several systems has no board of its own, each unit takes its system's board; platforms without units take no board.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-097, E-105, E-106, E-110)"
+   ]
+  },
+  {
+   "id": "R-002",
+   "date": "2026-12-19",
+   "topic": "source capacity",
+   "question": "What is checked first when boards are allocated to existing sources?",
+   "finding": "Lesson, not a default: the sum of the design currents of the boards on each source stays at or below the source's rating, and the allocation with the least total run is preferred.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-129)"
+   ]
+  },
+  {
+   "id": "R-003",
+   "date": "2026-12-19",
+   "topic": "incomer cables",
+   "question": "How are large incomer cables arranged when one multicore cable is not enough?",
+   "finding": "Lesson, not a default: aluminium XLPE four-core when it suffices; otherwise single-core sets in parallel, up to four.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-114)"
+   ]
+  },
+  {
+   "id": "R-004",
+   "date": "2026-12-19",
+   "topic": "cable in the sun",
+   "question": "What does a conduit shared by several circuits in the sun do to the cable section?",
+   "finding": "Lesson, not a default: the three module feeders of an outdoor unit in one conduit in the sun rose two sizes from grouping and ambient factors; a tray was preferred.",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-116, E-117)"
+   ]
+  },
+  {
+   "id": "R-005",
+   "date": "2026-12-19",
+   "topic": "neutral designation",
+   "question": "How is a cable with a full neutral for a 3N~ load designated?",
+   "finding": "Lesson, not a default: with the neutral equal to the phase, designate four cores of the section (4xS).",
+   "status": "lesson",
+   "sources": [
+    "design lesson of a real project, improvement analysis of 2026-12-18 (E-144)"
+   ]
+  }
+ ]
 }

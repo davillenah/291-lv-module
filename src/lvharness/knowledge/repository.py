@@ -6,7 +6,9 @@ from pathlib import Path
 from lvharness.core.errors import KnowledgeError
 from lvharness.core.storage import read_json, write_json
 
-STATUSES = ("verified", "secondary", "not_found")
+STATUSES = ("verified", "secondary", "not_found", "lesson")
+# "lesson": a design lesson of a real project (CHG-050), for the council to weigh, never a default of a module;
+# its source is where the lesson was recorded
 
 
 def _normalize(text):
